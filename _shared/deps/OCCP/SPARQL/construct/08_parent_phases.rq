@@ -1,0 +1,97 @@
+PREFIX occp: <https://w3id.org/cmod/occp#>
+PREFIX ocp: <https://w3id.org/cmod/ocp#>
+PREFIX ould: <https://w3id.org/cmod/ould#>
+# Closes gaps using documented derivation rules.
+# Parent phase boundaries from child phases. Parent and child are linked via ould:hasParent or ould:hasChild.
+# Phases belong to the lifecycle of the component (ocp:lifecycleOf / ocp:hasLifecycle, phase via ocp:belongsToProcess / ocp:containsPhase).
+# Phases of the same OCCP phase type in child and parent lifecycles are paired. occp:PhaseD_Usage is excluded.
+# A parent usage phase does not take its bounds from children. Finished children may be in use. A parent may enter
+# usage only once every child has finished construction (ocsh:ParentUsageAfterChildrenConstructionShape).
+# After each aggregate, FILTER(BOUND(?tMin)) or FILTER(BOUND(?tMax)) is grouped with that subquery, before the outer
+# pattern binds the phase again. An unbound aggregate must not copy an instant of another phase type. The type
+# condition on the outer instant stays. Under rdflib 7.6.0 the filter has to sit in that group.
+# Per parent phase and phase type the parent receives the earliest actual beginning (MIN ocp:hasActualTime) and the
+# latest actual end (MAX) of the child phases and refers to the existing child instants.
+# Tie rule: when several instants carry that extreme time, exactly one is chosen, the lexicographically smallest IRI
+# (SPARQL STR of the instant IRI). This is a documented derivation rule, not an order present in the data.
+# Own parent boundaries take precedence: a beginning is only derived if the parent phase has no actual beginning, an end
+# only if it has no actual end. The pipeline applies this rule twice, which covers hierarchies with up to three levels.
+CONSTRUCT {
+    ?parentPhase ocp:hasActualBeginning ?startInstant .
+    ?parentPhase ocp:hasActualEnd ?endInstant .
+}
+WHERE {
+    {
+        { { SELECT ?parentPhase ?phaseType (MIN(?ts) AS ?tMin) WHERE {
+            VALUES ?phaseType {
+                occp:PhaseA_Planning occp:PhaseB_Review occp:PhaseC_Construction
+                occp:PhaseE_Warranty occp:PhaseF_DesignLife occp:PhaseG_Inspection occp:PhaseH_SpecialEvents
+                occp:PhaseJ_Maintenance occp:PhaseK_Damage occp:PhaseL_Repair occp:PhaseM_Deconstruction
+            }
+            { ?child ould:hasParent ?parent } UNION { ?parent ould:hasChild ?child }
+            FILTER(?child != ?parent)
+            { ?plc ocp:lifecycleOf ?parent } UNION { ?parent ocp:hasLifecycle ?plc }
+            { ?parentPhase ocp:belongsToProcess ?plc } UNION { ?plc ocp:containsPhase ?parentPhase }
+            ?parentPhase a ?phaseType .
+            { ?clc ocp:lifecycleOf ?child } UNION { ?child ocp:hasLifecycle ?clc }
+            { ?cph ocp:belongsToProcess ?clc } UNION { ?clc ocp:containsPhase ?cph }
+            ?cph a ?phaseType ; ocp:hasActualBeginning ?si . ?si ocp:hasActualTime ?ts .
+          } GROUP BY ?parentPhase ?phaseType }
+        FILTER(BOUND(?tMin)) }
+        { ?c1 ould:hasParent ?p1 } UNION { ?p1 ould:hasChild ?c1 }
+        { ?plc1 ocp:lifecycleOf ?p1 } UNION { ?p1 ocp:hasLifecycle ?plc1 }
+        { ?parentPhase ocp:belongsToProcess ?plc1 } UNION { ?plc1 ocp:containsPhase ?parentPhase }
+        { ?clc1 ocp:lifecycleOf ?c1 } UNION { ?c1 ocp:hasLifecycle ?clc1 }
+        { ?k1 ocp:belongsToProcess ?clc1 } UNION { ?clc1 ocp:containsPhase ?k1 }
+        ?k1 a ?phaseType ; ocp:hasActualBeginning ?startInstant . ?startInstant ocp:hasActualTime ?tMin .
+        FILTER NOT EXISTS { ?parentPhase ocp:hasActualBeginning ?ownStart }
+        FILTER NOT EXISTS {
+            { ?cTie ould:hasParent ?pTie } UNION { ?pTie ould:hasChild ?cTie }
+            FILTER(?cTie != ?pTie)
+            { ?plcTie ocp:lifecycleOf ?pTie } UNION { ?pTie ocp:hasLifecycle ?plcTie }
+            { ?parentPhase ocp:belongsToProcess ?plcTie } UNION { ?plcTie ocp:containsPhase ?parentPhase }
+            { ?clcTie ocp:lifecycleOf ?cTie } UNION { ?cTie ocp:hasLifecycle ?clcTie }
+            { ?kTie ocp:belongsToProcess ?clcTie } UNION { ?clcTie ocp:containsPhase ?kTie }
+            ?kTie a ?phaseType ; ocp:hasActualBeginning ?otherStart .
+            ?otherStart ocp:hasActualTime ?tMin .
+            FILTER(STR(?otherStart) < STR(?startInstant))
+        }
+    }
+    UNION
+    {
+        { { SELECT ?parentPhase ?phaseType (MAX(?te) AS ?tMax) WHERE {
+            VALUES ?phaseType {
+                occp:PhaseA_Planning occp:PhaseB_Review occp:PhaseC_Construction
+                occp:PhaseE_Warranty occp:PhaseF_DesignLife occp:PhaseG_Inspection occp:PhaseH_SpecialEvents
+                occp:PhaseJ_Maintenance occp:PhaseK_Damage occp:PhaseL_Repair occp:PhaseM_Deconstruction
+            }
+            { ?child ould:hasParent ?parent } UNION { ?parent ould:hasChild ?child }
+            FILTER(?child != ?parent)
+            { ?plc ocp:lifecycleOf ?parent } UNION { ?parent ocp:hasLifecycle ?plc }
+            { ?parentPhase ocp:belongsToProcess ?plc } UNION { ?plc ocp:containsPhase ?parentPhase }
+            ?parentPhase a ?phaseType .
+            { ?clc ocp:lifecycleOf ?child } UNION { ?child ocp:hasLifecycle ?clc }
+            { ?cph ocp:belongsToProcess ?clc } UNION { ?clc ocp:containsPhase ?cph }
+            ?cph a ?phaseType ; ocp:hasActualEnd ?ei . ?ei ocp:hasActualTime ?te .
+          } GROUP BY ?parentPhase ?phaseType }
+        FILTER(BOUND(?tMax)) }
+        { ?c2 ould:hasParent ?p2 } UNION { ?p2 ould:hasChild ?c2 }
+        { ?plc2 ocp:lifecycleOf ?p2 } UNION { ?p2 ocp:hasLifecycle ?plc2 }
+        { ?parentPhase ocp:belongsToProcess ?plc2 } UNION { ?plc2 ocp:containsPhase ?parentPhase }
+        { ?clc2 ocp:lifecycleOf ?c2 } UNION { ?c2 ocp:hasLifecycle ?clc2 }
+        { ?k2 ocp:belongsToProcess ?clc2 } UNION { ?clc2 ocp:containsPhase ?k2 }
+        ?k2 a ?phaseType ; ocp:hasActualEnd ?endInstant . ?endInstant ocp:hasActualTime ?tMax .
+        FILTER NOT EXISTS { ?parentPhase ocp:hasActualEnd ?ownEnd }
+        FILTER NOT EXISTS {
+            { ?cTie2 ould:hasParent ?pTie2 } UNION { ?pTie2 ould:hasChild ?cTie2 }
+            FILTER(?cTie2 != ?pTie2)
+            { ?plcTie2 ocp:lifecycleOf ?pTie2 } UNION { ?pTie2 ocp:hasLifecycle ?plcTie2 }
+            { ?parentPhase ocp:belongsToProcess ?plcTie2 } UNION { ?plcTie2 ocp:containsPhase ?parentPhase }
+            { ?clcTie2 ocp:lifecycleOf ?cTie2 } UNION { ?cTie2 ocp:hasLifecycle ?clcTie2 }
+            { ?kTie2 ocp:belongsToProcess ?clcTie2 } UNION { ?clcTie2 ocp:containsPhase ?kTie2 }
+            ?kTie2 a ?phaseType ; ocp:hasActualEnd ?otherEnd .
+            ?otherEnd ocp:hasActualTime ?tMax .
+            FILTER(STR(?otherEnd) < STR(?endInstant))
+        }
+    }
+}

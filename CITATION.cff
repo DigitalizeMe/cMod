@@ -1,0 +1,73 @@
+cff-version: 1.2.0
+title: "cMod – Chronological Model Ontology Suite"
+message: "If you use this ontology suite, please cite it as below."
+type: software
+authors:
+  - given-names: Albrecht
+    family-names: Vaatz
+    orcid: https://orcid.org/0009-0008-9255-2107  
+abstract: >-
+  cMod (Chronological Model) is a modular ontology suite for semantic
+  modeling of chronological processes and spatial scoping in the built
+  environment. It comprises four coordinated ontologies: OCP (Ontology
+  for Chronological Processes), OCCP (Ontology for Chronological
+  Construction Processes), OULD (Ontology for Updates and Linked Data),
+  and AMO (Area Model Ontology). The suite integrates with established
+  W3C standards including OWL-Time and PROV-O.
+keywords:
+  - ontology
+  - semantic web
+  - building information modeling
+  - cMod
+  - Chronological Model
+  - Chronological Construction Processes
+  - Updates and Linked Data
+  - Area Model
+  - Chronological Processes
+  - Construction Lifecycle
+  - Linked Data
+  - OWL-Time
+  - PROV-O
+  - GeoSPARQL
+  - Semantic Web
+  - BIM
+  - construction lifecycle
+  - OWL
+  - RDF
+  - linked data
+  - chronological processes
+  - area model
+license: CC-BY-4.0
+version: "1.0"
+date-released: "2026-12-01"
+url: https://w3id.org/cmod/
+repository-code: https://github.com/DigitalizeMe/cMod
+identifiers:
+  - type: url
+    value: https://w3id.org/cmod/ocp
+    description: OCP – Ontology for Chronological Processes
+  - type: url
+    value: https://w3id.org/cmod/occp
+    description: OCCP – Ontology for Chronological Construction Processes
+  - type: url
+    value: https://w3id.org/cmod/ould
+    description: OULD – Ontology for Updates and Linked Data
+  - type: url
+    value: https://w3id.org/cmod/amo
+    description: AMO – Area Model Ontology
+references:
+  - type: standard
+    title: "Time Ontology in OWL"
+    authors:
+      - name: W3C
+    url: https://www.w3.org/TR/owl-time/
+  - type: standard
+    title: "PROV-O: The PROV Ontology"
+    authors:
+      - name: W3C
+    url: https://www.w3.org/TR/prov-o/
+  - type: standard
+    title: "GeoSPARQL - A Geographic Query Language for RDF Data"
+    authors:
+      - name: OGC
+    url: https://www.ogc.org/standards/geosparql/

@@ -1,0 +1,50 @@
+# OCCP CONSTRUCT: propagate phaseRealization from TBox to ABox phase instances
+# MUST run before SHACL (AnchorPhysicalExclusivity, ActivePhasePrerequisite)
+# ``generate_post_graph`` runs this last on the merged graph
+# Final step of the full OCCP CONSTRUCT chain (see ``_shared/pipeline_order.py`` / ``SPARQL/construct/README.md``)
+
+PREFIX occp: <https://w3id.org/cmod/occp#>
+PREFIX ocp: <https://w3id.org/cmod/ocp#>
+
+# Writes occp:phaseRealization onto phase instances from a fixed VALUES list.
+# The list matches the TBox annotations on the phase classes (OCCP_TBOX.ttl).
+# The query does not read occp:phaseRealization from the class at runtime.
+# A change to the annotation alone does not change instances. This MUST run BEFORE SHACL validation so that
+# constraints like AnchorPhysicalExclusivity and ActivePhasePrerequisite
+# can evaluate phaseRealization on instances.
+# ActivePhasePrerequisite: a "real" phase with an actual boundary needs an
+# actual construction start or an actual completion of construction in its
+# process. A "real" PhaseD_Usage with an actual beginning needs an actual
+# completion of construction (CompletionOfConstruction with actual time, or
+# a PhaseC_Construction with an actual end or an actual ConstructionCompletion).
+#
+# Categories:
+#   fictional       - PhaseA_Planning, PhaseB_Review
+#   materializing   - PhaseC_Construction
+#   real            - PhaseD_Usage, PhaseE_Warranty, PhaseF_DesignLife,
+#                     PhaseG_Inspection, PhaseH_SpecialEvents,
+#                     PhaseJ_Maintenance, PhaseK_Damage, PhaseL_Repair,
+#                     PhaseX_Existence
+#   dematerializing - PhaseM_Deconstruction
+
+CONSTRUCT {
+    ?phase occp:phaseRealization ?realization .
+}
+WHERE {
+    ?phase a ?phaseType .
+    VALUES (?phaseType ?realization) {
+        (occp:PhaseA_Planning       "fictional")
+        (occp:PhaseB_Review         "fictional")
+        (occp:PhaseC_Construction   "materializing")
+        (occp:PhaseD_Usage          "real")
+        (occp:PhaseE_Warranty       "real")
+        (occp:PhaseF_DesignLife     "real")
+        (occp:PhaseG_Inspection     "real")
+        (occp:PhaseH_SpecialEvents  "real")
+        (occp:PhaseJ_Maintenance    "real")
+        (occp:PhaseK_Damage         "real")
+        (occp:PhaseL_Repair         "real")
+        (occp:PhaseM_Deconstruction "dematerializing")
+        (occp:PhaseX_Existence       "real")
+    }
+}

@@ -1,0 +1,108 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix ex: <http://example.org/cma#> .
+@prefix ocp: <https://w3id.org/cmod/ocp#> .
+@prefix ould: <https://w3id.org/cmod/ould#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# ====================================================================================
+# CMA_S15_Lifecycle-Summary_Complete-Documentation
+# Goal:
+#   - After deconstruction, add summary PDF, lessons learned, and a zip archive—each as
+#     LinkedData + UpdatableEntity with its own UpdateChain (introducing Update is OULD, not
+#     an OCCP instant).
+# Context:
+#   - Closes the example with post hoc documentation; reuses no extra OCCP phase beyond S14.
+# ====================================================================================
+
+ex:OBE_UA_CompleteDocumentationArchive_v1 a ould:UpdateActivity ;
+    dct:title "Complete documentation archive creation"@en ;
+    prov:generated ex:OBE_UE_CompleteDocumentationArchive_v1 ;
+    ould:hasAffectedLinkedData ex:OBE_CompleteDocumentation_Archive_Entity ;
+    ould:hasNewHash "h_obe_complete_doc_archive_v1" ;
+    ould:hasNewOfflineData "C:\\Archives\\OBE_CompleteDocumentation_Archive.zip" .
+
+ex:OBE_UA_LessonsLearned_v1 a ould:UpdateActivity ;
+    dct:title "Lessons learned creation"@en ;
+    prov:generated ex:OBE_UE_LessonsLearned_v1 ;
+    ould:hasAffectedLinkedData ex:OBE_LessonsLearned_2076_01_01_Entity ;
+    ould:hasNewHash "h_obe_lessons_learned_v1" ;
+    ould:hasNewOfflineData "C:\\Documents\\Summary\\OBE_LessonsLearned_2076_01_01.pdf" .
+
+ex:OBE_UA_LifecycleSummary_v1 a ould:UpdateActivity ;
+    dct:title "Lifecycle summary creation"@en ;
+    prov:generated ex:OBE_UE_LifecycleSummary_v1 ;
+    ould:hasAffectedLinkedData ex:OBE_LifecycleSummary_2076_01_01_Entity ;
+    ould:hasNewHash "h_obe_lifecycle_summary_v1" ;
+    ould:hasNewOfflineData "C:\\Documents\\Summary\\OBE_LifecycleSummary_2076_01_01.pdf" .
+
+ex:OBE_CompleteDocumentation_Archive_Entity a ould:LinkedData,
+        ould:UpdatableEntity ;
+    dct:format "application/zip" ;
+    dct:title "OBE Complete Documentation Archive" ;
+    prov:generatedAtTime "2076-01-01T10:45:00Z"^^xsd:dateTime ;
+    ould:hasChronologyEntry ex:OBE_UE_CompleteDocumentationArchive_v1 ;
+    ould:hasHash "h_obe_complete_doc_archive_v1" ;
+    ould:hasOfflineData "C:\\Archives\\OBE_CompleteDocumentation_Archive.zip" ;
+    ould:hasUpdateChain ex:OBE_UC_CompleteDocumentationArchive .
+
+ex:OBE_LessonsLearned_2076_01_01_Entity a ould:LinkedData,
+        ould:UpdatableEntity ;
+    dct:format "application/pdf" ;
+    dct:title "OBE Lessons Learned 2076-01-01" ;
+    prov:generatedAtTime "2076-01-01T10:15:00Z"^^xsd:dateTime ;
+    ould:hasChronologyEntry ex:OBE_UE_LessonsLearned_v1 ;
+    ould:hasHash "h_obe_lessons_learned_v1" ;
+    ould:hasOfflineData "C:\\Documents\\Summary\\OBE_LessonsLearned_2076_01_01.pdf" ;
+    ould:hasUpdateChain ex:OBE_UC_LessonsLearned .
+
+ex:OBE_LifecycleSummary_2076_01_01_Entity a ould:LinkedData,
+        ould:UpdatableEntity ;
+    dct:format "application/pdf" ;
+    dct:title "OBE Lifecycle Summary 2076-01-01" ;
+    prov:generatedAtTime "2076-01-01T09:45:00Z"^^xsd:dateTime ;
+    ould:hasChronologyEntry ex:OBE_UE_LifecycleSummary_v1 ;
+    ould:hasHash "h_obe_lifecycle_summary_v1" ;
+    ould:hasOfflineData "C:\\Documents\\Summary\\OBE_LifecycleSummary_2076_01_01.pdf" ;
+    ould:hasUpdateChain ex:OBE_UC_LifecycleSummary .
+
+ex:OBE_UC_CompleteDocumentationArchive a ould:UpdateChain ;
+    dct:title "Complete documentation archive update chain"@en ;
+    ould:hasUpdateChainElement ex:OBE_UE_CompleteDocumentationArchive_v1 .
+
+ex:OBE_UC_LessonsLearned a ould:UpdateChain ;
+    dct:title "Lessons learned update chain"@en ;
+    ould:hasUpdateChainElement ex:OBE_UE_LessonsLearned_v1 .
+
+ex:OBE_UC_LifecycleSummary a ould:UpdateChain ;
+    dct:title "Lifecycle summary update chain"@en ;
+    ould:hasUpdateChainElement ex:OBE_UE_LifecycleSummary_v1 .
+
+ex:OBE_UE_CompleteDocumentationArchive_v1 a time:Instant,
+        ould:Update ;
+    dct:title "Complete documentation archive introduced"@en ;
+    time:inXSDDateTime "2076-01-01T11:00:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:OBE_UA_CompleteDocumentationArchive_v1 ;
+    ocp:hasActualTime "2076-01-01T11:00:00Z"^^xsd:dateTime ;
+    ould:hasUpdatableEntity ex:OBE_CompleteDocumentation_Archive_Entity ;
+    ould:isUpdateChainElementOf ex:OBE_UC_CompleteDocumentationArchive .
+
+ex:OBE_UE_LessonsLearned_v1 a time:Instant,
+        ould:Update ;
+    dct:title "Lessons learned introduced"@en ;
+    time:inXSDDateTime "2076-01-01T10:30:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:OBE_UA_LessonsLearned_v1 ;
+    ocp:hasActualTime "2076-01-01T10:00:00Z"^^xsd:dateTime ;
+    ould:hasUpdatableEntity ex:OBE_LessonsLearned_2076_01_01_Entity ;
+    ould:isUpdateChainElementOf ex:OBE_UC_LessonsLearned .
+
+ex:OBE_UE_LifecycleSummary_v1 a time:Instant,
+        ould:Update ;
+    dct:title "Lifecycle summary introduced"@en ;
+    time:inXSDDateTime "2076-01-01T10:00:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:OBE_UA_LifecycleSummary_v1 ;
+    ocp:hasActualTime "2076-01-01T10:00:00Z"^^xsd:dateTime ;
+    ould:hasUpdatableEntity ex:OBE_LifecycleSummary_2076_01_01_Entity ;
+    ould:isUpdateChainElementOf ex:OBE_UC_LifecycleSummary .
+

@@ -1,0 +1,105 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix ex: <http://example.org/cma#> .
+@prefix occp: <https://w3id.org/cmod/occp#> .
+@prefix ocp: <https://w3id.org/cmod/ocp#> .
+@prefix ould: <https://w3id.org/cmod/ould#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# ====================================================================================
+# CMA_S14_Deconstruction-Phase_Lifecycle-End
+# Goal:
+#   - Add deconstruction phase M, deconstruction plan IFC revision, final deconstruction
+#     report PDF, completion-of-deconstruction transition, and end of building lifecycle.
+# Context:
+#   - Brings the OBE process narrative to physical end-of-life in OCP + file evidence in OULD.
+# ====================================================================================
+
+ex:OBE_Building_LC ocp:hasActualEnd ex:OBE_CompletionOfDeconstruction_T .
+
+ex:OBE_Arch_IFC_Entity ould:hasHash "h_obe_arch_ifc_deconstructionplan_v1" ;
+    ould:hasLinkedData ex:LD_OBE_Arch_IFC_DeconstructionPlan .
+
+ex:OBE_CompletionOfDeconstruction_T a occp:CompletionOfDeconstruction ;
+    dct:title "Completion of Deconstruction" ;
+    ocp:belongsToProcess ex:OfficeBuildingExample_Pr ;
+    ocp:hasActualTime "2075-12-31T16:00:01Z"^^xsd:dateTime .
+
+ex:OBE_DeconstructionCompletion_Inst a occp:DeconstructionCompletion ;
+    dct:title "Deconstruction Completion" ;
+    ocp:belongsToProcess ex:OfficeBuildingExample_Pr ;
+    ocp:endsPhase ex:OBE_PhM_Deconstruction ;
+    ocp:hasActualTime "2075-12-31T16:00:00Z"^^xsd:dateTime .
+
+ex:OBE_DeconstructionStart_Inst a occp:DeconstructionStart ;
+    dct:title "Deconstruction Start" ;
+    ocp:belongsToProcess ex:OfficeBuildingExample_Pr ;
+    ocp:hasActualTime "2075-12-02T08:00:00Z"^^xsd:dateTime ;
+    ocp:startsPhase ex:OBE_PhM_Deconstruction .
+
+ex:OBE_UA_Arch_DeconstructionPlan a ould:UpdateActivity ;
+    dct:title "Arch IFC Deconstruction Plan Activity" ;
+    prov:generated ex:OBE_UE_Arch_DeconstructionPlan ;
+    ould:hasAffectedLinkedData ex:LD_OBE_Arch_IFC_DeconstructionPlan ;
+    ould:hasNewHash "h_obe_arch_ifc_deconstructionplan_v1" ;
+    ould:hasNewOfflineData "C:\\IFC\\2074-12-31\\OBE_Arch_ifc4_DeconstructionPlan.ifc" ;
+    ould:hasPreviousHash "h_obe_arch_ifc_repair_v1" .
+
+ex:OBE_UA_DeconstructionReport_v1 a ould:UpdateActivity ;
+    dct:title "Deconstruction report creation"@en ;
+    prov:generated ex:OBE_UE_DeconstructionReport_v1 ;
+    ould:hasAffectedLinkedData ex:OBE_DeconstructionReport_2075_12_31_Entity ;
+    ould:hasNewHash "h_obe_deconstructionreport_v1" ;
+    ould:hasNewOfflineData "C:\\Documents\\Deconstruction\\OBE_DeconstructionReport_2075_12_31.pdf" .
+
+ex:LD_OBE_Arch_IFC_DeconstructionPlan a ould:LinkedData ;
+    dct:format "application/x-ifc" ;
+    dct:title "OBE Architecture IFC Deconstruction Plan (LinkedData)"@en ;
+    prov:generatedAtTime "2074-12-31T11:30:00Z"^^xsd:dateTime ;
+    ould:hasChronologyEntry ex:OBE_UE_Arch_DeconstructionPlan ;
+    ould:hasOfflineData "C:\\IFC\\2074-12-31\\OBE_Arch_ifc4_DeconstructionPlan.ifc" .
+
+ex:OBE_DeconstructionReport_2075_12_31_Entity a ould:LinkedData,
+        ould:UpdatableEntity ;
+    dct:format "application/pdf" ;
+    dct:title "OBE Deconstruction Report 2075-12-31" ;
+    prov:generatedAtTime "2075-12-31T17:45:00Z"^^xsd:dateTime ;
+    ould:hasChronologyEntry ex:OBE_UE_DeconstructionReport_v1 ;
+    ould:hasHash "h_obe_deconstructionreport_v1" ;
+    ould:hasOfflineData "C:\\Documents\\Deconstruction\\OBE_DeconstructionReport_2075_12_31.pdf" ;
+    ould:hasUpdateChain ex:OBE_UC_DeconstructionReport .
+
+ex:OBE_UC_DeconstructionReport a ould:UpdateChain ;
+    dct:title "Deconstruction report update chain"@en ;
+    ould:hasUpdateChainElement ex:OBE_UE_DeconstructionReport_v1 .
+
+ex:OBE_UE_Arch_DeconstructionPlan a time:Instant,
+        ould:Update ;
+    dct:title "Arch IFC Deconstruction Plan" ;
+    time:inXSDDateTime "2074-12-31T12:00:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:OBE_UA_Arch_DeconstructionPlan ;
+    ocp:hasActualTime "2074-12-31T12:00:00Z"^^xsd:dateTime ;
+    ould:hasPredecessor ex:OBE_UE_Arch_v3 ;
+    ould:hasUpdatableEntity ex:OBE_Arch_IFC_Entity ;
+    ould:isUpdateChainElementOf ex:OBE_UC_Arch .
+
+ex:OBE_UC_Arch ould:hasUpdateChainElement ex:OBE_UE_Arch_DeconstructionPlan .
+
+ex:OBE_PhM_Deconstruction a occp:PhaseM_Deconstruction ;
+    dct:title "OBE Deconstruction Phase" ;
+    ocp:belongsToProcess ex:OfficeBuildingExample_Pr ;
+    ocp:hasActualBeginning ex:OBE_DeconstructionStart_Inst ;
+    ocp:hasActualEnd ex:OBE_DeconstructionCompletion_Inst .
+
+ex:OBE_UE_DeconstructionReport_v1 a time:Instant,
+        ould:Update ;
+    dct:title "Deconstruction report introduced"@en ;
+    time:inXSDDateTime "2075-12-31T18:00:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:OBE_UA_DeconstructionReport_v1 ;
+    ocp:hasActualTime "2075-12-31T18:00:00Z"^^xsd:dateTime ;
+    ould:hasUpdatableEntity ex:OBE_DeconstructionReport_2075_12_31_Entity ;
+    ould:isUpdateChainElementOf ex:OBE_UC_DeconstructionReport .
+
+ex:OfficeBuildingExample_Pr ocp:containsPhase ex:OBE_PhM_Deconstruction .
+

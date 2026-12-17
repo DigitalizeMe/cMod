@@ -1,0 +1,342 @@
+@prefix amo: <https://w3id.org/cmod/amo#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix ex: <http://example.org/cma2#> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix occp: <https://w3id.org/cmod/occp#> .
+@prefix ocp: <https://w3id.org/cmod/ocp#> .
+@prefix ould: <https://w3id.org/cmod/ould#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# ====================================================================================
+# CMA2_S04_LinkedData_Files_with_AM-BM_Scope
+# Goal:
+#   - Standalone Office Building scenario (parallel to ProjectArea_A in S01–S03): distinct
+#     IRIs, not a cumulative extension of the Building Project A graph.
+#   - Full AMO + BM + area/building lifecycles, extended with documents using the OULD
+#     Window pattern (Update, UpdateActivity, hasChronologyEntry; prov:generatedAtTime
+#     ordering relative to introducing updates).
+# Demonstrates:
+#   * prov:Collection, amo:Area, anchors, amo:hasAreaLifecycle
+#   * Site IFC, Building 2 placeholder, and Building 1 IFC as UpdatableEntity + LinkedData
+#   * Building 2 anchor with its own georeferenced placeholder file and update chain
+#   * Geotechnical report and building permit as additional UE/LinkedData chains
+#   * OCCP planning instants linked into UE chronology via ould:isChronologyEntryOf
+# Timeline: area planning 2025-01-05; AMO site IFC 2025-01-10; Building 2 placeholder
+#   2025-01-12; Building 1 model 2025-01-15; geotechnical report 2025-01-20;
+#   building permit 2025-03-15.
+# ====================================================================================
+
+ex:AMO_cMod_Office a prov:Collection ;
+    dct:title "CMA2 Area Model cMod for Office Building"@en ;
+    prov:hadMember ex:AMO_Office_IFC_SiteModel_v1,
+        ex:ProjectArea_Office .
+
+ex:Office_Building1_IFC_File_v1 a prov:Entity,
+        ould:UpdatableEntity ;
+    dct:format "application/x-ifc" ;
+    dct:identifier "Office_Building1_IFC_v1.ifc" ;
+    dct:title "Office Building 1 IFC v1"@en ;
+    prov:generatedAtTime "2025-01-15T10:00:00Z"^^xsd:dateTime ;
+    amo:hasSpatialScope ex:Anchor_Building1_Office .
+
+ex:AMO_Office_IFC_SiteModel_v1 a prov:Entity ;
+    dct:format "application/x-ifc" ;
+    dct:identifier "Office_AMO_SiteModel_v1.ifc" ;
+    dct:title "Office Area Model IFC v1"@en ;
+    prov:generatedAtTime "2025-01-10T09:00:00Z"^^xsd:dateTime ;
+    amo:hasSpatialScope ex:Anchor_Building1_Office,
+        ex:Anchor_Building2_Office,
+        ex:Anchor_Site_Office ;
+    ould:hasLinkedData ex:LD_Office_AMO_SiteModel_v1 .
+
+ex:Anchor_Building2_Office_Placeholder_UA_Init a ould:UpdateActivity ;
+    dct:title "Office Building 2 anchor placeholder file registration"@en ;
+    prov:generated ex:Anchor_Building2_Office_Placeholder_v1 ;
+    ould:hasAffectedLinkedData ex:LD_Anchor_Building2_Office_Placeholder ;
+    ould:hasNewOfflineData "IFC/Office_Anchor_Building2_placeholder.ifc" .
+
+ex:Geom_Anchor_Building1_Office a geo:Geometry ;
+    geo:asWKT "<http://www.opengis.net/def/crs/EPSG/0/25832> POLYGON((10 10, 50 10, 50 50, 10 50, 10 10))"^^geo:wktLiteral .
+
+ex:Geom_Anchor_Site_Office a geo:Geometry ;
+    geo:asWKT "<http://www.opengis.net/def/crs/EPSG/0/25832> POLYGON((0 0, 120 0, 120 80, 0 80, 0 0))"^^geo:wktLiteral .
+
+ex:Office_AMO_SiteModel_UA_Init a ould:UpdateActivity ;
+    dct:title "Office AMO site IFC initialization"@en ;
+    prov:generated ex:Office_AMO_SiteModel_UE_v1 ;
+    ould:hasAffectedLinkedData ex:LD_Office_AMO_SiteModel_v1 ;
+    ould:hasNewHash "h_office_amo_sitemodel_v1" ;
+    ould:hasNewOfflineData "IFC/Office_AMO_SiteModel_v1.ifc" .
+
+ex:Office_AMO_SiteModel_UE a ould:UpdatableEntity ;
+    dct:title "Office AMO site IFC Updatable Entity"@en ;
+    amo:hasSpatialScope ex:Anchor_Building1_Office,
+        ex:Anchor_Building2_Office,
+        ex:Anchor_Site_Office ;
+    ould:hasHash "h_office_amo_sitemodel_v1" ;
+    ould:hasIFCModelID "0aK6qY9uB2eG4hJ7kN1rTa" ;
+    ould:hasLinkedData ex:LD_Office_AMO_SiteModel_v1 ;
+    ould:hasUpdateChain ex:Office_AMO_SiteModel_UC .
+
+ex:Office_Building1_Permit_Entity a ould:UpdatableEntity ;
+    dct:title "Office Building 1 Building Permit v1"@en ;
+    amo:hasSpatialScope ex:Anchor_Building1_Office ;
+    ould:hasHash "h_office_building1_permit_v1" ;
+    ould:hasLinkedData ex:Doc_Office_Building1_Permit_v1 ;
+    ould:hasUpdateChain ex:Office_Building1_Permit_UC .
+
+ex:Office_Building1_Permit_UA_v1 a ould:UpdateActivity ;
+    dct:title "Office Building 1 permit issuance"@en ;
+    prov:generated ex:Office_Building1_Permit_UE_v1 ;
+    ould:hasAffectedLinkedData ex:Doc_Office_Building1_Permit_v1 ;
+    ould:hasNewHash "h_office_building1_permit_v1" ;
+    ould:hasNewOfflineData "docs/Office_Building1_Permit_v1.pdf" .
+
+ex:Office_Building1_UA_Init a ould:UpdateActivity ;
+    dct:title "Office Building 1 Initialization Activity"@en ;
+    prov:generated ex:Office_Building1_UE_v1 ;
+    ould:hasAffectedLinkedData ex:LD_Office_Building1_IFC_v1 ;
+    ould:hasNewHash "h_office_building1_ifc_v1" ;
+    ould:hasNewOfflineData "IFC/Office_Building1_IFC_v1.ifc" .
+
+ex:Office_Building2_Placeholder_UA_Init a ould:UpdateActivity ;
+    dct:title "Office Building 2 placeholder IFC reservation"@en ;
+    prov:generated ex:Office_Building2_Placeholder_UE_v1 ;
+    ould:hasAffectedLinkedData ex:LD_Office_Building2_IFC_placeholder ;
+    ould:hasNewHash "h_office_building2_placeholder_v1" ;
+    ould:hasNewOfflineData "IFC/Office_Building2_placeholder.ifc" .
+
+ex:Office_Building2_Placeholder_UE a ould:UpdatableEntity ;
+    dct:title "Office Building 2 placeholder Updatable Entity"@en ;
+    amo:hasSpatialScope ex:Anchor_Building2_Office ;
+    ould:hasHash "h_office_building2_placeholder_v1" ;
+    ould:hasIFCModelID "3cL8sA1wD4gI6jM9nP2uVb" ;
+    ould:hasLinkedData ex:LD_Office_Building2_IFC_placeholder ;
+    ould:hasUpdateChain ex:Office_Building2_Placeholder_UC .
+
+ex:Office_Geotech_UA_v1 a ould:UpdateActivity ;
+    dct:title "Office geotechnical report creation"@en ;
+    prov:generated ex:Office_Geotech_UE_v1 ;
+    ould:hasAffectedLinkedData ex:Doc_Office_GeotechnicalReport_v1 ;
+    ould:hasNewHash "h_office_geotech_v1" ;
+    ould:hasNewOfflineData "docs/Office_GeotechnicalReport_v1.pdf" .
+
+ex:Office_Geotechnical_Report_Entity a ould:UpdatableEntity ;
+    dct:title "Office Geotechnical Report v1"@en ;
+    amo:hasSpatialScope ex:Anchor_Site_Office ;
+    ould:hasHash "h_office_geotech_v1" ;
+    ould:hasLinkedData ex:Doc_Office_GeotechnicalReport_v1 ;
+    ould:hasUpdateChain ex:Office_Geotech_UC .
+
+ex:Office_PlanningCompletion_Inst a occp:CompletionOfPlanning ;
+    dct:title "Office Building 1 Planning Completion (Estimated)"@en ;
+    ocp:belongsToProcess ex:Office_Building1_Lifecycle ;
+    ocp:hasEstimatedTime "2025-03-31T17:00:00Z"^^xsd:dateTime .
+
+ex:Office_ProjectArea_PlanEnd a occp:CompletionOfPlanning ;
+    dct:title "Office Project Area - Planning Completion (Estimated)"@en ;
+    ocp:belongsToProcess ex:Office_ProjectArea_LC ;
+    ocp:hasEstimatedTime "2025-06-30T17:00:00Z"^^xsd:dateTime .
+
+ex:Anchor_Building2_Office_Placeholder_UC a ould:UpdateChain ;
+    dct:title "Office Building 2 anchor placeholder update chain"@en ;
+    ould:hasUpdateChainElement ex:Anchor_Building2_Office_Placeholder_v1 .
+
+ex:Doc_Office_Building1_Permit_v1 a ould:LinkedData ;
+    dct:format "application/pdf" ;
+    dct:identifier "Office_Building1_Permit_v1.pdf" ;
+    dct:title "Office Building 1 - Building Permit v1"@en ;
+    prov:generatedAtTime "2025-03-15T08:45:00Z"^^xsd:dateTime ;
+    ould:hasChronologyEntry ex:Office_Building1_Permit_UE_v1 ;
+    ould:hasOfflineData "docs/Office_Building1_Permit_v1.pdf" .
+
+ex:Doc_Office_GeotechnicalReport_v1 a ould:LinkedData ;
+    dct:format "application/pdf" ;
+    dct:identifier "Office_GeotechnicalReport_v1.pdf" ;
+    dct:title "Office Project Area - Geotechnical Report v1"@en ;
+    prov:generatedAtTime "2025-01-20T13:30:00Z"^^xsd:dateTime ;
+    ould:hasChronologyEntry ex:Office_Geotech_UE_v1 ;
+    ould:hasOfflineData "docs/Office_GeotechnicalReport_v1.pdf" .
+
+ex:LD_Anchor_Building2_Office_Placeholder a ould:LinkedData ;
+    dct:format "application/x-ifc" ;
+    dct:title "Office Building 2 anchor area (georeferenced placeholder, footprint polygon)"@en ;
+    prov:generatedAtTime "2025-01-12T10:00:00Z"^^xsd:dateTime ;
+    ould:hasChronologyEntry ex:Anchor_Building2_Office_Placeholder_v1 ;
+    ould:hasOfflineData "IFC/Office_Anchor_Building2_placeholder.ifc" .
+
+ex:LD_Office_Building1_IFC_v1 a ould:LinkedData ;
+    dct:format "application/x-ifc" ;
+    dct:title "Office Building 1 IFC v1 (LinkedData)"@en ;
+    prov:generatedAtTime "2025-01-15T09:30:00Z"^^xsd:dateTime ;
+    ould:hasChronologyEntry ex:Office_Building1_UE_v1 ;
+    ould:hasOfflineData "IFC/Office_Building1_IFC_v1.ifc" .
+
+ex:LD_Office_Building2_IFC_placeholder a ould:LinkedData ;
+    dct:format "application/x-ifc" ;
+    dct:title "Office Building 2 IFC (placeholder)"@en ;
+    prov:generatedAtTime "2025-01-12T10:00:00Z"^^xsd:dateTime ;
+    ould:hasChronologyEntry ex:Office_Building2_Placeholder_UE_v1 ;
+    ould:hasOfflineData "IFC/Office_Building2_placeholder.ifc" .
+
+ex:Office_AMO_SiteModel_UC a ould:UpdateChain ;
+    dct:title "Office AMO site IFC update chain"@en ;
+    ould:hasUpdateChainElement ex:Office_AMO_SiteModel_UE_v1 .
+
+ex:Office_Building1_Permit_UC a ould:UpdateChain ;
+    dct:title "Office Building 1 permit update chain"@en ;
+    ould:hasUpdateChainElement ex:Office_Building1_Permit_UE_v1 .
+
+ex:Office_Building1_PhA_Planning a occp:PhaseA_Planning ;
+    dct:title "Office Building 1 Planning Phase"@en ;
+    ocp:belongsToProcess ex:Office_Building1_Lifecycle ;
+    ocp:hasActualBeginning ex:Office_PlanningStart_Inst ;
+    ocp:hasEstimatedEnd ex:Office_PlanningCompletion_Inst .
+
+ex:Office_Building1_UC a ould:UpdateChain ;
+    dct:title "Office Building 1 Update Chain"@en ;
+    ould:hasUpdateChainElement ex:Office_Building1_UE_v1 .
+
+ex:Office_Building2_Placeholder_UC a ould:UpdateChain ;
+    dct:title "Office Building 2 placeholder update chain"@en ;
+    ould:hasUpdateChainElement ex:Office_Building2_Placeholder_UE_v1 .
+
+ex:Office_Geotech_UC a ould:UpdateChain ;
+    dct:title "Office geotechnical report update chain"@en ;
+    ould:hasUpdateChainElement ex:Office_Geotech_UE_v1 .
+
+ex:Office_PlanningStart_Inst a occp:BeginningOfPlanning ;
+    dct:title "Office Building 1 Planning Start"@en ;
+    ocp:belongsToProcess ex:Office_Building1_Lifecycle ;
+    ocp:hasActualTime "2025-01-15T10:00:00Z"^^xsd:dateTime ;
+    ocp:startsPhase ex:Office_Building1_PhA_Planning ;
+    ould:isChronologyEntryOf ex:Office_Building1_UE .
+
+ex:Office_ProjectArea_PlanStart a occp:BeginningOfPlanning ;
+    dct:title "Office Project Area - Planning Start"@en ;
+    ocp:belongsToPhase ex:Office_ProjectArea_PhA_Planning ;
+    ocp:hasActualTime "2025-01-05T09:00:00Z"^^xsd:dateTime ;
+    ocp:startsPhase ex:Office_ProjectArea_PhA_Planning .
+
+ex:Anchor_Building2_Office_Placeholder_v1 a time:Instant,
+        ould:Update ;
+    dct:title "Office Building 2 anchor placeholder file linked"@en ;
+    time:inXSDDateTime "2025-01-12T11:00:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:Anchor_Building2_Office_Placeholder_UA_Init ;
+    ocp:hasActualTime "2025-01-12T11:00:00Z"^^xsd:dateTime ;
+    ould:hasUpdatableEntity ex:Anchor_Building2_Office ;
+    ould:isUpdateChainElementOf ex:Anchor_Building2_Office_Placeholder_UC .
+
+ex:LD_Office_AMO_SiteModel_v1 a ould:LinkedData ;
+    dct:format "application/x-ifc" ;
+    dct:title "Office Area Model IFC v1 (LinkedData)"@en ;
+    prov:generatedAtTime "2025-01-10T08:30:00Z"^^xsd:dateTime ;
+    ould:hasChronologyEntry ex:Office_AMO_SiteModel_UE_v1 ;
+    ould:hasOfflineData "IFC/Office_AMO_SiteModel_v1.ifc" .
+
+ex:Office_AMO_SiteModel_UE_v1 a time:Instant,
+        ould:Update ;
+    dct:title "Office AMO site IFC v1 introduced"@en ;
+    time:inXSDDateTime "2025-01-10T09:00:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:Office_AMO_SiteModel_UA_Init ;
+    ocp:hasActualTime "2025-01-10T09:00:00Z"^^xsd:dateTime ;
+    ould:hasUpdatableEntity ex:Office_AMO_SiteModel_UE ;
+    ould:isUpdateChainElementOf ex:Office_AMO_SiteModel_UC .
+
+ex:Office_Building1_Lifecycle a ocp:Lifecycle,
+        ocp:Process ;
+    dct:title "Office Building 1 Lifecycle"@en ;
+    ocp:containsPhase ex:Office_Building1_PhA_Planning ;
+    ocp:hasActualBeginning ex:Office_PlanningStart_Inst ;
+    ocp:hasProcessID "CMA2-2025-Office-Building1-LC" ;
+    ocp:lifecycleOf ex:Office_Building1_UE .
+
+ex:Office_Building1_Permit_UE_v1 a time:Instant,
+        ould:Update ;
+    dct:title "Office Building 1 permit v1 introduced"@en ;
+    time:inXSDDateTime "2025-03-15T09:00:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:Office_Building1_Permit_UA_v1 ;
+    ocp:hasActualTime "2025-03-15T09:00:00Z"^^xsd:dateTime ;
+    ould:hasUpdatableEntity ex:Office_Building1_Permit_Entity ;
+    ould:isUpdateChainElementOf ex:Office_Building1_Permit_UC .
+
+ex:Office_Building1_UE a ould:UpdatableEntity ;
+    dct:title "Office Building 1 Updatable Entity"@en ;
+    amo:hasSpatialScope ex:Anchor_Building1_Office ;
+    ould:hasHash "h_office_building1_ifc_v1" ;
+    ould:hasIFCModelID "1eN0uC3yF6iK8lO2qR5wXd" ;
+    ould:hasLinkedData ex:LD_Office_Building1_IFC_v1 ;
+    ould:hasUpdateChain ex:Office_Building1_UC .
+
+ex:Office_Building1_UE_v1 a time:Instant,
+        ould:Update ;
+    dct:title "Office Building 1 - Initial Model"@en ;
+    time:inXSDDateTime "2025-01-15T10:00:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:Office_Building1_UA_Init ;
+    ocp:hasActualTime "2025-01-15T10:00:00Z"^^xsd:dateTime ;
+    ould:hasUpdatableEntity ex:Office_Building1_UE ;
+    ould:isUpdateChainElementOf ex:Office_Building1_UC .
+
+ex:Office_Building2_Placeholder_UE_v1 a time:Instant,
+        ould:Update ;
+    dct:title "Office Building 2 placeholder IFC linked"@en ;
+    time:inXSDDateTime "2025-01-12T11:00:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:Office_Building2_Placeholder_UA_Init ;
+    ocp:hasActualTime "2025-01-12T11:00:00Z"^^xsd:dateTime ;
+    ould:hasUpdatableEntity ex:Office_Building2_Placeholder_UE ;
+    ould:isUpdateChainElementOf ex:Office_Building2_Placeholder_UC .
+
+ex:Office_Geotech_UE_v1 a time:Instant,
+        ould:Update ;
+    dct:title "Office geotechnical report v1 introduced"@en ;
+    time:inXSDDateTime "2025-01-23T14:00:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:Office_Geotech_UA_v1 ;
+    ocp:hasActualTime "2025-01-20T14:00:00Z"^^xsd:dateTime ;
+    ould:hasUpdatableEntity ex:Office_Geotechnical_Report_Entity ;
+    ould:isUpdateChainElementOf ex:Office_Geotech_UC .
+
+ex:Office_ProjectArea_LC a ocp:Lifecycle,
+        ocp:Process ;
+    dct:title "Office Project Area Lifecycle"@en ;
+    ocp:containsPhase ex:Office_ProjectArea_PhA_Planning ;
+    ocp:hasActualBeginning ex:Office_ProjectArea_PlanStart ;
+    ocp:hasProcessID "CMA2-2025-Office-ProjectArea-LC" ;
+    ocp:lifecycleOf ex:ProjectArea_Office .
+
+ex:Office_ProjectArea_PhA_Planning a occp:PhaseA_Planning ;
+    dct:title "Office Project Area - Planning Phase"@en ;
+    ocp:belongsToProcess ex:Office_ProjectArea_LC ;
+    ocp:hasActualBeginning ex:Office_ProjectArea_PlanStart ;
+    ocp:hasEstimatedEnd ex:Office_ProjectArea_PlanEnd .
+
+ex:Anchor_Site_Office a amo:Anchor ;
+    dct:title "Office Site Boundary"@en ;
+    amo:hasCRS <http://www.opengis.net/def/crs/EPSG/0/25832> ;
+    amo:hasGeometry ex:Geom_Anchor_Site_Office ;
+    amo:isAnchorOf ex:ProjectArea_Office .
+
+ex:Anchor_Building2_Office a amo:Anchor ;
+    dct:title "Office Building 2 Anchor"@en ;
+    rdfs:comment "This anchor uses a georeferenced placeholder Updatable Entity for example purposes. Its LinkedData file holds the footprint polygon of the anchor area in the anchor CRS. The building IFC model linked to this anchor via amo:hasSpatialScope is thereby georeferenced indirectly, which is the aim of the Area Model."@en ;
+    amo:hasCRSCode "EPSG:25832" ;
+    amo:isAnchorOf ex:ProjectArea_Office ;
+    ould:hasLinkedData ex:LD_Anchor_Building2_Office_Placeholder ;
+    ould:hasUpdateChain ex:Anchor_Building2_Office_Placeholder_UC .
+
+ex:ProjectArea_Office a amo:Area ;
+    dct:title "Office Building Project Area"@en ;
+    amo:hasAnchor ex:Anchor_Building1_Office,
+        ex:Anchor_Building2_Office,
+        ex:Anchor_Site_Office ;
+    amo:hasAreaLifecycle ex:Office_ProjectArea_LC ;
+    amo:hasCRS <http://www.opengis.net/def/crs/EPSG/0/25832> .
+
+ex:Anchor_Building1_Office a amo:Anchor ;
+    dct:title "Office Building 1 Anchor"@en ;
+    amo:hasCRSCode "EPSG:25832" ;
+    amo:hasGeometry ex:Geom_Anchor_Building1_Office ;
+    amo:isAnchorOf ex:ProjectArea_Office .
+

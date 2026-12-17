@@ -1,0 +1,249 @@
+@prefix ex:   <http://example.org/cma2#> .
+@prefix amo:  <https://w3id.org/cmod/amo#> .
+@prefix geo:  <http://www.opengis.net/ont/geosparql#> .
+@prefix ould: <https://w3id.org/cmod/ould#> .
+@prefix ocp:  <https://w3id.org/cmod/ocp#> .
+@prefix occp: <https://w3id.org/cmod/occp#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# ====================================================================================
+# CMA2_S02_BuildingModel_AM-Link_UpdatableEntities (carried over from previous series element)
+# ====================================================================================
+
+ex:AMO_cMod_Main a prov:Collection ;
+    dct:title "CMA2 Area Model cMod for Building Project A"@en ;
+    prov:hadMember ex:ProjectArea_A ,
+                   ex:AMO_IFC_SiteModel_v1 .
+
+ex:ProjectArea_A a amo:Area ;
+    dct:title "Building Project A Area"@en ;
+    amo:hasCRS <http://www.opengis.net/def/crs/EPSG/0/25832> ;
+    amo:hasAnchor ex:Anchor_Site_A ,
+                 ex:Anchor_Building1_A ,
+                 ex:Anchor_Building2_A ;
+    amo:hasAreaLifecycle ex:ProjectArea_A_LC .
+
+ex:Anchor_Site_A a amo:Anchor ;
+    dct:title "Site Boundary A"@en ;
+    amo:isAnchorOf ex:ProjectArea_A ;
+    amo:hasCRS <http://www.opengis.net/def/crs/EPSG/0/25832> ;
+    amo:hasGeometry ex:Geom_Anchor_Site_A .
+
+ex:Geom_Anchor_Site_A a geo:Geometry ;
+    geo:asWKT "<http://www.opengis.net/def/crs/EPSG/0/25832> POLYGON((0 0, 120 0, 120 80, 0 80, 0 0))"^^geo:wktLiteral .
+
+ex:Anchor_Building1_A a amo:Anchor ;
+    dct:title "Building 1 Anchor A"@en ;
+    amo:isAnchorOf ex:ProjectArea_A ;
+    amo:hasCRSCode "EPSG:25832" ;
+    amo:hasGeometry ex:Geom_Anchor_Building1_A .
+
+ex:Geom_Anchor_Building1_A a geo:Geometry ;
+    geo:asWKT "<http://www.opengis.net/def/crs/EPSG/0/25832> POLYGON((10 10, 50 10, 50 50, 10 50, 10 10))"^^geo:wktLiteral .
+
+ex:Anchor_Building2_A a amo:Anchor ;
+    dct:title "Building 2 Anchor A"@en ;
+    amo:isAnchorOf ex:ProjectArea_A ;
+    amo:hasCRSCode "EPSG:25832" ;
+    ould:hasLinkedData ex:LD_Anchor_Building2_A_Placeholder ;
+    ould:hasUpdateChain ex:Anchor_Building2_A_Placeholder_UC ;
+    rdfs:comment "This anchor uses a georeferenced placeholder Updatable Entity for example purposes. Its LinkedData file holds the footprint polygon of the anchor area in the anchor CRS. The building IFC model linked to this anchor via amo:hasSpatialScope is thereby georeferenced indirectly, which is the aim of the Area Model."@en .
+
+ex:AMO_IFC_SiteModel_v1 a prov:Entity , ould:UpdatableEntity ;
+    dct:title "Area Model IFC v1"@en ;
+    dct:format "application/x-ifc" ;
+    dct:identifier "AMO_SiteModel_v1.ifc" ;
+    prov:generatedAtTime "2025-01-10T09:00:00Z"^^xsd:dateTime ;
+    amo:hasSpatialScope ex:Anchor_Site_A ,
+                       ex:Anchor_Building1_A ,
+                       ex:Anchor_Building2_A .
+
+ex:Building2_Placeholder_UE a ould:UpdatableEntity ;
+    ould:hasIFCModelID "1yH2mU5qX8aC0dF3gJ6nPw" ;
+    ould:hasHash "h_building2_placeholder_v1" ;
+    ould:hasUpdateChain ex:Building2_Placeholder_UC ;
+    ould:hasLinkedData ex:LD_Building2_IFC_placeholder ;
+    amo:hasSpatialScope ex:Anchor_Building2_A ;
+    dct:title "Building 2 placeholder Updatable Entity"@en  .
+
+ex:Building2_Placeholder_UC a ould:UpdateChain ;
+    ould:hasUpdateChainElement ex:Building2_Placeholder_UE_v1 ;
+    dct:title "Building 2 placeholder update chain"@en .
+
+ex:Building2_Placeholder_UE_v1 a ould:Update , time:Instant ;
+    ould:hasUpdatableEntity     ex:Building2_Placeholder_UE ;
+    ould:isUpdateChainElementOf ex:Building2_Placeholder_UC ;
+    time:inXSDDateTime "2025-01-12T11:00:00Z"^^xsd:dateTime ;
+    ocp:hasActualTime  "2025-01-12T11:00:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:Building2_Placeholder_UA_Init ;
+    dct:title "Building 2 placeholder IFC linked"@en  .
+
+ex:Building2_Placeholder_UA_Init a ould:UpdateActivity ;
+    prov:generated ex:Building2_Placeholder_UE_v1 ;
+    ould:hasAffectedLinkedData ex:LD_Building2_IFC_placeholder ;
+    ould:hasNewOfflineData "IFC/Building2_placeholder.ifc" ;
+    ould:hasNewHash "h_building2_placeholder_v1" ;
+    dct:title "Building 2 placeholder IFC reservation"@en  .
+
+ex:LD_Building2_IFC_placeholder a ould:LinkedData ;
+    dct:title "Building 2 IFC (placeholder for later CMA2 steps)"@en ;
+    dct:format "application/x-ifc" ;
+    ould:hasOfflineData "IFC/Building2_placeholder.ifc" ;
+    prov:generatedAtTime "2025-01-12T10:00:00Z"^^xsd:dateTime ;
+    ould:hasChronologyEntry ex:Building2_Placeholder_UE_v1  .
+
+# Anchor placeholder file (georeferenced footprint polygon), introduced through the anchor's own update chain:
+ex:Anchor_Building2_A_Placeholder_UC a ould:UpdateChain ;
+    ould:hasUpdateChainElement ex:Anchor_Building2_A_Placeholder_v1 ;
+    dct:title "Building 2 anchor placeholder update chain"@en .
+
+ex:Anchor_Building2_A_Placeholder_v1 a ould:Update , time:Instant ;
+    ould:hasUpdatableEntity     ex:Anchor_Building2_A ;
+    ould:isUpdateChainElementOf ex:Anchor_Building2_A_Placeholder_UC ;
+    time:inXSDDateTime "2025-01-12T11:00:00Z"^^xsd:dateTime ;
+    ocp:hasActualTime  "2025-01-12T11:00:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:Anchor_Building2_A_Placeholder_UA_Init ;
+    dct:title "Building 2 anchor placeholder file linked"@en .
+
+ex:Anchor_Building2_A_Placeholder_UA_Init a ould:UpdateActivity ;
+    prov:generated ex:Anchor_Building2_A_Placeholder_v1 ;
+    ould:hasAffectedLinkedData ex:LD_Anchor_Building2_A_Placeholder ;
+    ould:hasNewOfflineData "IFC/Anchor_Building2_placeholder.ifc" ;
+    dct:title "Building 2 anchor placeholder file registration"@en .
+
+ex:LD_Anchor_Building2_A_Placeholder a ould:LinkedData ;
+    dct:title "Building 2 anchor area (georeferenced placeholder, footprint polygon)"@en ;
+    dct:format "application/x-ifc" ;
+    ould:hasOfflineData "IFC/Anchor_Building2_placeholder.ifc" ;
+    prov:generatedAtTime "2025-01-12T10:00:00Z"^^xsd:dateTime ;
+    ould:hasChronologyEntry ex:Anchor_Building2_A_Placeholder_v1 .
+
+ex:Building1_UE a ould:UpdatableEntity ;
+    ould:hasIFCModelID "2zJ4oW7sZ0cE2fH5iL8pRy" ;
+    ould:hasHash "h_building1_ifc_v1" ;
+    ould:hasUpdateChain ex:Building1_UC ;
+    ould:hasLinkedData ex:LD_Building1_IFC_v1 ;
+    dct:title "Building 1 Updatable Entity"@en ;
+    amo:hasSpatialScope ex:Anchor_Building1_A .
+
+ex:Building1_UC a ould:UpdateChain ;
+    ould:hasUpdateChainElement ex:Building1_UE_v1 ;
+    dct:title "Building 1 Update Chain"@en  .
+
+ex:Building1_UE_v1 a ould:Update , time:Instant ;
+    ould:hasUpdatableEntity     ex:Building1_UE ;
+    ould:isUpdateChainElementOf ex:Building1_UC ;
+    time:inXSDDateTime "2025-01-15T10:00:00Z"^^xsd:dateTime ;
+    ocp:hasActualTime  "2025-01-15T10:00:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:Building1_UA_Init ;
+    dct:title "Building 1 - Initial Model"@en  .
+
+ex:Building1_UA_Init a ould:UpdateActivity ;
+    prov:generated ex:Building1_UE_v1 ;
+    ould:hasAffectedLinkedData ex:LD_Building1_IFC_v1 ;
+    ould:hasNewOfflineData "IFC/Building1_IFC_v1.ifc" ;
+    ould:hasNewHash "h_building1_ifc_v1" ;
+    dct:title "Building 1 Initialization Activity"@en  .
+
+ex:Building1_IFC_File_v1 a prov:Entity , ould:UpdatableEntity ;
+    dct:title "Building 1 IFC v1"@en ;
+    dct:format "application/x-ifc" ;
+    dct:identifier "Building1_IFC_v1.ifc" ;
+    prov:generatedAtTime "2025-01-15T10:00:00Z"^^xsd:dateTime ;
+    amo:hasSpatialScope ex:Anchor_Building1_A .
+
+ex:LD_Building1_IFC_v1 a ould:LinkedData ;
+    dct:title "Building 1 IFC v1 (LinkedData)"@en ;
+    dct:format "application/x-ifc" ;
+    ould:hasOfflineData "IFC/Building1_IFC_v1.ifc" ;
+    prov:generatedAtTime "2025-01-15T09:30:00Z"^^xsd:dateTime ;
+    ould:hasChronologyEntry ex:Building1_UE_v1  .
+
+# ====================================================================================
+# CMA2_S03_BM-Lifecycle_OCP-OCCP-Integration
+# Goal:
+#   - Attach amo:hasAreaLifecycle on ProjectArea_A to an ocp:Lifecycle with OCCP Phase A (planning).
+#   - Model Building 1 ocp:Lifecycle + occp:PhaseA_Planning (BeginningOfPlanning / CompletionOfPlanning).
+#   - Bridge OCCP instants to the BM using ould:isChronologyEntryOf (planning start on Building1_UE).
+# Demonstrates:
+#   * amo:hasAreaLifecycle, ocp:lifecycleOf for Area and UpdatableEntity
+#   * occp:BeginningOfPlanning, occp:CompletionOfPlanning aligned with Building1_UE_v1
+#   * ould:isChronologyEntryOf from planning instant to Building 1 UE
+# CMA2_S04 is a parallel Office scenario (separate IRIs) with documents and permit in full OULD Window style.
+# ====================================================================================
+
+# Area lifecycle (amo:hasAreaLifecycle → ocp:Lifecycle + OCCP planning phase):
+# Lifecycle for the project area, tracking the overall area development.
+# amo:hasAreaLifecycle is a subproperty of ocp:hasLifecycle.
+ex:ProjectArea_A_LC a ocp:Lifecycle , ocp:Process ;
+    ocp:lifecycleOf ex:ProjectArea_A ;
+    ocp:hasProcessID "CMA2-2025-ProjectArea-A-LC" ;
+    ocp:containsPhase ex:ProjectArea_A_PhA_Planning ;
+    ocp:hasActualBeginning ex:ProjectArea_A_PlanStart ;
+    dct:title "Project Area A Lifecycle"@en  .
+
+# Planning phase for the project area itself
+# This minimal phase satisfies the OCP SHACL constraint requiring
+# each Process to contain at least one Phase.
+ex:ProjectArea_A_PhA_Planning a occp:PhaseA_Planning ;
+    ocp:belongsToProcess ex:ProjectArea_A_LC ;
+    ocp:hasActualBeginning ex:ProjectArea_A_PlanStart ;
+    ocp:hasEstimatedEnd ex:ProjectArea_A_PlanEnd ;
+    dct:title "Project Area A - Planning Phase"@en  .
+
+ex:ProjectArea_A_PlanStart a occp:BeginningOfPlanning ;
+    ocp:startsPhase ex:ProjectArea_A_PhA_Planning ;
+    ocp:belongsToPhase ex:ProjectArea_A_PhA_Planning ;
+    ocp:hasActualTime "2025-01-05T09:00:00Z"^^xsd:dateTime ;
+    dct:title "Project Area A - Planning Start"@en .
+
+ex:ProjectArea_A_PlanEnd a occp:CompletionOfPlanning ;
+    ocp:belongsToProcess ex:ProjectArea_A_LC ;
+    ocp:hasEstimatedTime "2025-06-30T17:00:00Z"^^xsd:dateTime ;
+    dct:title "Project Area A - Planning Completion (Estimated)"@en .
+
+# Building 1 lifecycle (ocp:Lifecycle, OCCP Phase A):
+# Main lifecycle process for Building 1
+ex:Building1_Lifecycle a ocp:Lifecycle , ocp:Process ;
+    ocp:lifecycleOf        ex:Building1_UE ;
+    ocp:hasProcessID       "CMA2-2025-Building1-LC" ;
+    ocp:containsPhase      ex:Building1_PhA_Planning ;
+    ocp:hasActualBeginning ex:PlanningStart_Inst ;
+    dct:title "Building 1 Lifecycle"@en  .
+
+# OCCP planning phase (Phase A) for the building lifecycle
+ex:Building1_PhA_Planning a occp:PhaseA_Planning ;
+    ocp:belongsToProcess   ex:Building1_Lifecycle ;
+    ocp:hasActualBeginning ex:PlanningStart_Inst ;
+    ocp:hasEstimatedEnd    ex:PlanningCompletion_Inst ;
+    dct:title "Building 1 Planning Phase"@en  .
+
+# OCCP time instants (building lifecycle):
+# Start of planning instant
+ex:PlanningStart_Inst a occp:BeginningOfPlanning ;
+    ocp:startsPhase      ex:Building1_PhA_Planning ;
+    ocp:belongsToProcess ex:Building1_Lifecycle ;
+    ocp:hasActualTime    "2025-01-15T10:00:00Z"^^xsd:dateTime ;
+    dct:title "Planning Start"@en  .
+
+# Completion of planning instant (still estimated)
+ex:PlanningCompletion_Inst a occp:CompletionOfPlanning ;
+    ocp:belongsToProcess ex:Building1_Lifecycle ;
+    ocp:hasEstimatedTime "2025-03-31T17:00:00Z"^^xsd:dateTime ;
+    dct:title "Planning Completion (Estimated)"@en  .
+
+# Chronology bridge (OCCP instant → Building 1 UE):
+# Link the planning start instant as chronology entry for the building entity
+ex:PlanningStart_Inst ould:isChronologyEntryOf ex:Building1_UE .
+
+# Optional: treat the first building update as coincident with the
+# lifecycle planning start by sharing the same actual time stamp.
+# This is already reflected in the timestamps of
+# ex:Building1_UE_v1 and ex:PlanningStart_Inst.
+
+
+

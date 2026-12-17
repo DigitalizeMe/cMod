@@ -1,0 +1,7 @@
+@prefix ex: <http://example.org/cma#> .
+@prefix ould: <https://w3id.org/cmod/ould#> .
+
+ex:OBE_Arch_IFC_Entity ould:hasHash "h_obe_arch_ifc_v1" .
+
+ex:OBE_Struct_IFC_Entity ould:hasHash "h_obe_struct_ifc_v1" .
+

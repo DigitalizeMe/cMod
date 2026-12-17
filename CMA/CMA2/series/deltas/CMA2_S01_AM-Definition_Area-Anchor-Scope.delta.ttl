@@ -1,0 +1,137 @@
+@prefix amo: <https://w3id.org/cmod/amo#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix ex: <http://example.org/cma2#> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix ocp: <https://w3id.org/cmod/ocp#> .
+@prefix ould: <https://w3id.org/cmod/ould#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# ====================================================================================
+# CMA2_S01_AM-Definition_Area-Anchor-Scope
+# Goal:
+#   - Establish Building Project A as amo:Area with site and building anchors (CRS, geometry).
+#   - Register an AMO-wide site IFC file (prov:Entity, ould:UpdatableEntity) with amo:hasSpatialScope over all anchors.
+#   - Introduce Building 2 as a minimal ould:UpdatableEntity with OULD Window pattern
+#     (Update / UpdateActivity / LinkedData / hasChronologyEntry), timed after site IFC
+#     generation and before Building 1 in CMA2_S02.
+#   - Give the Building 2 anchor its own georeferenced placeholder file (footprint polygon) with its own
+#     update chain, so the anchor is a second UpdatableEntity next to the Building 2 placeholder model.
+# Demonstrates:
+#   * prov:Collection as AMO cMod container (prov:hadMember)
+#   * amo:Area, amo:Anchor, amo:hasCRS, amo:hasCRSCode, amo:hasGeometry (geo:), amo:hasSpatialScope
+#   * ould:UpdatableEntity, UpdateChain, Update (time:Instant), UpdateActivity, LinkedData
+# CMA2_S02 adds the main Building 1 model and amo:hasSpatialScope linkage from BM to AMO.
+# ====================================================================================
+
+ex:AMO_cMod_Main a prov:Collection ;
+    dct:title "CMA2 Area Model cMod for Building Project A"@en ;
+    prov:hadMember ex:AMO_IFC_SiteModel_v1,
+        ex:ProjectArea_A .
+
+ex:AMO_IFC_SiteModel_v1 a prov:Entity,
+        ould:UpdatableEntity ;
+    dct:format "application/x-ifc" ;
+    dct:identifier "AMO_SiteModel_v1.ifc" ;
+    dct:title "Area Model IFC v1"@en ;
+    prov:generatedAtTime "2025-01-10T09:00:00Z"^^xsd:dateTime ;
+    amo:hasSpatialScope ex:Anchor_Building1_A,
+        ex:Anchor_Building2_A,
+        ex:Anchor_Site_A .
+
+ex:Anchor_Building2_A_Placeholder_UA_Init a ould:UpdateActivity ;
+    dct:title "Building 2 anchor placeholder file registration"@en ;
+    prov:generated ex:Anchor_Building2_A_Placeholder_v1 ;
+    ould:hasAffectedLinkedData ex:LD_Anchor_Building2_A_Placeholder ;
+    ould:hasNewOfflineData "IFC/Anchor_Building2_placeholder.ifc" .
+
+ex:Building2_Placeholder_UA_Init a ould:UpdateActivity ;
+    dct:title "Building 2 placeholder IFC reservation"@en ;
+    prov:generated ex:Building2_Placeholder_UE_v1 ;
+    ould:hasAffectedLinkedData ex:LD_Building2_IFC_placeholder ;
+    ould:hasNewHash "h_building2_placeholder_v1" ;
+    ould:hasNewOfflineData "IFC/Building2_placeholder.ifc" .
+
+ex:Building2_Placeholder_UE a ould:UpdatableEntity ;
+    dct:title "Building 2 placeholder Updatable Entity"@en ;
+    amo:hasSpatialScope ex:Anchor_Building2_A ;
+    ould:hasHash "h_building2_placeholder_v1" ;
+    ould:hasIFCModelID "1yH2mU5qX8aC0dF3gJ6nPw" ;
+    ould:hasLinkedData ex:LD_Building2_IFC_placeholder ;
+    ould:hasUpdateChain ex:Building2_Placeholder_UC .
+
+ex:Geom_Anchor_Building1_A a geo:Geometry ;
+    geo:asWKT "<http://www.opengis.net/def/crs/EPSG/0/25832> POLYGON((10 10, 50 10, 50 50, 10 50, 10 10))"^^geo:wktLiteral .
+
+ex:Geom_Anchor_Site_A a geo:Geometry ;
+    geo:asWKT "<http://www.opengis.net/def/crs/EPSG/0/25832> POLYGON((0 0, 120 0, 120 80, 0 80, 0 0))"^^geo:wktLiteral .
+
+ex:Anchor_Building1_A a amo:Anchor ;
+    dct:title "Building 1 Anchor A"@en ;
+    amo:hasCRSCode "EPSG:25832" ;
+    amo:hasGeometry ex:Geom_Anchor_Building1_A ;
+    amo:isAnchorOf ex:ProjectArea_A .
+
+ex:Anchor_Building2_A_Placeholder_UC a ould:UpdateChain ;
+    dct:title "Building 2 anchor placeholder update chain"@en ;
+    ould:hasUpdateChainElement ex:Anchor_Building2_A_Placeholder_v1 .
+
+ex:Anchor_Site_A a amo:Anchor ;
+    dct:title "Site Boundary A"@en ;
+    amo:hasCRS <http://www.opengis.net/def/crs/EPSG/0/25832> ;
+    amo:hasGeometry ex:Geom_Anchor_Site_A ;
+    amo:isAnchorOf ex:ProjectArea_A .
+
+ex:Building2_Placeholder_UC a ould:UpdateChain ;
+    dct:title "Building 2 placeholder update chain"@en ;
+    ould:hasUpdateChainElement ex:Building2_Placeholder_UE_v1 .
+
+ex:LD_Anchor_Building2_A_Placeholder a ould:LinkedData ;
+    dct:format "application/x-ifc" ;
+    dct:title "Building 2 anchor area (georeferenced placeholder, footprint polygon)"@en ;
+    prov:generatedAtTime "2025-01-12T10:00:00Z"^^xsd:dateTime ;
+    ould:hasChronologyEntry ex:Anchor_Building2_A_Placeholder_v1 ;
+    ould:hasOfflineData "IFC/Anchor_Building2_placeholder.ifc" .
+
+ex:LD_Building2_IFC_placeholder a ould:LinkedData ;
+    dct:format "application/x-ifc" ;
+    dct:title "Building 2 IFC (placeholder for later CMA2 steps)"@en ;
+    prov:generatedAtTime "2025-01-12T10:00:00Z"^^xsd:dateTime ;
+    ould:hasChronologyEntry ex:Building2_Placeholder_UE_v1 ;
+    ould:hasOfflineData "IFC/Building2_placeholder.ifc" .
+
+ex:Anchor_Building2_A_Placeholder_v1 a time:Instant,
+        ould:Update ;
+    dct:title "Building 2 anchor placeholder file linked"@en ;
+    time:inXSDDateTime "2025-01-12T11:00:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:Anchor_Building2_A_Placeholder_UA_Init ;
+    ocp:hasActualTime "2025-01-12T11:00:00Z"^^xsd:dateTime ;
+    ould:hasUpdatableEntity ex:Anchor_Building2_A ;
+    ould:isUpdateChainElementOf ex:Anchor_Building2_A_Placeholder_UC .
+
+ex:Building2_Placeholder_UE_v1 a time:Instant,
+        ould:Update ;
+    dct:title "Building 2 placeholder IFC linked"@en ;
+    time:inXSDDateTime "2025-01-12T11:00:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:Building2_Placeholder_UA_Init ;
+    ocp:hasActualTime "2025-01-12T11:00:00Z"^^xsd:dateTime ;
+    ould:hasUpdatableEntity ex:Building2_Placeholder_UE ;
+    ould:isUpdateChainElementOf ex:Building2_Placeholder_UC .
+
+ex:Anchor_Building2_A a amo:Anchor ;
+    dct:title "Building 2 Anchor A"@en ;
+    rdfs:comment "This anchor uses a georeferenced placeholder Updatable Entity for example purposes. Its LinkedData file holds the footprint polygon of the anchor area in the anchor CRS. The building IFC model linked to this anchor via amo:hasSpatialScope is thereby georeferenced indirectly, which is the aim of the Area Model."@en ;
+    amo:hasCRSCode "EPSG:25832" ;
+    amo:isAnchorOf ex:ProjectArea_A ;
+    ould:hasLinkedData ex:LD_Anchor_Building2_A_Placeholder ;
+    ould:hasUpdateChain ex:Anchor_Building2_A_Placeholder_UC .
+
+ex:ProjectArea_A a amo:Area ;
+    dct:title "Building Project A Area"@en ;
+    amo:hasAnchor ex:Anchor_Building1_A,
+        ex:Anchor_Building2_A,
+        ex:Anchor_Site_A ;
+    amo:hasCRS <http://www.opengis.net/def/crs/EPSG/0/25832> .
+

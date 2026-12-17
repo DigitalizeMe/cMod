@@ -1,0 +1,1078 @@
+@prefix ex:   <http://example.org/cma#> .
+@prefix ould: <https://w3id.org/cmod/ould#> .
+@prefix ocp:  <https://w3id.org/cmod/ocp#> .
+@prefix occp: <https://w3id.org/cmod/occp#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+
+# ====================================================================================
+# CMA_S14_Deconstruction-Phase_Lifecycle-End (carried over from previous series element)
+# ====================================================================================
+
+ex:OfficeBuildingExample_Pr a ocp:Process ;
+    ocp:hasProcessID "CMA-2025-001" ;
+    ocp:containsPhase ex:OBE_PhA ;
+    dct:title "Office Building Example" .
+
+ex:OBE_PhA a occp:PhaseA_Planning ;
+    ocp:belongsToProcess   ex:OfficeBuildingExample_Pr ;
+    ocp:hasActualBeginning ex:OBE_PlanningStart_Inst ;
+    ocp:hasEstimatedEnd    ex:OBE_PlanningCompletion_Inst ;
+    dct:title "OBE Planning Phase" .
+
+ex:OBE_LC_PhA a occp:PhaseA_Planning ;
+    ocp:belongsToProcess   ex:OBE_Building_LC ;
+    ocp:hasActualBeginning ex:OBE_PlanningStart_Inst ;
+    ocp:hasEstimatedEnd    ex:OBE_PlanningCompletion_Inst ;
+    dct:title "OBE Lifecycle Planning Phase" .
+
+ex:OBE_PlanningStart_Inst a occp:BeginningOfPlanning ;
+    ocp:startsPhase      ex:OBE_PhA ;
+    ocp:belongsToProcess ex:OfficeBuildingExample_Pr ;
+    ocp:hasActualTime    "2025-01-01T08:00:00Z"^^xsd:dateTime ;
+    dct:title "Planning Start" .
+
+ex:OBE_PlanningCompletion_Inst a occp:CompletionOfPlanning ;
+    ocp:belongsToProcess ex:OfficeBuildingExample_Pr ;
+    ocp:hasEstimatedTime "2025-03-31T17:00:00Z"^^xsd:dateTime ;
+    dct:title "Planning Completion" .
+
+ex:OBE_Entity a ould:UpdatableEntity ;
+    ould:hasIFCModelID "2NySnXMinGzA1hmsHbFJlU" ;
+    ould:hasHash "h_office_building_example_v1" ;
+    ould:hasUpdateChain ex:OBE_UC_MainBuilding ;
+    ould:hasChronologyEntry ex:OBE_PlanningStart_Inst ;
+    dct:title "OBE Updatable Entity" .
+
+ex:OBE_UC_MainBuilding a ould:UpdateChain ;
+    ould:hasUpdateChainElement ex:OBE_UE_Building_v1 , ex:OBE_UE_PlanningCompletion ;
+    dct:title "Main Building Update Chain" .
+
+ex:OBE_UE_Building_v1 a ould:Update , time:Instant ;
+    ould:hasUpdatableEntity     ex:OBE_Entity ;
+    ould:isUpdateChainElementOf ex:OBE_UC_MainBuilding ;
+    time:inXSDDateTime          "2025-01-01T08:00:00Z"^^xsd:dateTime ;
+    ocp:hasActualTime           "2025-01-01T08:00:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy         ex:OBE_UA_BuildingInit ;
+    dct:title "Building Initialization" .
+
+ex:OBE_UA_BuildingInit a ould:UpdateActivity ;
+    prov:generated ex:OBE_UE_Building_v1 ;
+    ould:hasNewHash "h_office_building_example_v1" ;
+    dct:title "Building Initialization Activity" .
+
+ex:OBE_PlanningStart_Inst ould:isChronologyEntryOf ex:OBE_Entity .
+
+ex:OBE_Building_LC a ocp:Lifecycle , ocp:Process ;
+    ocp:lifecycleOf        ex:OBE_Entity ;
+    ocp:hasActualBeginning ex:OBE_PlanningStart_Inst ;
+    ocp:containsPhase      ex:OBE_LC_PhA ;
+    ocp:hasProcessID       "CMA-2025-001-LC" ;
+    dct:title "OBE Building Lifecycle" .
+
+ex:OBE_Arch_IFC_Entity a ould:UpdatableEntity ;
+    ould:hasIFCModelID "2NySnXMinGzA1hmsHbFJlU" ;
+    ould:hasUpdateChain ex:OBE_UC_Arch ;
+    ould:hasLinkedData ex:LD_OBE_Arch_IFC_v1 ;
+    ould:hasChronologyEntry ex:OBE_PlanningStart_Inst ;
+    ould:hasChild ex:OBE_IfcBuilding_Entity,
+                  ex:OBE_IfcBuildingStorey_Entity,
+                  ex:OBE_IfcSlab_Entity,
+                  ex:OBE_IfcWall_Entity ;
+    dct:title "OBE Architecture IFC Entity" .
+
+ex:OBE_IfcBuilding_Entity a ould:UpdatableEntity ;
+    ould:hasIFCModelID "0EPaYKvLLR5xKkXTE0mNXN" ;
+    ould:hasParent ex:OBE_Arch_IFC_Entity ;
+    ould:hasChild  ex:OBE_Office_Building_Instance_Entity ;
+    dct:title "OBE IFC Building Entity" .
+
+ex:OBE_Office_Building_Instance_Entity a ould:UpdatableEntity ;
+    ould:hasIFCModelID "1cR8mNq4vL0sT6yH2bWpXe" ;
+    ould:hasParent ex:OBE_IfcBuilding_Entity ;
+    dct:title "OBE Office Building Instance Entity" .
+
+ex:OBE_IfcBuildingStorey_Entity a ould:UpdatableEntity ;
+    ould:hasIFCModelID "1XSCtwDtDMHvCMLHY9F2hJ" ;
+    ould:hasParent ex:OBE_Arch_IFC_Entity ;
+    ould:hasChild ex:OBE_Ground_Floor_Entity,
+                  ex:OBE_First_Floor_Entity,
+                  ex:OBE_Second_Floor_Entity,
+                  ex:OBE_Third_Floor_Entity,
+                  ex:OBE_Fourth_Floor_Entity ;
+    dct:title "OBE IFC Building Storey Entity" .
+
+ex:OBE_Ground_Floor_Entity a ould:UpdatableEntity ;
+    ould:hasIFCModelID "0kP3dF7aJ9nU5wE8cY2sBq" ;
+    ould:hasParent ex:OBE_IfcBuildingStorey_Entity ;
+    dct:title "OBE Ground Floor Entity" .
+
+ex:OBE_First_Floor_Entity a ould:UpdatableEntity ;
+    ould:hasIFCModelID "2mQ6tB1hV8cK4nR0yL5wJd" ;
+    ould:hasParent ex:OBE_IfcBuildingStorey_Entity ;
+    dct:title "OBE First Floor Entity" .
+
+ex:OBE_Second_Floor_Entity a ould:UpdatableEntity ;
+    ould:hasIFCModelID "3pS9wE4kX2fN7qT1aC8uHg" ;
+    ould:hasParent ex:OBE_IfcBuildingStorey_Entity ;
+    dct:title "OBE Second Floor Entity" .
+
+ex:OBE_Third_Floor_Entity a ould:UpdatableEntity ;
+    ould:hasIFCModelID "0vY5cH8mD3jP6sW2bF9nLr" ;
+    ould:hasParent ex:OBE_IfcBuildingStorey_Entity ;
+    dct:title "OBE Third Floor Entity" .
+
+ex:OBE_Fourth_Floor_Entity a ould:UpdatableEntity ;
+    ould:hasIFCModelID "1xA7eK0pG5lS9uZ4dH2qMt" ;
+    ould:hasParent ex:OBE_IfcBuildingStorey_Entity ;
+    dct:title "OBE Fourth Floor Entity" .
+
+ex:OBE_IfcSlab_Entity a ould:UpdatableEntity ;
+    ould:hasIFCModelID "2xF1vfwlrH9A$WrJC9Ef2m" ;
+    ould:hasParent ex:OBE_Arch_IFC_Entity ;
+    dct:title "OBE IFC Slab Entity" .
+
+ex:OBE_IfcWall_Entity a ould:UpdatableEntity ;
+    ould:hasIFCModelID "3InV3rEZrUzfI7YFmQRmdr" ;
+    ould:hasParent ex:OBE_Arch_IFC_Entity ;
+    dct:title "OBE IFC Wall Entity" .
+
+ex:OBE_UC_Arch a ould:UpdateChain ;
+    ould:hasUpdateChainElement ex:OBE_UE_Arch_v1 ;
+    dct:title "Architecture Update Chain" .
+
+ex:OBE_UC_Arch ould:hasUpdateChainElement ex:OBE_UE_Arch_AsBuilt .
+ex:OBE_UC_Arch ould:hasUpdateChainElement ex:OBE_UE_Arch_v3 .
+ex:OBE_UC_Arch ould:hasUpdateChainElement ex:OBE_UE_Arch_DeconstructionPlan .
+
+ex:OBE_UE_Arch_v1 a ould:Update , time:Instant ;
+    ould:hasUpdatableEntity     ex:OBE_Arch_IFC_Entity ;
+    ould:isUpdateChainElementOf ex:OBE_UC_Arch ;
+    time:inXSDDateTime          "2025-01-01T08:00:00Z"^^xsd:dateTime ;
+    ocp:hasActualTime           "2025-01-01T08:00:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy         ex:OBE_UA_ArchInit ;
+    dct:title "Architecture Initialization" .
+
+ex:OBE_UA_ArchInit a ould:UpdateActivity ;
+    prov:generated ex:OBE_UE_Arch_v1 ;
+    ould:hasAffectedLinkedData ex:LD_OBE_Arch_IFC_v1 ;
+    ould:hasNewOfflineData "C:\\IFC\\2025-01-01\\OBE_Arch_Ifc4_v1.ifc" ;
+    ould:hasNewHash "h_obe_arch_ifc_v1" ;
+    dct:title "Architecture Initialization Activity" .
+
+ex:OBE_Site_IFC_Entity a ould:UpdatableEntity ;
+    ould:hasIFCModelID "2bC4gN6rJ8tV1wY3fK5hPq" ;
+    ould:hasHash "h_obe_site_ifc_v1" ;
+    ould:hasUpdateChain ex:OBE_UC_Site ;
+    ould:hasLinkedData ex:LD_OBE_Site_IFC_v1 ;
+    ould:hasChronologyEntry ex:OBE_PlanningStart_Inst ;
+    ould:hasChild ex:OBE_IfcSite_Entity,
+                  ex:OBE_IfcGeoElement_Entity ;
+    dct:title "OBE Site IFC Entity" .
+
+ex:OBE_UC_Site a ould:UpdateChain ;
+    ould:hasUpdateChainElement ex:OBE_UE_Site_v1 ;
+    dct:title "Site Update Chain" .
+
+ex:OBE_UE_Site_v1 a ould:Update , time:Instant ;
+    ould:hasUpdatableEntity     ex:OBE_Site_IFC_Entity ;
+    ould:isUpdateChainElementOf ex:OBE_UC_Site ;
+    time:inXSDDateTime          "2025-01-01T08:00:00Z"^^xsd:dateTime ;
+    ocp:hasActualTime           "2025-01-01T08:00:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy         ex:OBE_UA_SiteInit ;
+    dct:title "Site Initialization" .
+
+ex:OBE_UA_SiteInit a ould:UpdateActivity ;
+    prov:generated ex:OBE_UE_Site_v1 ;
+    ould:hasAffectedLinkedData ex:LD_OBE_Site_IFC_v1 ;
+    ould:hasNewOfflineData "C:\\IFC\\2025-01-01\\OBE_Site_Ifc4_v1.ifc" ;
+    ould:hasNewHash "h_obe_site_ifc_v1" ;
+    dct:title "Site Initialization Activity" .
+
+ex:OBE_Struct_IFC_Entity a ould:UpdatableEntity ;
+    ould:hasIFCModelID "3dE8iQ2uL0xA5zC7hM9kRs" ;
+    ould:hasUpdateChain ex:OBE_UC_Struct ;
+    ould:hasLinkedData ex:LD_OBE_Struct_IFC_v1 ;
+    ould:hasChronologyEntry ex:OBE_PlanningStart_Inst ;
+    ould:hasChild ex:OBE_IfcBeam_Entity,
+                  ex:OBE_IfcFooting_Entity,
+                  ex:OBE_IfcColumn_Entity ;
+    dct:title "OBE Structure IFC Entity" .
+
+ex:OBE_UC_Struct a ould:UpdateChain ;
+    ould:hasUpdateChainElement ex:OBE_UE_Struct_v1 , ex:OBE_UE_Struct_AsBuilt ;
+    dct:title "Structure Update Chain" .
+
+ex:OBE_UE_Struct_v1 a ould:Update , time:Instant ;
+    ould:hasUpdatableEntity     ex:OBE_Struct_IFC_Entity ;
+    ould:isUpdateChainElementOf ex:OBE_UC_Struct ;
+    time:inXSDDateTime          "2025-01-01T08:00:00Z"^^xsd:dateTime ;
+    ocp:hasActualTime           "2025-01-01T08:00:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy         ex:OBE_UA_StructInit ;
+    dct:title "Structure Initialization" .
+
+ex:OBE_UA_StructInit a ould:UpdateActivity ;
+    prov:generated ex:OBE_UE_Struct_v1 ;
+    ould:hasAffectedLinkedData ex:LD_OBE_Struct_IFC_v1 ;
+    ould:hasNewOfflineData "C:\\IFC\\2025-01-01\\OBE_Struct_Ifc4_v1.ifc" ;
+    ould:hasNewHash "h_obe_struct_ifc_v1" ;
+    dct:title "Structure Initialization Activity" .
+
+ex:LD_OBE_Arch_IFC_v1 a ould:LinkedData ;
+    dct:title "OBE Architecture IFC v1 (LinkedData)"@en ;
+    dct:format "application/x-ifc" ;
+    ould:hasOfflineData "C:\\IFC\\2025-01-01\\OBE_Arch_Ifc4_v1.ifc" ;
+    prov:generatedAtTime "2025-01-01T07:30:00Z"^^xsd:dateTime ;
+    ould:hasChronologyEntry ex:OBE_UE_Arch_v1 .
+
+ex:LD_OBE_Site_IFC_v1 a ould:LinkedData ;
+    dct:title "OBE Site IFC v1 (LinkedData)"@en ;
+    dct:format "application/x-ifc" ;
+    ould:hasOfflineData "C:\\IFC\\2025-01-01\\OBE_Site_Ifc4_v1.ifc" ;
+    prov:generatedAtTime "2025-01-01T07:30:00Z"^^xsd:dateTime ;
+    ould:hasChronologyEntry ex:OBE_UE_Site_v1 .
+
+ex:LD_OBE_Struct_IFC_v1 a ould:LinkedData ;
+    dct:title "OBE Structure IFC v1 (LinkedData)"@en ;
+    dct:format "application/x-ifc" ;
+    ould:hasOfflineData "C:\\IFC\\2025-01-01\\OBE_Struct_Ifc4_v1.ifc" ;
+    prov:generatedAtTime "2025-01-01T07:30:00Z"^^xsd:dateTime ;
+    ould:hasChronologyEntry ex:OBE_UE_Struct_v1 .
+
+ex:OBE_PlanningStart_Inst ould:isChronologyEntryOf ex:OBE_Arch_IFC_Entity .
+ex:OBE_PlanningStart_Inst ould:isChronologyEntryOf ex:OBE_Site_IFC_Entity .
+ex:OBE_PlanningStart_Inst ould:isChronologyEntryOf ex:OBE_Struct_IFC_Entity .
+
+ex:OBE_BuildingPermitApp_2025_01_15_Entity a ould:LinkedData , ould:UpdatableEntity ;
+    ould:hasChronologyEntry ex:OBE_UE_BuildingPermit_v1 ;
+    ould:hasOnlineData "https://example-docs.org/planning/OBE_Building_Permit_Application_2025_01_15.pdf"^^xsd:anyURI ;
+    ould:hasOfflineData "C:\\Documents\\Planning\\OBE_Building_Permit_Application_2025_01_15.pdf" ;
+    ould:hasHash "h_obe_building_permit_app_v1" ;
+    ould:hasUpdateChain ex:OBE_UC_BuildingPermit ;
+    dct:title "OBE Building Permit Application" ;
+    prov:generatedAtTime "2025-01-15T09:45:00Z"^^xsd:dateTime ;
+    dct:format "application/pdf" .
+
+ex:OBE_InitialDesign_2025_01_20_Entity a ould:LinkedData , ould:UpdatableEntity ;
+    ould:hasChronologyEntry ex:OBE_UE_InitialDesign_v1 ;
+    ould:hasOnlineData "https://example-docs.org/planning/OBE_Initial_Design_2025_01_20.pdf"^^xsd:anyURI ;
+    ould:hasOfflineData "C:\\Documents\\Planning\\OBE_Initial_Design_2025_01_20.pdf" ;
+    ould:hasHash "h_obe_initial_design_v1" ;
+    ould:hasUpdateChain ex:OBE_UC_InitialDesign ;
+    dct:title "OBE Initial Design Concept" ;
+    prov:generatedAtTime "2025-01-20T14:15:00Z"^^xsd:dateTime ;
+    dct:format "application/pdf" .
+
+ex:OBE_UC_BuildingPermit a ould:UpdateChain ;
+    ould:hasUpdateChainElement ex:OBE_UE_BuildingPermit_v1 ;
+    dct:title "Building Permit Update Chain" .
+
+ex:OBE_UC_InitialDesign a ould:UpdateChain ;
+    ould:hasUpdateChainElement ex:OBE_UE_InitialDesign_v1 ;
+    dct:title "Initial Design Update Chain" .
+
+ex:OBE_UE_BuildingPermit_v1 a ould:Update , time:Instant ;
+    ould:hasUpdatableEntity     ex:OBE_BuildingPermitApp_2025_01_15_Entity ;
+    ould:isUpdateChainElementOf ex:OBE_UC_BuildingPermit ;
+    ocp:hasActualTime           "2025-01-14T17:00:00Z"^^xsd:dateTime ;
+    time:inXSDDateTime          "2025-01-15T10:00:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy         ex:OBE_UA_BuildingPermitCreation ;
+    dct:title "Building Permit Creation" .
+
+ex:OBE_UE_InitialDesign_v1 a ould:Update , time:Instant ;
+    ould:hasUpdatableEntity     ex:OBE_InitialDesign_2025_01_20_Entity ;
+    ould:isUpdateChainElementOf ex:OBE_UC_InitialDesign ;
+    ocp:hasActualTime           "2025-01-19T12:30:00Z"^^xsd:dateTime ;
+    time:inXSDDateTime          "2025-01-20T14:30:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy         ex:OBE_UA_InitialDesignCreation ;
+    dct:title "Initial Design Creation" .
+
+ex:OBE_UA_BuildingPermitCreation a ould:UpdateActivity ;
+    prov:generated ex:OBE_UE_BuildingPermit_v1 ;
+    ould:hasAffectedLinkedData ex:OBE_BuildingPermitApp_2025_01_15_Entity ;
+    ould:hasNewOnlineData "https://example-docs.org/planning/OBE_Building_Permit_Application_2025_01_15.pdf"^^xsd:anyURI ;
+    ould:hasNewOfflineData "C:\\Documents\\Planning\\OBE_Building_Permit_Application_2025_01_15.pdf" ;
+    ould:hasNewHash "h_obe_building_permit_app_v1" ;
+    dct:title "Building Permit Creation Activity" .
+
+ex:OBE_UA_InitialDesignCreation a ould:UpdateActivity ;
+    prov:generated ex:OBE_UE_InitialDesign_v1 ;
+    ould:hasAffectedLinkedData ex:OBE_InitialDesign_2025_01_20_Entity ;
+    ould:hasNewOnlineData "https://example-docs.org/planning/OBE_Initial_Design_2025_01_20.pdf"^^xsd:anyURI ;
+    ould:hasNewOfflineData "C:\\Documents\\Planning\\OBE_Initial_Design_2025_01_20.pdf" ;
+    ould:hasNewHash "h_obe_initial_design_v1" ;
+    dct:title "Initial Design Creation Activity" .
+
+ex:OBE_PlanningStart_Inst ould:isChronologyEntryOf ex:OBE_BuildingPermitApp_2025_01_15_Entity .
+ex:OBE_PlanningStart_Inst ould:isChronologyEntryOf ex:OBE_InitialDesign_2025_01_20_Entity .
+
+# S04: second chain element for permit (cumulative S03 must not reference v2 yet)
+ex:OBE_UC_BuildingPermit ould:hasUpdateChainElement ex:OBE_UE_BuildingPermit_v2 .
+
+ex:OBE_PhA ocp:hasActualEnd ex:OBE_PlanningCompletion_Inst_Actual .
+
+ex:OBE_PlanningCompletion_Inst_Actual a occp:CompletionOfPlanning ;
+    ocp:belongsToProcess ex:OfficeBuildingExample_Pr ;
+    ocp:hasActualTime "2025-03-01T17:00:00Z"^^xsd:dateTime ;
+    dct:title "Planning Completion (Actual)" .
+
+ex:OBE_UA_PlanningCompletion a ould:UpdateActivity ;
+    prov:generated ex:OBE_UE_PlanningCompletion ;
+    dct:title "Planning Completion Activity" .
+
+ex:OBE_UE_PlanningCompletion a ould:Update , time:Instant ;
+    ould:hasPredecessor         ex:OBE_UE_Building_v1 ;
+    ould:hasUpdatableEntity     ex:OBE_Entity ;
+    ould:isUpdateChainElementOf ex:OBE_UC_MainBuilding ;
+    ocp:hasActualTime           "2025-03-01T17:00:00Z"^^xsd:dateTime ;
+    time:inXSDDateTime          "2025-03-01T17:00:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy         ex:OBE_UA_PlanningCompletion ;
+    dct:title "Planning Completion Update" .
+
+ex:OBE_BuildingPermitApp_2025_01_15_v2_Entity a ould:LinkedData ;
+    ould:hasChronologyEntry ex:OBE_UE_BuildingPermit_v2 ;
+    ould:hasOnlineData "https://example-docs.org/planning/OBE_Building_Permit_Application_v2.pdf"^^xsd:anyURI ;
+    ould:hasOfflineData "C:\\Documents\\Planning\\OBE_Building_Permit_Application_v2.pdf" ;
+    ould:hasHash "h_obe_building_permit_app_v2" ;
+    dct:title "Building Permit Application v2" ;
+    prov:generatedAtTime "2025-02-28T14:00:00Z"^^xsd:dateTime ;
+    dct:format "application/pdf" .
+
+ex:OBE_UE_BuildingPermit_v2 a ould:Update , time:Instant ;
+    ould:hasUpdatableEntity     ex:OBE_BuildingPermitApp_2025_01_15_Entity ;
+    ould:isUpdateChainElementOf ex:OBE_UC_BuildingPermit ;
+    ould:hasPredecessor         ex:OBE_UE_BuildingPermit_v1 ;
+    ocp:hasActualTime           "2025-03-01T17:00:00Z"^^xsd:dateTime ;
+    time:inXSDDateTime          "2025-03-01T17:00:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy         ex:OBE_UA_BuildingPermitV2 ;
+    dct:title "Building Permit Application v2 introduced"@en .
+
+ex:OBE_UA_BuildingPermitV2 a ould:UpdateActivity ;
+    prov:generated ex:OBE_UE_BuildingPermit_v2 ;
+    ould:hasAffectedLinkedData ex:OBE_BuildingPermitApp_2025_01_15_v2_Entity ;
+    ould:hasPreviousOnlineData "https://example-docs.org/planning/OBE_Building_Permit_Application_2025_01_15.pdf"^^xsd:anyURI ;
+    ould:hasNewOnlineData "https://example-docs.org/planning/OBE_Building_Permit_Application_v2.pdf"^^xsd:anyURI ;
+    ould:hasPreviousOfflineData "C:\\Documents\\Planning\\OBE_Building_Permit_Application_2025_01_15.pdf" ;
+    ould:hasNewOfflineData "C:\\Documents\\Planning\\OBE_Building_Permit_Application_v2.pdf" ;
+    ould:hasNewHash "h_obe_building_permit_app_v2" ;
+    dct:title "Building permit v2 update"@en .
+
+ex:OBE_BuildingPermitApp_2025_01_15_Entity ould:hasLinkedData ex:OBE_BuildingPermitApp_2025_01_15_v2_Entity .
+
+
+
+# Add review phase to main process
+ex:OfficeBuildingExample_Pr ocp:containsPhase ex:OBE_PhB_Review .
+
+ex:OBE_PhB_Review a occp:PhaseB_Review ;
+    ocp:belongsToProcess ex:OfficeBuildingExample_Pr ;
+    ocp:hasActualBeginning ex:OBE_ReviewStart_Inst ;
+    dct:title "OBE Review Phase" .
+
+# Review cycle embedded in the main process
+ex:OBE_CycleA_PlanningReview a occp:CycleA_PlanningReview ;
+    ocp:belongsToProcess ex:OfficeBuildingExample_Pr ;
+    ocp:hasActualBeginning ex:OBE_ReviewStart_Inst ;
+    ocp:hasCycleNumber 1 ;
+    dct:title "OBE Planning Review Cycle" .
+
+# Review start instant
+ex:OBE_ReviewStart_Inst a occp:ReviewStart ;
+    ocp:startsPhase      ex:OBE_PhB_Review ;
+    ocp:startsCycle      ex:OBE_CycleA_PlanningReview ;
+    ocp:belongsToPhase   ex:OBE_PhB_Review ;
+    ocp:hasActualTime    "2025-02-28T09:00:00Z"^^xsd:dateTime ;
+    dct:title "Review Start" .
+
+# Review approval instant (end of cycle and phase modeled via hasActualEnd on the interval)
+ex:OBE_ReviewApproval_Inst a occp:ReviewApproval ;
+    ocp:belongsToProcess ex:OfficeBuildingExample_Pr ;
+    ocp:belongsToPhase   ex:OBE_PhB_Review ;
+    ocp:hasActualTime    "2025-03-01T16:00:00Z"^^xsd:dateTime ;
+    dct:title "Review Approval" .
+
+ex:OBE_CycleA_PlanningReview ocp:hasActualEnd ex:OBE_ReviewApproval_Inst .
+ex:OBE_PhB_Review ocp:hasActualEnd ex:OBE_PlanningCompletion_Inst_Actual .
+
+# Submission of planning draft to review (Phase A → before ReviewStart)
+ex:OBE_SubmissionToReview_Inst a occp:SubmissionToReview ;
+    ocp:belongsToProcess ex:OfficeBuildingExample_Pr ;
+    ocp:belongsToPhase   ex:OBE_PhA ;
+    ocp:hasActualTime    "2025-02-20T10:00:00Z"^^xsd:dateTime ;
+    dct:title "Submission to Review" .
+
+
+
+# Add construction phase to main process
+ex:OfficeBuildingExample_Pr ocp:containsPhase ex:OBE_PhC_Construction .
+
+ex:OBE_PhC_Construction a occp:PhaseC_Construction ;
+    ocp:belongsToProcess   ex:OfficeBuildingExample_Pr ;
+    ocp:hasActualBeginning ex:OBE_ConstructionStart_Inst ;
+    dct:title "OBE Construction Phase" .
+
+ex:OBE_ConstructionStart_Inst a occp:ConstructionStart ;
+    ocp:startsPhase      ex:OBE_PhC_Construction ;
+    ocp:belongsToPhase   ex:OBE_PhC_Construction ;
+    ocp:hasActualTime    "2025-06-01T08:00:00Z"^^xsd:dateTime ;
+    dct:title "Construction Start" .
+
+# (Estimated) end of construction phase – will be refined in later steps
+ex:OBE_ConstructionCompletion_Est_Inst a occp:ConstructionCompletion ;
+    ocp:belongsToProcess  ex:OfficeBuildingExample_Pr ;
+    ocp:belongsToPhase    ex:OBE_PhC_Construction ;
+    ocp:hasEstimatedTime  "2025-12-31T17:00:00Z"^^xsd:dateTime ;
+    dct:title "Construction Completion (Estimated)" .
+
+ex:OBE_PhC_Construction ocp:hasEstimatedEnd ex:OBE_ConstructionCompletion_Est_Inst .
+
+
+
+# Update process to include usage phase
+ex:OfficeBuildingExample_Pr ocp:containsPhase ex:OBE_PhD_Usage .
+
+# Usage phase
+ex:OBE_PhD_Usage a occp:PhaseD_Usage ;
+    ocp:belongsToProcess   ex:OfficeBuildingExample_Pr ;
+    ocp:hasActualBeginning ex:OBE_UsageStart_Inst ;
+    dct:title "OBE Usage Phase" .
+
+ex:OBE_UsageStart_Inst a occp:UsageStart ;
+    ocp:startsPhase      ex:OBE_PhD_Usage ;
+    ocp:belongsToProcess ex:OfficeBuildingExample_Pr ;
+    ocp:belongsToPhase   ex:OBE_PhD_Usage ;
+    ocp:hasActualTime    "2025-12-01T10:00:00Z"^^xsd:dateTime ;
+    dct:title "Usage Start" .
+
+# (Estimated) end of usage phase – will be refined in later lifecycle steps
+ex:OBE_UsageEnd_Est_Inst a time:Instant ;
+    ocp:hasEstimatedTime "2030-12-31T17:00:00Z"^^xsd:dateTime ;
+    dct:title "Usage End (Estimated)" .
+
+ex:OBE_PhD_Usage ocp:hasEstimatedEnd ex:OBE_UsageEnd_Est_Inst .
+
+# Construction completion and acceptance at the end of Phase C
+ex:OBE_ConstructionAcceptance_Inst a occp:ConstructionAcceptance ;
+    ocp:belongsToProcess ex:OfficeBuildingExample_Pr ;
+    ocp:belongsToPhase   ex:OBE_PhC_Construction ;
+    ocp:hasActualTime    "2025-11-30T10:00:00Z"^^xsd:dateTime ;
+    dct:title "Construction Acceptance" .
+
+ex:OBE_PhC_Construction ocp:hasActualEnd ex:OBE_ConstructionAcceptance_Inst .
+ex:OBE_ConstructionAcceptance_Inst ocp:endsPhase ex:OBE_PhC_Construction .
+
+ex:OBE_ConstructionCompletion_Inst a occp:CompletionOfConstruction ;
+    ocp:belongsToProcess ex:OfficeBuildingExample_Pr ;
+    ocp:hasActualTime    "2025-11-30T16:00:00Z"^^xsd:dateTime ;
+    dct:title "Construction Completion" .
+
+# As-Built IFC updates (architecture and structure)
+ex:OBE_UE_Arch_AsBuilt a ould:Update , time:Instant ;
+    ould:hasUpdatableEntity     ex:OBE_Arch_IFC_Entity ;
+    ould:isUpdateChainElementOf ex:OBE_UC_Arch ;
+    ould:hasPredecessor         ex:OBE_UE_Arch_v1 ;
+    time:inXSDDateTime          "2025-11-30T12:00:00Z"^^xsd:dateTime ;
+    ocp:hasActualTime           "2025-11-28T15:00:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy         ex:OBE_UA_Arch_AsBuilt ;
+    dct:title "Arch IFC As-Built" .
+
+ex:OBE_UA_Arch_AsBuilt a ould:UpdateActivity ;
+    prov:generated  ex:OBE_UE_Arch_AsBuilt ;
+    ould:hasAffectedLinkedData ex:LD_OBE_Arch_IFC_AsBuilt ;
+    ould:hasPreviousHash "h_obe_arch_ifc_v1" ;
+    ould:hasNewHash      "h_obe_arch_ifc_asbuilt" ;
+    ould:hasNewOfflineData "C:\\IFC\\2025-11-30\\OBE_Arch_IfC4_AsBuilt.ifc" ;
+    dct:title "Arch IFC As-Built Activity" .
+
+ex:OBE_Arch_IFC_Entity
+    ould:hasLinkedData ex:LD_OBE_Arch_IFC_AsBuilt .
+
+ex:LD_OBE_Arch_IFC_AsBuilt a ould:LinkedData ;
+    dct:title "OBE Architecture IFC As-Built (LinkedData)"@en ;
+    dct:format "application/x-ifc" ;
+    ould:hasOfflineData "C:\\IFC\\2025-11-30\\OBE_Arch_IfC4_AsBuilt.ifc" ;
+    prov:generatedAtTime "2025-11-30T11:45:00Z"^^xsd:dateTime ;
+    ould:hasChronologyEntry ex:OBE_UE_Arch_AsBuilt .
+
+ex:OBE_UE_Struct_AsBuilt a ould:Update , time:Instant ;
+    ould:hasPredecessor         ex:OBE_UE_Struct_v1 ;
+    ould:hasUpdatableEntity     ex:OBE_Struct_IFC_Entity ;
+    ould:isUpdateChainElementOf ex:OBE_UC_Struct ;
+    time:inXSDDateTime          "2025-11-30T12:00:00Z"^^xsd:dateTime ;
+    ocp:hasActualTime           "2025-11-30T12:00:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy         ex:OBE_UA_Struct_AsBuilt ;
+    dct:title "Struct IFC As-Built" .
+
+ex:OBE_UA_Struct_AsBuilt a ould:UpdateActivity ;
+    prov:generated  ex:OBE_UE_Struct_AsBuilt ;
+    ould:hasAffectedLinkedData ex:LD_OBE_Struct_IFC_AsBuilt ;
+    ould:hasPreviousHash "h_obe_struct_ifc_v1" ;
+    ould:hasNewHash      "h_obe_struct_ifc_asbuilt" ;
+    ould:hasNewOfflineData "C:\\IFC\\2025-11-30\\OBE_Struct_IfC4_AsBuilt.ifc" ;
+    dct:title "Struct IFC As-Built Activity" .
+
+ex:OBE_Struct_IFC_Entity
+    ould:hasHash       "h_obe_struct_ifc_asbuilt" ;
+    ould:hasLinkedData ex:LD_OBE_Struct_IFC_AsBuilt .
+
+ex:LD_OBE_Struct_IFC_AsBuilt a ould:LinkedData ;
+    dct:title "OBE Structure IFC As-Built (LinkedData)"@en ;
+    dct:format "application/x-ifc" ;
+    ould:hasOfflineData "C:\\IFC\\2025-11-30\\OBE_Struct_IfC4_AsBuilt.ifc" ;
+    prov:generatedAtTime "2025-11-30T11:45:00Z"^^xsd:dateTime ;
+    ould:hasChronologyEntry ex:OBE_UE_Struct_AsBuilt .
+
+# As-Built report document
+ex:OBE_AsBuilt_Report_2025_11_30_Entity a ould:LinkedData , ould:UpdatableEntity ;
+    ould:hasUpdateChain ex:OBE_UC_AsBuiltReport ;
+    ould:hasChronologyEntry ex:OBE_UE_AsBuiltReport_v1 ;
+    ould:hasOnlineData  "https://example-docs.org/construction/OBE_AsBuilt_Report_2025_11_30.pdf"^^xsd:anyURI ;
+    ould:hasOfflineData "C:\\Documents\\Construction\\OBE_AsBuilt_Report_2025_11_30.pdf" ;
+    ould:hasHash        "h_obe_asbuilt_report_v1" ;
+    prov:generatedAtTime "2025-11-30T17:30:00Z"^^xsd:dateTime ;
+    dct:format  "application/pdf" ;
+    dct:title   "OBE As-Built Report 2025-11-30" .
+
+ex:OBE_UC_AsBuiltReport a ould:UpdateChain ;
+    ould:hasUpdateChainElement ex:OBE_UE_AsBuiltReport_v1 ;
+    dct:title "As-Built report update chain"@en .
+
+ex:OBE_UE_AsBuiltReport_v1 a ould:Update , time:Instant ;
+    ould:hasUpdatableEntity     ex:OBE_AsBuilt_Report_2025_11_30_Entity ;
+    ould:isUpdateChainElementOf ex:OBE_UC_AsBuiltReport ;
+    ocp:hasActualTime           "2025-11-30T18:00:00Z"^^xsd:dateTime ;
+    time:inXSDDateTime          "2025-12-03T09:00:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy         ex:OBE_UA_AsBuiltReport_v1 ;
+    dct:title "As-Built report introduced"@en .
+
+ex:OBE_UA_AsBuiltReport_v1 a ould:UpdateActivity ;
+    prov:generated ex:OBE_UE_AsBuiltReport_v1 ;
+    ould:hasAffectedLinkedData ex:OBE_AsBuilt_Report_2025_11_30_Entity ;
+    ould:hasNewOnlineData "https://example-docs.org/construction/OBE_AsBuilt_Report_2025_11_30.pdf"^^xsd:anyURI ;
+    ould:hasNewOfflineData "C:\\Documents\\Construction\\OBE_AsBuilt_Report_2025_11_30.pdf" ;
+    ould:hasNewHash "h_obe_asbuilt_report_v1" ;
+    dct:title "As-Built report creation"@en .
+
+
+
+# Add warranty and design life phases to the main process
+ex:OfficeBuildingExample_Pr ocp:containsPhase ex:OBE_PhE_Warranty, ex:OBE_PhF_DesignLife, ex:OBE_PhG_Inspection .
+
+# Warranty phase (Phase E)
+ex:OBE_PhE_Warranty a occp:PhaseE_Warranty ;
+    ocp:belongsToProcess   ex:OfficeBuildingExample_Pr ;
+    ocp:hasActualBeginning ex:OBE_WarrantyStart_Inst ;
+    dct:title "OBE Warranty Phase" .
+
+ex:OBE_WarrantyStart_Inst a occp:WarrantyStart ;
+    ocp:startsPhase      ex:OBE_PhE_Warranty ;
+    ocp:belongsToProcess ex:OfficeBuildingExample_Pr ;
+    ocp:belongsToPhase   ex:OBE_PhE_Warranty ;
+    ocp:hasActualTime    "2025-12-02T09:00:00Z"^^xsd:dateTime ;
+    dct:title "Warranty Start" .
+
+# (Estimated) end of warranty phase
+ex:OBE_WarrantyEnd_Est_Inst a time:Instant ;
+    ocp:hasEstimatedTime "2030-12-02T09:00:00Z"^^xsd:dateTime ;
+    dct:title "Warranty End (Estimated)" .
+
+ex:OBE_PhE_Warranty ocp:hasEstimatedEnd ex:OBE_WarrantyEnd_Est_Inst .
+
+# Design life phase (Phase F)
+ex:OBE_PhF_DesignLife a occp:PhaseF_DesignLife ;
+    ocp:belongsToProcess   ex:OfficeBuildingExample_Pr ;
+    ocp:hasActualBeginning ex:OBE_DesignLifeStart_Inst ;
+    dct:title "OBE Design Life Phase" .
+
+ex:OBE_DesignLifeStart_Inst a occp:DesignLifeStart ;
+    ocp:startsPhase      ex:OBE_PhF_DesignLife ;
+    ocp:belongsToProcess ex:OfficeBuildingExample_Pr ;
+    ocp:belongsToPhase   ex:OBE_PhF_DesignLife ;
+    ocp:hasActualTime    "2025-12-01T10:00:00Z"^^xsd:dateTime ;
+    dct:title "Design Life Start" .
+
+# (Estimated) end of design life phase
+ex:OBE_DesignLifeEnd_Est_Inst a time:Instant ;
+    ocp:hasEstimatedTime "2075-12-01T10:00:00Z"^^xsd:dateTime ;
+    dct:title "Design Life End (Estimated)" .
+
+ex:OBE_PhF_DesignLife ocp:hasEstimatedEnd ex:OBE_DesignLifeEnd_Est_Inst .
+
+# Initialize inspection phase (Phase G) – detailed instants will be added in S11
+ex:OBE_PhG_Inspection a occp:PhaseG_Inspection ;
+    ocp:belongsToProcess ex:OfficeBuildingExample_Pr ;
+    dct:title "OBE Inspection Phase" .
+
+
+
+# Add damage phase to main process
+ex:OfficeBuildingExample_Pr ocp:containsPhase ex:OBE_PhK_Damage .
+
+ex:OBE_PhK_Damage a occp:PhaseK_Damage ;
+    ocp:belongsToProcess   ex:OfficeBuildingExample_Pr ;
+    ocp:hasActualBeginning ex:OBE_DamageDetection_Inst ;
+    dct:title "OBE Damage Phase" .
+
+ex:OBE_DamageDetection_Inst a occp:DamageDetection ;
+    ocp:belongsToProcess ex:OfficeBuildingExample_Pr ;
+    ocp:belongsToPhase   ex:OBE_PhK_Damage ;
+    ocp:startsPhase      ex:OBE_PhK_Damage ;
+    ocp:hasActualTime    "2026-03-15T14:00:00Z"^^xsd:dateTime ;
+    dct:title "Damage Detection" .
+
+ex:OBE_DamageObservation_Inst a occp:DamageObservation ;
+    ocp:belongsToProcess ex:OfficeBuildingExample_Pr ;
+    ocp:belongsToPhase   ex:OBE_PhK_Damage ;
+    ocp:hasActualTime    "2026-03-15T15:30:00Z"^^xsd:dateTime ;
+    dct:title "Damage Observation" .
+
+# (Estimated) end of damage phase
+ex:OBE_DamageEnd_Est_Inst a time:Instant ;
+    ocp:hasEstimatedTime "2026-03-31T17:00:00Z"^^xsd:dateTime ;
+    dct:title "Damage End (Estimated)" .
+
+ex:OBE_PhK_Damage ocp:hasEstimatedEnd ex:OBE_DamageEnd_Est_Inst .
+
+# Damage report document
+ex:OBE_DamageReport_2026_03_15_Entity a ould:LinkedData , ould:UpdatableEntity ;
+    ould:hasUpdateChain ex:OBE_UC_DamageReport ;
+    ould:hasChronologyEntry ex:OBE_UE_DamageReport_v1 ;
+    ould:hasOfflineData "C:\\Documents\\Damage\\OBE_DamageReport_2026_03_15.pdf" ;
+    ould:hasOnlineData  "https://example-docs.org/damage/OBE_DamageReport_2026_03_15.pdf"^^xsd:anyURI ;
+    ould:hasHash        "h_obe_damagereport_v1" ;
+    prov:generatedAtTime "2026-03-15T15:45:00Z"^^xsd:dateTime ;
+    dct:format  "application/pdf" ;
+    dct:title   "OBE Damage Report 2026-03-15" .
+
+ex:OBE_UC_DamageReport a ould:UpdateChain ;
+    ould:hasUpdateChainElement ex:OBE_UE_DamageReport_v1 ;
+    dct:title "Damage report update chain"@en .
+
+ex:OBE_UE_DamageReport_v1 a ould:Update , time:Instant ;
+    ould:hasUpdatableEntity     ex:OBE_DamageReport_2026_03_15_Entity ;
+    ould:isUpdateChainElementOf ex:OBE_UC_DamageReport ;
+    ocp:hasActualTime           "2026-03-15T16:00:00Z"^^xsd:dateTime ;
+    time:inXSDDateTime          "2026-03-18T16:00:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy         ex:OBE_UA_DamageReport_v1 ;
+    dct:title "Damage report introduced"@en .
+
+ex:OBE_UA_DamageReport_v1 a ould:UpdateActivity ;
+    prov:generated ex:OBE_UE_DamageReport_v1 ;
+    ould:hasAffectedLinkedData ex:OBE_DamageReport_2026_03_15_Entity ;
+    ould:hasNewOnlineData "https://example-docs.org/damage/OBE_DamageReport_2026_03_15.pdf"^^xsd:anyURI ;
+    ould:hasNewOfflineData "C:\\Documents\\Damage\\OBE_DamageReport_2026_03_15.pdf" ;
+    ould:hasNewHash "h_obe_damagereport_v1" ;
+    dct:title "Damage report creation"@en .
+
+
+
+# Repair phase (Phase L)
+ex:OBE_PhL_Repair a occp:PhaseL_Repair ;
+    ocp:belongsToProcess   ex:OfficeBuildingExample_Pr ;
+    ocp:hasActualBeginning ex:OBE_RepairStart_Inst ;
+    ocp:hasActualEnd       ex:OBE_RepairCompletion_Inst ;
+    dct:title "OBE Repair Phase" .
+
+ex:OBE_RepairStart_Inst a occp:RepairStart ;
+    ocp:belongsToProcess ex:OfficeBuildingExample_Pr ;
+    ocp:belongsToPhase   ex:OBE_PhL_Repair ;
+    ocp:hasActualTime    "2026-04-01T08:00:00Z"^^xsd:dateTime ;
+    ocp:startsPhase      ex:OBE_PhL_Repair ;
+    dct:title "Repair Start" .
+
+ex:OBE_RepairCompletion_Inst a occp:RepairCompletion ;
+    ocp:belongsToProcess ex:OfficeBuildingExample_Pr ;
+    ocp:belongsToPhase   ex:OBE_PhL_Repair ;
+    ocp:hasActualTime    "2026-06-15T16:00:00Z"^^xsd:dateTime ;
+    ocp:endsPhase        ex:OBE_PhL_Repair ;
+    dct:title "Repair Completion" .
+
+# NewComponent event – new facade component
+ex:OBE_NewFacade_Inst a occp:NewComponent ;
+    ocp:belongsToProcess ex:OfficeBuildingExample_Pr ;
+    ocp:belongsToPhase   ex:OBE_PhL_Repair ;
+    ocp:hasActualTime    "2026-05-01T10:00:00Z"^^xsd:dateTime ;
+    dct:title "New Facade Component Event" .
+
+# Logical new facade component as UpdatableEntity
+# ex:OBE_NewFacade_Comp has ould:hasParent ex:OBE_IfcWall_Entity. The wall carries no update chain.
+ex:OBE_NewFacade_Comp a ould:UpdatableEntity ;
+    ould:hasIFCModelID "0fG1kS4wN6zB8cE2jP5mTv" ;
+    ould:hasParent     ex:OBE_IfcWall_Entity ;
+    ould:hasChronologyEntry ex:OBE_NewFacade_Inst ;
+    dct:title "New Facade Component" .
+
+# Lifecycle for the new facade component (also an ocp:Process)
+ex:OBE_NewFacade_LC a ocp:Lifecycle ;
+    ocp:lifecycleOf        ex:OBE_NewFacade_Comp ;
+    ocp:hasActualBeginning ex:OBE_NewFacade_Inst ;
+    ocp:hasActualEnd       ex:OBE_RepairCompletion_Inst ;
+    ocp:containsPhase      ex:OBE_NewFacade_LC_Phase ;
+    ocp:hasProcessID       "CMA-2025-001-NFLC" ;
+    dct:title "New Facade Lifecycle" .
+
+# Helper phase for the new facade lifecycle (satisfies ocp:Process constraints)
+ex:OBE_NewFacade_LC_Phase a ocp:Phase ;
+    ocp:belongsToProcess   ex:OBE_NewFacade_LC ;
+    ocp:hasActualBeginning ex:OBE_NewFacade_Inst ;
+    ocp:hasActualEnd       ex:OBE_RepairCompletion_Inst ;
+    dct:title "New Facade Lifecycle Phase" .
+
+# Temporal ParthoodAssertion for the new facade as part of the building
+ex:OBE_PA_NewFacade a ocp:ParthoodAssertion ;
+    ocp:whole       ex:OBE_Entity ;
+    ocp:member      ex:OBE_NewFacade_Comp ;
+    ocp:validDuring ex:OBE_NewFacade_LC .
+
+# Arch IFC repair update including the new facade
+ex:OBE_UE_Arch_v3 a ould:Update , time:Instant ;
+    ould:hasUpdatableEntity     ex:OBE_Arch_IFC_Entity ;
+    ould:isUpdateChainElementOf ex:OBE_UC_Arch ;
+    ould:hasPredecessor         ex:OBE_UE_Arch_AsBuilt ;
+    time:inXSDDateTime          "2026-06-15T16:00:00Z"^^xsd:dateTime ;
+    ocp:hasActualTime           "2026-06-14T12:00:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy         ex:OBE_UA_Arch_v3 ;
+    dct:title "Arch IFC Repair Model (New Facade)" .
+
+ex:OBE_UA_Arch_v3 a ould:UpdateActivity ;
+    prov:generated   ex:OBE_UE_Arch_v3 ;
+    ould:hasAffectedLinkedData ex:LD_OBE_Arch_IFC_Repair_v1 ;
+    ould:hasPreviousHash "h_obe_arch_ifc_asbuilt" ;
+    ould:hasNewHash      "h_obe_arch_ifc_repair_v1" ;
+    ould:hasNewOfflineData "C:\\IFC\\2026-06-15\\OBE_Arch_ifc4_Repair.ifc" ;
+    dct:title "Arch IFC Repair Update Activity" .
+
+ex:OBE_Arch_IFC_Entity
+    ould:hasLinkedData ex:LD_OBE_Arch_IFC_Repair_v1 .
+
+ex:LD_OBE_Arch_IFC_Repair_v1 a ould:LinkedData ;
+    dct:title "OBE Architecture IFC Repair v1 (LinkedData)"@en ;
+    dct:format "application/x-ifc" ;
+    ould:hasOfflineData "C:\\IFC\\2026-06-15\\OBE_Arch_ifc4_Repair.ifc" ;
+    prov:generatedAtTime "2026-06-15T15:45:00Z"^^xsd:dateTime ;
+    ould:hasChronologyEntry ex:OBE_UE_Arch_v3 .
+
+
+
+# First inspection execution in Phase G
+ex:OBE_InspectionExecution_Inst a occp:InspectionExecution ;
+    ocp:belongsToProcess ex:OfficeBuildingExample_Pr ;
+    ocp:belongsToPhase   ex:OBE_PhG_Inspection ;
+    ocp:hasActualTime    "2026-07-01T09:00:00Z"^^xsd:dateTime ;
+    dct:title "Inspection Execution 2026-07-01" .
+
+# Inspection report document
+ex:OBE_InspectionReport_2026_07_01_Entity a ould:LinkedData , ould:UpdatableEntity ;
+    ould:hasUpdateChain ex:OBE_UC_InspectionReport ;
+    ould:hasChronologyEntry ex:OBE_UE_InspectionReport_v1 ;
+    ould:hasOfflineData "C:\\Documents\\Inspection\\OBE_InspectionReport_2026_07_01.pdf" ;
+    ould:hasOnlineData  "https://example-docs.org/inspection/OBE_InspectionReport_2026_07_01.pdf"^^xsd:anyURI ;
+    ould:hasHash        "h_obe_inspectionreport_v1" ;
+    prov:generatedAtTime "2026-07-01T11:45:00Z"^^xsd:dateTime ;
+    dct:format  "application/pdf" ;
+    dct:title   "OBE Inspection Report 2026-07-01" .
+
+ex:OBE_UC_InspectionReport a ould:UpdateChain ;
+    ould:hasUpdateChainElement ex:OBE_UE_InspectionReport_v1 ;
+    dct:title "Inspection report update chain"@en .
+
+ex:OBE_UE_InspectionReport_v1 a ould:Update , time:Instant ;
+    ould:hasUpdatableEntity     ex:OBE_InspectionReport_2026_07_01_Entity ;
+    ould:isUpdateChainElementOf ex:OBE_UC_InspectionReport ;
+    ocp:hasActualTime           "2026-07-01T12:00:00Z"^^xsd:dateTime ;
+    time:inXSDDateTime          "2026-07-06T12:00:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy         ex:OBE_UA_InspectionReport_v1 ;
+    dct:title "Inspection report introduced"@en .
+
+ex:OBE_UA_InspectionReport_v1 a ould:UpdateActivity ;
+    prov:generated ex:OBE_UE_InspectionReport_v1 ;
+    ould:hasAffectedLinkedData ex:OBE_InspectionReport_2026_07_01_Entity ;
+    ould:hasNewOnlineData "https://example-docs.org/inspection/OBE_InspectionReport_2026_07_01.pdf"^^xsd:anyURI ;
+    ould:hasNewOfflineData "C:\\Documents\\Inspection\\OBE_InspectionReport_2026_07_01.pdf" ;
+    ould:hasNewHash "h_obe_inspectionreport_v1" ;
+    dct:title "Inspection report creation"@en .
+
+# Optional: next regular inspection scheduling within Phase G
+ex:OBE_NextRegularInspection_Inst a occp:NextRegularInspection ;
+    ocp:belongsToProcess ex:OfficeBuildingExample_Pr ;
+    ocp:belongsToPhase   ex:OBE_PhG_Inspection ;
+    ocp:hasActualTime    "2027-07-01T09:00:00Z"^^xsd:dateTime ;
+    dct:title "Next Regular Inspection 2027-07-01" .
+
+
+
+# Add Special Events phase H to the main process
+ex:OfficeBuildingExample_Pr ocp:containsPhase ex:OBE_PhH_SpecialEvents .
+
+ex:OBE_PhH_SpecialEvents a occp:PhaseH_SpecialEvents ;
+    ocp:belongsToProcess   ex:OfficeBuildingExample_Pr ;
+    ocp:hasActualBeginning ex:OBE_SpecialEventStart_Inst ;
+    ocp:containsInstant    ex:OBE_SpecialEventStart_Inst , ex:OBE_WeatherEvent_Inst ;
+    dct:title "OBE Special Events Phase" .
+
+# Special events start instant (generic time:Instant)
+ex:OBE_SpecialEventStart_Inst a time:Instant ;
+    ocp:belongsToProcess ex:OfficeBuildingExample_Pr ;
+    ocp:belongsToPhase   ex:OBE_PhH_SpecialEvents ;
+    ocp:hasActualTime    "2026-08-01T10:00:00Z"^^xsd:dateTime ;
+    dct:title "Special Events Start" .
+
+# Weather event instant within the Special Events phase
+ex:OBE_WeatherEvent_Inst a occp:WeatherEvent ;
+    ocp:belongsToProcess ex:OfficeBuildingExample_Pr ;
+    ocp:belongsToPhase   ex:OBE_PhH_SpecialEvents ;
+    ocp:hasActualTime    "2026-08-15T14:30:00Z"^^xsd:dateTime ;
+    dct:title "Weather Event 2026-08-15" .
+
+# (Estimated) end of special events phase
+ex:OBE_SpecialEventsEnd_Est_Inst a time:Instant ;
+    ocp:hasEstimatedTime "2026-08-31T23:59:59Z"^^xsd:dateTime ;
+    dct:title "Special Events End (Estimated)" .
+
+ex:OBE_PhH_SpecialEvents ocp:hasEstimatedEnd ex:OBE_SpecialEventsEnd_Est_Inst .
+
+# Weather event log as LinkedData
+ex:OBE_WeatherEventLog_2026_08_15_Entity a ould:LinkedData , ould:UpdatableEntity ;
+    ould:hasUpdateChain ex:OBE_UC_WeatherEventLog ;
+    ould:hasChronologyEntry ex:OBE_UE_WeatherEventLog_v1 ;
+    ould:hasOfflineData "C:\\Data\\Sensors\\OBE_WeatherEvent_2026_08_15.json" ;
+    ould:hasHash        "h_obe_weatherlog_v1" ;
+    prov:generatedAtTime "2026-08-15T14:45:00Z"^^xsd:dateTime ;
+    dct:format  "application/json" ;
+    dct:title   "OBE Weather Event Log 2026-08-15" .
+
+ex:OBE_UC_WeatherEventLog a ould:UpdateChain ;
+    ould:hasUpdateChainElement ex:OBE_UE_WeatherEventLog_v1 ;
+    dct:title "Weather event log update chain"@en .
+
+ex:OBE_UE_WeatherEventLog_v1 a ould:Update , time:Instant ;
+    ould:hasUpdatableEntity     ex:OBE_WeatherEventLog_2026_08_15_Entity ;
+    ould:isUpdateChainElementOf ex:OBE_UC_WeatherEventLog ;
+    ocp:hasActualTime           "2026-08-15T10:00:00Z"^^xsd:dateTime ;
+    time:inXSDDateTime          "2026-08-15T15:00:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy         ex:OBE_UA_WeatherEventLog_v1 ;
+    dct:title "Weather log introduced"@en .
+
+ex:OBE_UA_WeatherEventLog_v1 a ould:UpdateActivity ;
+    prov:generated ex:OBE_UE_WeatherEventLog_v1 ;
+    ould:hasAffectedLinkedData ex:OBE_WeatherEventLog_2026_08_15_Entity ;
+    ould:hasNewOfflineData "C:\\Data\\Sensors\\OBE_WeatherEvent_2026_08_15.json" ;
+    ould:hasNewHash "h_obe_weatherlog_v1" ;
+    dct:title "Weather log creation"@en .
+
+
+
+# Actual design life end instant (replacing the previously estimated end)
+ex:OBE_DesignLifeEnd_Inst a occp:DesignLifeEnd ;
+    ocp:belongsToProcess ex:OfficeBuildingExample_Pr ;
+    ocp:belongsToPhase   ex:OBE_PhF_DesignLife ;
+    ocp:hasActualTime    "2075-12-01T10:00:00Z"^^xsd:dateTime ;
+    dct:title "Design Life End" .
+
+# Phase F (Design Life) now has an actual end in addition to the estimated end
+ex:OBE_PhF_DesignLife ocp:hasActualEnd ex:OBE_DesignLifeEnd_Inst .
+
+# The DesignLifeEnd instant also explicitly ends the DesignLife phase
+ex:OBE_DesignLifeEnd_Inst ocp:endsPhase ex:OBE_PhF_DesignLife .
+
+
+
+# Add deconstruction phase M to the main process
+ex:OfficeBuildingExample_Pr ocp:containsPhase ex:OBE_PhM_Deconstruction .
+
+ex:OBE_PhM_Deconstruction a occp:PhaseM_Deconstruction ;
+    ocp:belongsToProcess   ex:OfficeBuildingExample_Pr ;
+    ocp:hasActualBeginning ex:OBE_DeconstructionStart_Inst ;
+    ocp:hasActualEnd       ex:OBE_DeconstructionCompletion_Inst ;
+    dct:title "OBE Deconstruction Phase" .
+
+# Deconstruction start instant
+ex:OBE_DeconstructionStart_Inst a occp:DeconstructionStart ;
+    ocp:belongsToProcess ex:OfficeBuildingExample_Pr ;
+    ocp:hasActualTime    "2075-12-02T08:00:00Z"^^xsd:dateTime ;
+    ocp:startsPhase      ex:OBE_PhM_Deconstruction ;
+    dct:title "Deconstruction Start" .
+
+# Deconstruction completion instant
+ex:OBE_DeconstructionCompletion_Inst a occp:DeconstructionCompletion ;
+    ocp:belongsToProcess ex:OfficeBuildingExample_Pr ;
+    ocp:endsPhase      ex:OBE_PhM_Deconstruction ;
+    ocp:hasActualTime    "2075-12-31T16:00:00Z"^^xsd:dateTime ;
+    dct:title "Deconstruction Completion" .
+
+# The building lifecycle ends at the Completion of Deconstruction Transition.
+ex:OBE_Building_LC ocp:hasActualEnd ex:OBE_CompletionOfDeconstruction_T .
+
+# Completion of Deconstruction Transition (used in case several deconstruction completions are needed)
+ex:OBE_CompletionOfDeconstruction_T a occp:CompletionOfDeconstruction ;
+    ocp:belongsToProcess ex:OfficeBuildingExample_Pr ;
+    ocp:hasActualTime    "2075-12-31T16:00:01Z"^^xsd:dateTime ;
+    dct:title "Completion of Deconstruction" .
+
+# Deconstruction plan IFC update for the architecture model
+ex:OBE_UE_Arch_DeconstructionPlan a ould:Update , time:Instant ;
+    ould:hasUpdatableEntity     ex:OBE_Arch_IFC_Entity ;
+    ould:isUpdateChainElementOf ex:OBE_UC_Arch ;
+    ould:hasPredecessor         ex:OBE_UE_Arch_v3 ;
+    time:inXSDDateTime          "2074-12-31T12:00:00Z"^^xsd:dateTime ;
+    ocp:hasActualTime           "2074-12-31T12:00:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy         ex:OBE_UA_Arch_DeconstructionPlan ;
+    dct:title "Arch IFC Deconstruction Plan" .
+
+ex:OBE_UA_Arch_DeconstructionPlan a ould:UpdateActivity ;
+    prov:generated   ex:OBE_UE_Arch_DeconstructionPlan ;
+    ould:hasAffectedLinkedData ex:LD_OBE_Arch_IFC_DeconstructionPlan ;
+    ould:hasPreviousHash "h_obe_arch_ifc_repair_v1" ;
+    ould:hasNewHash      "h_obe_arch_ifc_deconstructionplan_v1" ;
+    ould:hasNewOfflineData "C:\\IFC\\2074-12-31\\OBE_Arch_ifc4_DeconstructionPlan.ifc" ;
+    dct:title "Arch IFC Deconstruction Plan Activity" .
+
+ex:OBE_Arch_IFC_Entity
+    ould:hasHash       "h_obe_arch_ifc_deconstructionplan_v1" ;
+    ould:hasLinkedData ex:LD_OBE_Arch_IFC_DeconstructionPlan .
+
+ex:LD_OBE_Arch_IFC_DeconstructionPlan a ould:LinkedData ;
+    dct:title "OBE Architecture IFC Deconstruction Plan (LinkedData)"@en ;
+    dct:format "application/x-ifc" ;
+    ould:hasOfflineData "C:\\IFC\\2074-12-31\\OBE_Arch_ifc4_DeconstructionPlan.ifc" ;
+    prov:generatedAtTime "2074-12-31T11:30:00Z"^^xsd:dateTime ;
+    ould:hasChronologyEntry ex:OBE_UE_Arch_DeconstructionPlan .
+
+# Final deconstruction report document
+ex:OBE_DeconstructionReport_2075_12_31_Entity a ould:LinkedData , ould:UpdatableEntity ;
+    ould:hasUpdateChain ex:OBE_UC_DeconstructionReport ;
+    ould:hasChronologyEntry ex:OBE_UE_DeconstructionReport_v1 ;
+    ould:hasOfflineData "C:\\Documents\\Deconstruction\\OBE_DeconstructionReport_2075_12_31.pdf" ;
+    ould:hasHash        "h_obe_deconstructionreport_v1" ;
+    prov:generatedAtTime "2075-12-31T17:45:00Z"^^xsd:dateTime ;
+    dct:format  "application/pdf" ;
+    dct:title   "OBE Deconstruction Report 2075-12-31" .
+
+ex:OBE_UC_DeconstructionReport a ould:UpdateChain ;
+    ould:hasUpdateChainElement ex:OBE_UE_DeconstructionReport_v1 ;
+    dct:title "Deconstruction report update chain"@en .
+
+ex:OBE_UE_DeconstructionReport_v1 a ould:Update , time:Instant ;
+    ould:hasUpdatableEntity     ex:OBE_DeconstructionReport_2075_12_31_Entity ;
+    ould:isUpdateChainElementOf ex:OBE_UC_DeconstructionReport ;
+    ocp:hasActualTime           "2075-12-31T18:00:00Z"^^xsd:dateTime ;
+    time:inXSDDateTime          "2075-12-31T18:00:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy         ex:OBE_UA_DeconstructionReport_v1 ;
+    dct:title "Deconstruction report introduced"@en .
+
+ex:OBE_UA_DeconstructionReport_v1 a ould:UpdateActivity ;
+    prov:generated ex:OBE_UE_DeconstructionReport_v1 ;
+    ould:hasAffectedLinkedData ex:OBE_DeconstructionReport_2075_12_31_Entity ;
+    ould:hasNewOfflineData "C:\\Documents\\Deconstruction\\OBE_DeconstructionReport_2075_12_31.pdf" ;
+    ould:hasNewHash "h_obe_deconstructionreport_v1" ;
+    dct:title "Deconstruction report creation"@en .
+
+
+# ====================================================================================
+# CMA_S15_Lifecycle-Summary_Complete-Documentation
+# Goal:
+#   - After deconstruction, add summary PDF, lessons learned, and a zip archive—each as
+#     LinkedData + UpdatableEntity with its own UpdateChain (introducing Update is OULD, not
+#     an OCCP instant).
+# Context:
+#   - Closes the example with post hoc documentation; reuses no extra OCCP phase beyond S14.
+# ====================================================================================
+
+# CMA_S15_Lifecycle-Summary_Complete-Documentation
+# Goal:
+#   - After deconstruction, add summary PDF, lessons learned, and a zip archive—each as
+#     LinkedData + UpdatableEntity with its own UpdateChain (introducing Update is OULD, not
+#     an OCCP instant).
+# Context:
+#   - Closes the example with post hoc documentation; reuses no extra OCCP phase beyond S14.
+# ====================================================================================
+
+# Lifecycle summary, lessons learned, complete documentation archive (post deconstruction)
+# Lifecycle summary document at lifecycle end
+ex:OBE_LifecycleSummary_2076_01_01_Entity a ould:LinkedData , ould:UpdatableEntity ;
+    ould:hasUpdateChain ex:OBE_UC_LifecycleSummary ;
+    ould:hasChronologyEntry ex:OBE_UE_LifecycleSummary_v1 ;
+    ould:hasOfflineData "C:\\Documents\\Summary\\OBE_LifecycleSummary_2076_01_01.pdf" ;
+    ould:hasHash        "h_obe_lifecycle_summary_v1" ;
+    prov:generatedAtTime "2076-01-01T09:45:00Z"^^xsd:dateTime ;
+    dct:format  "application/pdf" ;
+    dct:title   "OBE Lifecycle Summary 2076-01-01" .
+
+ex:OBE_UC_LifecycleSummary a ould:UpdateChain ;
+    ould:hasUpdateChainElement ex:OBE_UE_LifecycleSummary_v1 ;
+    dct:title "Lifecycle summary update chain"@en .
+
+ex:OBE_UE_LifecycleSummary_v1 a ould:Update , time:Instant ;
+    ould:hasUpdatableEntity     ex:OBE_LifecycleSummary_2076_01_01_Entity ;
+    ould:isUpdateChainElementOf ex:OBE_UC_LifecycleSummary ;
+    ocp:hasActualTime           "2076-01-01T10:00:00Z"^^xsd:dateTime ;
+    time:inXSDDateTime          "2076-01-01T10:00:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy         ex:OBE_UA_LifecycleSummary_v1 ;
+    dct:title "Lifecycle summary introduced"@en .
+
+ex:OBE_UA_LifecycleSummary_v1 a ould:UpdateActivity ;
+    prov:generated ex:OBE_UE_LifecycleSummary_v1 ;
+    ould:hasAffectedLinkedData ex:OBE_LifecycleSummary_2076_01_01_Entity ;
+    ould:hasNewOfflineData "C:\\Documents\\Summary\\OBE_LifecycleSummary_2076_01_01.pdf" ;
+    ould:hasNewHash "h_obe_lifecycle_summary_v1" ;
+    dct:title "Lifecycle summary creation"@en .
+
+# Lessons learned document
+ex:OBE_LessonsLearned_2076_01_01_Entity a ould:LinkedData , ould:UpdatableEntity ;
+    ould:hasUpdateChain ex:OBE_UC_LessonsLearned ;
+    ould:hasChronologyEntry ex:OBE_UE_LessonsLearned_v1 ;
+    ould:hasOfflineData "C:\\Documents\\Summary\\OBE_LessonsLearned_2076_01_01.pdf" ;
+    ould:hasHash        "h_obe_lessons_learned_v1" ;
+    prov:generatedAtTime "2076-01-01T10:15:00Z"^^xsd:dateTime ;
+    dct:format  "application/pdf" ;
+    dct:title   "OBE Lessons Learned 2076-01-01" .
+
+ex:OBE_UC_LessonsLearned a ould:UpdateChain ;
+    ould:hasUpdateChainElement ex:OBE_UE_LessonsLearned_v1 ;
+    dct:title "Lessons learned update chain"@en .
+
+ex:OBE_UE_LessonsLearned_v1 a ould:Update , time:Instant ;
+    ould:hasUpdatableEntity     ex:OBE_LessonsLearned_2076_01_01_Entity ;
+    ould:isUpdateChainElementOf ex:OBE_UC_LessonsLearned ;
+    ocp:hasActualTime           "2076-01-01T10:00:00Z"^^xsd:dateTime ;
+    time:inXSDDateTime          "2076-01-01T10:30:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy         ex:OBE_UA_LessonsLearned_v1 ;
+    dct:title "Lessons learned introduced"@en .
+
+ex:OBE_UA_LessonsLearned_v1 a ould:UpdateActivity ;
+    prov:generated ex:OBE_UE_LessonsLearned_v1 ;
+    ould:hasAffectedLinkedData ex:OBE_LessonsLearned_2076_01_01_Entity ;
+    ould:hasNewOfflineData "C:\\Documents\\Summary\\OBE_LessonsLearned_2076_01_01.pdf" ;
+    ould:hasNewHash "h_obe_lessons_learned_v1" ;
+    dct:title "Lessons learned creation"@en .
+
+# Complete documentation archive (e.g. ZIP container)
+ex:OBE_CompleteDocumentation_Archive_Entity a ould:LinkedData , ould:UpdatableEntity ;
+    ould:hasUpdateChain ex:OBE_UC_CompleteDocumentationArchive ;
+    ould:hasChronologyEntry ex:OBE_UE_CompleteDocumentationArchive_v1 ;
+    ould:hasOfflineData "C:\\Archives\\OBE_CompleteDocumentation_Archive.zip" ;
+    ould:hasHash        "h_obe_complete_doc_archive_v1" ;
+    prov:generatedAtTime "2076-01-01T10:45:00Z"^^xsd:dateTime ;
+    dct:format  "application/zip" ;
+    dct:title   "OBE Complete Documentation Archive" .
+
+ex:OBE_UC_CompleteDocumentationArchive a ould:UpdateChain ;
+    ould:hasUpdateChainElement ex:OBE_UE_CompleteDocumentationArchive_v1 ;
+    dct:title "Complete documentation archive update chain"@en .
+
+ex:OBE_UE_CompleteDocumentationArchive_v1 a ould:Update , time:Instant ;
+    ould:hasUpdatableEntity     ex:OBE_CompleteDocumentation_Archive_Entity ;
+    ould:isUpdateChainElementOf ex:OBE_UC_CompleteDocumentationArchive ;
+    ocp:hasActualTime           "2076-01-01T11:00:00Z"^^xsd:dateTime ;
+    time:inXSDDateTime          "2076-01-01T11:00:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy         ex:OBE_UA_CompleteDocumentationArchive_v1 ;
+    dct:title "Complete documentation archive introduced"@en .
+
+ex:OBE_UA_CompleteDocumentationArchive_v1 a ould:UpdateActivity ;
+    prov:generated ex:OBE_UE_CompleteDocumentationArchive_v1 ;
+    ould:hasAffectedLinkedData ex:OBE_CompleteDocumentation_Archive_Entity ;
+    ould:hasNewOfflineData "C:\\Archives\\OBE_CompleteDocumentation_Archive.zip" ;
+    ould:hasNewHash "h_obe_complete_doc_archive_v1" ;
+    dct:title "Complete documentation archive creation"@en .

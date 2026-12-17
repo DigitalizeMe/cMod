@@ -1,0 +1,99 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix ex: <http://example.org/cma#> .
+@prefix occp: <https://w3id.org/cmod/occp#> .
+@prefix ocp: <https://w3id.org/cmod/ocp#> .
+@prefix ould: <https://w3id.org/cmod/ould#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# ====================================================================================
+# CMA_S10_Repair-Phase_Nested-Lifecycle-NewComponent
+# Goal:
+#   - Model repair phase L, nested lifecycle for a new facade component, parthood over the
+#     repair interval, and a further architecture IFC revision (repair file).
+# Context:
+#   - Combines OCCP repair events with OULD LinkedData / Update predecessor chains.
+# ====================================================================================
+
+ex:OBE_PA_NewFacade a ocp:ParthoodAssertion ;
+    ocp:member ex:OBE_NewFacade_Comp ;
+    ocp:validDuring ex:OBE_NewFacade_LC ;
+    ocp:whole ex:OBE_Entity .
+
+ex:OBE_Arch_IFC_Entity ould:hasHash "h_obe_arch_ifc_repair_v1" ;
+    ould:hasLinkedData ex:LD_OBE_Arch_IFC_Repair_v1 .
+
+ex:OBE_NewFacade_LC_Phase a ocp:Phase ;
+    dct:title "New Facade Lifecycle Phase" ;
+    ocp:belongsToProcess ex:OBE_NewFacade_LC ;
+    ocp:hasActualBeginning ex:OBE_NewFacade_Inst ;
+    ocp:hasActualEnd ex:OBE_RepairCompletion_Inst .
+
+ex:OBE_RepairStart_Inst a occp:RepairStart ;
+    dct:title "Repair Start" ;
+    ocp:belongsToPhase ex:OBE_PhL_Repair ;
+    ocp:belongsToProcess ex:OfficeBuildingExample_Pr ;
+    ocp:hasActualTime "2026-04-01T08:00:00Z"^^xsd:dateTime ;
+    ocp:startsPhase ex:OBE_PhL_Repair .
+
+ex:OBE_UA_Arch_v3 a ould:UpdateActivity ;
+    dct:title "Arch IFC Repair Update Activity" ;
+    prov:generated ex:OBE_UE_Arch_v3 ;
+    ould:hasAffectedLinkedData ex:LD_OBE_Arch_IFC_Repair_v1 ;
+    ould:hasNewHash "h_obe_arch_ifc_repair_v1" ;
+    ould:hasNewOfflineData "C:\\IFC\\2026-06-15\\OBE_Arch_ifc4_Repair.ifc" ;
+    ould:hasPreviousHash "h_obe_arch_ifc_asbuilt" .
+
+ex:LD_OBE_Arch_IFC_Repair_v1 a ould:LinkedData ;
+    dct:format "application/x-ifc" ;
+    dct:title "OBE Architecture IFC Repair v1 (LinkedData)"@en ;
+    prov:generatedAtTime "2026-06-15T15:45:00Z"^^xsd:dateTime ;
+    ould:hasChronologyEntry ex:OBE_UE_Arch_v3 ;
+    ould:hasOfflineData "C:\\IFC\\2026-06-15\\OBE_Arch_ifc4_Repair.ifc" .
+
+ex:OBE_NewFacade_Comp a ould:UpdatableEntity ;
+    dct:title "New Facade Component" ;
+    ould:hasChronologyEntry ex:OBE_NewFacade_Inst ;
+    ould:hasIFCModelID "0fG1kS4wN6zB8cE2jP5mTv" ;
+    ould:hasParent ex:OBE_IfcWall_Entity .
+
+ex:OBE_NewFacade_LC a ocp:Lifecycle ;
+    dct:title "New Facade Lifecycle" ;
+    ocp:containsPhase ex:OBE_NewFacade_LC_Phase ;
+    ocp:hasActualBeginning ex:OBE_NewFacade_Inst ;
+    ocp:hasActualEnd ex:OBE_RepairCompletion_Inst ;
+    ocp:hasProcessID "CMA-2025-001-NFLC" ;
+    ocp:lifecycleOf ex:OBE_NewFacade_Comp .
+
+ex:OBE_UE_Arch_v3 a time:Instant,
+        ould:Update ;
+    dct:title "Arch IFC Repair Model (New Facade)" ;
+    time:inXSDDateTime "2026-06-15T16:00:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:OBE_UA_Arch_v3 ;
+    ocp:hasActualTime "2026-06-14T12:00:00Z"^^xsd:dateTime ;
+    ould:hasPredecessor ex:OBE_UE_Arch_AsBuilt ;
+    ould:hasUpdatableEntity ex:OBE_Arch_IFC_Entity ;
+    ould:isUpdateChainElementOf ex:OBE_UC_Arch .
+
+ex:OBE_UC_Arch ould:hasUpdateChainElement ex:OBE_UE_Arch_v3 .
+
+ex:OBE_NewFacade_Inst a occp:NewComponent ;
+    dct:title "New Facade Component Event" ;
+    ocp:belongsToPhase ex:OBE_PhL_Repair ;
+    ocp:belongsToProcess ex:OfficeBuildingExample_Pr ;
+    ocp:hasActualTime "2026-05-01T10:00:00Z"^^xsd:dateTime .
+
+ex:OBE_RepairCompletion_Inst a occp:RepairCompletion ;
+    dct:title "Repair Completion" ;
+    ocp:belongsToPhase ex:OBE_PhL_Repair ;
+    ocp:belongsToProcess ex:OfficeBuildingExample_Pr ;
+    ocp:endsPhase ex:OBE_PhL_Repair ;
+    ocp:hasActualTime "2026-06-15T16:00:00Z"^^xsd:dateTime .
+
+ex:OBE_PhL_Repair a occp:PhaseL_Repair ;
+    dct:title "OBE Repair Phase" ;
+    ocp:belongsToProcess ex:OfficeBuildingExample_Pr ;
+    ocp:hasActualBeginning ex:OBE_RepairStart_Inst ;
+    ocp:hasActualEnd ex:OBE_RepairCompletion_Inst .
+

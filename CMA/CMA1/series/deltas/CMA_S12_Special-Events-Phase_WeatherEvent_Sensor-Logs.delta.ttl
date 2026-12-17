@@ -1,0 +1,74 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix ex: <http://example.org/cma#> .
+@prefix occp: <https://w3id.org/cmod/occp#> .
+@prefix ocp: <https://w3id.org/cmod/ocp#> .
+@prefix ould: <https://w3id.org/cmod/ould#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# ====================================================================================
+# CMA_S12_Special-Events-Phase_WeatherEvent_Sensor-Logs
+# Goal:
+#   - Add phase H (special events), weather-event instant, and a sensor/JSON log as
+#     LinkedData with introducing Update/Activity.
+# Context:
+#   - Shows non-IFC, non-PDF artefact in the same CMA pattern.
+# ====================================================================================
+
+ex:OBE_SpecialEventsEnd_Est_Inst a time:Instant ;
+    dct:title "Special Events End (Estimated)" ;
+    ocp:hasEstimatedTime "2026-08-31T23:59:59Z"^^xsd:dateTime .
+
+ex:OBE_UA_WeatherEventLog_v1 a ould:UpdateActivity ;
+    dct:title "Weather log creation"@en ;
+    prov:generated ex:OBE_UE_WeatherEventLog_v1 ;
+    ould:hasAffectedLinkedData ex:OBE_WeatherEventLog_2026_08_15_Entity ;
+    ould:hasNewHash "h_obe_weatherlog_v1" ;
+    ould:hasNewOfflineData "C:\\Data\\Sensors\\OBE_WeatherEvent_2026_08_15.json" .
+
+ex:OBE_WeatherEvent_Inst a occp:WeatherEvent ;
+    dct:title "Weather Event 2026-08-15" ;
+    ocp:belongsToPhase ex:OBE_PhH_SpecialEvents ;
+    ocp:belongsToProcess ex:OfficeBuildingExample_Pr ;
+    ocp:hasActualTime "2026-08-15T14:30:00Z"^^xsd:dateTime .
+
+ex:OBE_SpecialEventStart_Inst a time:Instant ;
+    dct:title "Special Events Start" ;
+    ocp:belongsToPhase ex:OBE_PhH_SpecialEvents ;
+    ocp:belongsToProcess ex:OfficeBuildingExample_Pr ;
+    ocp:hasActualTime "2026-08-01T10:00:00Z"^^xsd:dateTime .
+
+ex:OBE_UC_WeatherEventLog a ould:UpdateChain ;
+    dct:title "Weather event log update chain"@en ;
+    ould:hasUpdateChainElement ex:OBE_UE_WeatherEventLog_v1 .
+
+ex:OBE_WeatherEventLog_2026_08_15_Entity a ould:LinkedData,
+        ould:UpdatableEntity ;
+    dct:format "application/json" ;
+    dct:title "OBE Weather Event Log 2026-08-15" ;
+    prov:generatedAtTime "2026-08-15T14:45:00Z"^^xsd:dateTime ;
+    ould:hasChronologyEntry ex:OBE_UE_WeatherEventLog_v1 ;
+    ould:hasHash "h_obe_weatherlog_v1" ;
+    ould:hasOfflineData "C:\\Data\\Sensors\\OBE_WeatherEvent_2026_08_15.json" ;
+    ould:hasUpdateChain ex:OBE_UC_WeatherEventLog .
+
+ex:OBE_PhH_SpecialEvents a occp:PhaseH_SpecialEvents ;
+    dct:title "OBE Special Events Phase" ;
+    ocp:belongsToProcess ex:OfficeBuildingExample_Pr ;
+    ocp:containsInstant ex:OBE_SpecialEventStart_Inst,
+        ex:OBE_WeatherEvent_Inst ;
+    ocp:hasActualBeginning ex:OBE_SpecialEventStart_Inst ;
+    ocp:hasEstimatedEnd ex:OBE_SpecialEventsEnd_Est_Inst .
+
+ex:OBE_UE_WeatherEventLog_v1 a time:Instant,
+        ould:Update ;
+    dct:title "Weather log introduced"@en ;
+    time:inXSDDateTime "2026-08-15T15:00:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:OBE_UA_WeatherEventLog_v1 ;
+    ocp:hasActualTime "2026-08-15T10:00:00Z"^^xsd:dateTime ;
+    ould:hasUpdatableEntity ex:OBE_WeatherEventLog_2026_08_15_Entity ;
+    ould:isUpdateChainElementOf ex:OBE_UC_WeatherEventLog .
+
+ex:OfficeBuildingExample_Pr ocp:containsPhase ex:OBE_PhH_SpecialEvents .
+

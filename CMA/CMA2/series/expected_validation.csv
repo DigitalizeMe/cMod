@@ -1,0 +1,5 @@
+datei;erwartung;pipeline;ontologien;erwartete_verstoesse;status;quelle;anmerkung
+CMA2_S01_AM-Definition_Area-Anchor-Scope.ttl;gueltig;;;;bestaetigt;CHECKLISTE 11.1;Update der Anker-Entitaet ist keine Warning mehr.
+CMA2_S02_BuildingModel_AM-Link_UpdatableEntities.ttl;gueltig;;;;bestaetigt;CHECKLISTE 11.1;Update der Anker-Entitaet ist keine Warning mehr.
+CMA2_S03_BM-Lifecycle_OCP-OCCP-Integration.ttl;gueltig;;;;bestaetigt;CHECKLISTE 11.1;Update der Anker-Entitaet ist keine Warning mehr.
+CMA2_S04_LinkedData_Files_with_AM-BM_Scope.ttl;gueltig;;;;bestaetigt;CHECKLISTE 11.1;Update der Anker-Entitaet ist keine Warning mehr.

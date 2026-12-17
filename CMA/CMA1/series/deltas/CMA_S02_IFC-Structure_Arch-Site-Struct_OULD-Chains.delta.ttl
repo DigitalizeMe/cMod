@@ -1,0 +1,195 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix ex: <http://example.org/cma#> .
+@prefix ocp: <https://w3id.org/cmod/ocp#> .
+@prefix ould: <https://w3id.org/cmod/ould#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# ====================================================================================
+# CMA_S02_IFC-Structure_Arch-Site-Struct_OULD-Chains
+# Goal:
+#   - Add three IFC-rooted ould:UpdatableEntity trees (architecture, site, structure) under
+#     the same planning chronology.
+#   - Introduce initial ould:Update per model, ould:UpdateActivity with LinkedData deltas,
+#     and ould:LinkedData snapshots (offline path, prov:generatedAtTime, hasChronologyEntry
+#     pointing at the introducing Update).
+# Context:
+#   - Reuses S01 process / planning instants; IFC entities use the same planning start as
+#     building-level chronology anchor.
+# ====================================================================================
+
+ex:OBE_First_Floor_Entity a ould:UpdatableEntity ;
+    dct:title "OBE First Floor Entity" ;
+    ould:hasIFCModelID "2mQ6tB1hV8cK4nR0yL5wJd" ;
+    ould:hasParent ex:OBE_IfcBuildingStorey_Entity .
+
+ex:OBE_Fourth_Floor_Entity a ould:UpdatableEntity ;
+    dct:title "OBE Fourth Floor Entity" ;
+    ould:hasIFCModelID "1xA7eK0pG5lS9uZ4dH2qMt" ;
+    ould:hasParent ex:OBE_IfcBuildingStorey_Entity .
+
+ex:OBE_Ground_Floor_Entity a ould:UpdatableEntity ;
+    dct:title "OBE Ground Floor Entity" ;
+    ould:hasIFCModelID "0kP3dF7aJ9nU5wE8cY2sBq" ;
+    ould:hasParent ex:OBE_IfcBuildingStorey_Entity .
+
+ex:OBE_IfcSlab_Entity a ould:UpdatableEntity ;
+    dct:title "OBE IFC Slab Entity" ;
+    ould:hasIFCModelID "2xF1vfwlrH9A$WrJC9Ef2m" ;
+    ould:hasParent ex:OBE_Arch_IFC_Entity .
+
+ex:OBE_IfcWall_Entity a ould:UpdatableEntity ;
+    dct:title "OBE IFC Wall Entity" ;
+    ould:hasIFCModelID "3InV3rEZrUzfI7YFmQRmdr" ;
+    ould:hasParent ex:OBE_Arch_IFC_Entity .
+
+ex:OBE_Office_Building_Instance_Entity a ould:UpdatableEntity ;
+    dct:title "OBE Office Building Instance Entity" ;
+    ould:hasIFCModelID "1cR8mNq4vL0sT6yH2bWpXe" ;
+    ould:hasParent ex:OBE_IfcBuilding_Entity .
+
+ex:OBE_Second_Floor_Entity a ould:UpdatableEntity ;
+    dct:title "OBE Second Floor Entity" ;
+    ould:hasIFCModelID "3pS9wE4kX2fN7qT1aC8uHg" ;
+    ould:hasParent ex:OBE_IfcBuildingStorey_Entity .
+
+ex:OBE_Third_Floor_Entity a ould:UpdatableEntity ;
+    dct:title "OBE Third Floor Entity" ;
+    ould:hasIFCModelID "0vY5cH8mD3jP6sW2bF9nLr" ;
+    ould:hasParent ex:OBE_IfcBuildingStorey_Entity .
+
+ex:OBE_UA_ArchInit a ould:UpdateActivity ;
+    dct:title "Architecture Initialization Activity" ;
+    prov:generated ex:OBE_UE_Arch_v1 ;
+    ould:hasAffectedLinkedData ex:LD_OBE_Arch_IFC_v1 ;
+    ould:hasNewHash "h_obe_arch_ifc_v1" ;
+    ould:hasNewOfflineData "C:\\IFC\\2025-01-01\\OBE_Arch_Ifc4_v1.ifc" .
+
+ex:OBE_UA_SiteInit a ould:UpdateActivity ;
+    dct:title "Site Initialization Activity" ;
+    prov:generated ex:OBE_UE_Site_v1 ;
+    ould:hasAffectedLinkedData ex:LD_OBE_Site_IFC_v1 ;
+    ould:hasNewHash "h_obe_site_ifc_v1" ;
+    ould:hasNewOfflineData "C:\\IFC\\2025-01-01\\OBE_Site_Ifc4_v1.ifc" .
+
+ex:OBE_UA_StructInit a ould:UpdateActivity ;
+    dct:title "Structure Initialization Activity" ;
+    prov:generated ex:OBE_UE_Struct_v1 ;
+    ould:hasAffectedLinkedData ex:LD_OBE_Struct_IFC_v1 ;
+    ould:hasNewHash "h_obe_struct_ifc_v1" ;
+    ould:hasNewOfflineData "C:\\IFC\\2025-01-01\\OBE_Struct_Ifc4_v1.ifc" .
+
+ex:LD_OBE_Arch_IFC_v1 a ould:LinkedData ;
+    dct:format "application/x-ifc" ;
+    dct:title "OBE Architecture IFC v1 (LinkedData)"@en ;
+    prov:generatedAtTime "2025-01-01T07:30:00Z"^^xsd:dateTime ;
+    ould:hasChronologyEntry ex:OBE_UE_Arch_v1 ;
+    ould:hasOfflineData "C:\\IFC\\2025-01-01\\OBE_Arch_Ifc4_v1.ifc" .
+
+ex:LD_OBE_Site_IFC_v1 a ould:LinkedData ;
+    dct:format "application/x-ifc" ;
+    dct:title "OBE Site IFC v1 (LinkedData)"@en ;
+    prov:generatedAtTime "2025-01-01T07:30:00Z"^^xsd:dateTime ;
+    ould:hasChronologyEntry ex:OBE_UE_Site_v1 ;
+    ould:hasOfflineData "C:\\IFC\\2025-01-01\\OBE_Site_Ifc4_v1.ifc" .
+
+ex:LD_OBE_Struct_IFC_v1 a ould:LinkedData ;
+    dct:format "application/x-ifc" ;
+    dct:title "OBE Structure IFC v1 (LinkedData)"@en ;
+    prov:generatedAtTime "2025-01-01T07:30:00Z"^^xsd:dateTime ;
+    ould:hasChronologyEntry ex:OBE_UE_Struct_v1 ;
+    ould:hasOfflineData "C:\\IFC\\2025-01-01\\OBE_Struct_Ifc4_v1.ifc" .
+
+ex:OBE_IfcBuilding_Entity a ould:UpdatableEntity ;
+    dct:title "OBE IFC Building Entity" ;
+    ould:hasChild ex:OBE_Office_Building_Instance_Entity ;
+    ould:hasIFCModelID "0EPaYKvLLR5xKkXTE0mNXN" ;
+    ould:hasParent ex:OBE_Arch_IFC_Entity .
+
+ex:OBE_Site_IFC_Entity a ould:UpdatableEntity ;
+    dct:title "OBE Site IFC Entity" ;
+    ould:hasChild ex:OBE_IfcGeoElement_Entity,
+        ex:OBE_IfcSite_Entity ;
+    ould:hasChronologyEntry ex:OBE_PlanningStart_Inst ;
+    ould:hasHash "h_obe_site_ifc_v1" ;
+    ould:hasIFCModelID "2bC4gN6rJ8tV1wY3fK5hPq" ;
+    ould:hasLinkedData ex:LD_OBE_Site_IFC_v1 ;
+    ould:hasUpdateChain ex:OBE_UC_Site .
+
+ex:OBE_Struct_IFC_Entity a ould:UpdatableEntity ;
+    dct:title "OBE Structure IFC Entity" ;
+    ould:hasChild ex:OBE_IfcBeam_Entity,
+        ex:OBE_IfcColumn_Entity,
+        ex:OBE_IfcFooting_Entity ;
+    ould:hasChronologyEntry ex:OBE_PlanningStart_Inst ;
+    ould:hasHash "h_obe_struct_ifc_v1" ;
+    ould:hasIFCModelID "3dE8iQ2uL0xA5zC7hM9kRs" ;
+    ould:hasLinkedData ex:LD_OBE_Struct_IFC_v1 ;
+    ould:hasUpdateChain ex:OBE_UC_Struct .
+
+ex:OBE_UC_Arch a ould:UpdateChain ;
+    dct:title "Architecture Update Chain" ;
+    ould:hasUpdateChainElement ex:OBE_UE_Arch_v1 .
+
+ex:OBE_UC_Site a ould:UpdateChain ;
+    dct:title "Site Update Chain" ;
+    ould:hasUpdateChainElement ex:OBE_UE_Site_v1 .
+
+ex:OBE_UC_Struct a ould:UpdateChain ;
+    dct:title "Structure Update Chain" ;
+    ould:hasUpdateChainElement ex:OBE_UE_Struct_v1 .
+
+ex:OBE_PlanningStart_Inst ould:isChronologyEntryOf ex:OBE_Arch_IFC_Entity,
+        ex:OBE_Site_IFC_Entity,
+        ex:OBE_Struct_IFC_Entity .
+
+ex:OBE_UE_Arch_v1 a time:Instant,
+        ould:Update ;
+    dct:title "Architecture Initialization" ;
+    time:inXSDDateTime "2025-01-01T08:00:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:OBE_UA_ArchInit ;
+    ocp:hasActualTime "2025-01-01T08:00:00Z"^^xsd:dateTime ;
+    ould:hasUpdatableEntity ex:OBE_Arch_IFC_Entity ;
+    ould:isUpdateChainElementOf ex:OBE_UC_Arch .
+
+ex:OBE_UE_Site_v1 a time:Instant,
+        ould:Update ;
+    dct:title "Site Initialization" ;
+    time:inXSDDateTime "2025-01-01T08:00:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:OBE_UA_SiteInit ;
+    ocp:hasActualTime "2025-01-01T08:00:00Z"^^xsd:dateTime ;
+    ould:hasUpdatableEntity ex:OBE_Site_IFC_Entity ;
+    ould:isUpdateChainElementOf ex:OBE_UC_Site .
+
+ex:OBE_UE_Struct_v1 a time:Instant,
+        ould:Update ;
+    dct:title "Structure Initialization" ;
+    time:inXSDDateTime "2025-01-01T08:00:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:OBE_UA_StructInit ;
+    ocp:hasActualTime "2025-01-01T08:00:00Z"^^xsd:dateTime ;
+    ould:hasUpdatableEntity ex:OBE_Struct_IFC_Entity ;
+    ould:isUpdateChainElementOf ex:OBE_UC_Struct .
+
+ex:OBE_Arch_IFC_Entity a ould:UpdatableEntity ;
+    dct:title "OBE Architecture IFC Entity" ;
+    ould:hasChild ex:OBE_IfcBuildingStorey_Entity,
+        ex:OBE_IfcBuilding_Entity,
+        ex:OBE_IfcSlab_Entity,
+        ex:OBE_IfcWall_Entity ;
+    ould:hasChronologyEntry ex:OBE_PlanningStart_Inst ;
+    ould:hasHash "h_obe_arch_ifc_v1" ;
+    ould:hasIFCModelID "2NySnXMinGzA1hmsHbFJlU" ;
+    ould:hasLinkedData ex:LD_OBE_Arch_IFC_v1 ;
+    ould:hasUpdateChain ex:OBE_UC_Arch .
+
+ex:OBE_IfcBuildingStorey_Entity a ould:UpdatableEntity ;
+    dct:title "OBE IFC Building Storey Entity" ;
+    ould:hasChild ex:OBE_First_Floor_Entity,
+        ex:OBE_Fourth_Floor_Entity,
+        ex:OBE_Ground_Floor_Entity,
+        ex:OBE_Second_Floor_Entity,
+        ex:OBE_Third_Floor_Entity ;
+    ould:hasIFCModelID "1XSCtwDtDMHvCMLHY9F2hJ" ;
+    ould:hasParent ex:OBE_Arch_IFC_Entity .
+

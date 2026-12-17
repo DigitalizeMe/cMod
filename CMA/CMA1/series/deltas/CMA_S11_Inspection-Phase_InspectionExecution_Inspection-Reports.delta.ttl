@@ -1,0 +1,62 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix ex: <http://example.org/cma#> .
+@prefix occp: <https://w3id.org/cmod/occp#> .
+@prefix ocp: <https://w3id.org/cmod/ocp#> .
+@prefix ould: <https://w3id.org/cmod/ould#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# ====================================================================================
+# CMA_S11_Inspection-Phase_InspectionExecution_Inspection-Reports
+# Goal:
+#   - Add a concrete InspectionExecution instant in phase G and an inspection report
+#     document with full OULD window (UpdateChain, Update, Activity, dual LinkedData UE).
+# Context:
+#   - Depends on phase G from S08.
+# ====================================================================================
+
+ex:OBE_InspectionExecution_Inst a occp:InspectionExecution ;
+    dct:title "Inspection Execution 2026-07-01" ;
+    ocp:belongsToPhase ex:OBE_PhG_Inspection ;
+    ocp:belongsToProcess ex:OfficeBuildingExample_Pr ;
+    ocp:hasActualTime "2026-07-01T09:00:00Z"^^xsd:dateTime .
+
+ex:OBE_NextRegularInspection_Inst a occp:NextRegularInspection ;
+    dct:title "Next Regular Inspection 2027-07-01" ;
+    ocp:belongsToPhase ex:OBE_PhG_Inspection ;
+    ocp:belongsToProcess ex:OfficeBuildingExample_Pr ;
+    ocp:hasActualTime "2027-07-01T09:00:00Z"^^xsd:dateTime .
+
+ex:OBE_UA_InspectionReport_v1 a ould:UpdateActivity ;
+    dct:title "Inspection report creation"@en ;
+    prov:generated ex:OBE_UE_InspectionReport_v1 ;
+    ould:hasAffectedLinkedData ex:OBE_InspectionReport_2026_07_01_Entity ;
+    ould:hasNewHash "h_obe_inspectionreport_v1" ;
+    ould:hasNewOfflineData "C:\\Documents\\Inspection\\OBE_InspectionReport_2026_07_01.pdf" ;
+    ould:hasNewOnlineData "https://example-docs.org/inspection/OBE_InspectionReport_2026_07_01.pdf"^^xsd:anyURI .
+
+ex:OBE_InspectionReport_2026_07_01_Entity a ould:LinkedData,
+        ould:UpdatableEntity ;
+    dct:format "application/pdf" ;
+    dct:title "OBE Inspection Report 2026-07-01" ;
+    prov:generatedAtTime "2026-07-01T11:45:00Z"^^xsd:dateTime ;
+    ould:hasChronologyEntry ex:OBE_UE_InspectionReport_v1 ;
+    ould:hasHash "h_obe_inspectionreport_v1" ;
+    ould:hasOfflineData "C:\\Documents\\Inspection\\OBE_InspectionReport_2026_07_01.pdf" ;
+    ould:hasOnlineData "https://example-docs.org/inspection/OBE_InspectionReport_2026_07_01.pdf"^^xsd:anyURI ;
+    ould:hasUpdateChain ex:OBE_UC_InspectionReport .
+
+ex:OBE_UC_InspectionReport a ould:UpdateChain ;
+    dct:title "Inspection report update chain"@en ;
+    ould:hasUpdateChainElement ex:OBE_UE_InspectionReport_v1 .
+
+ex:OBE_UE_InspectionReport_v1 a time:Instant,
+        ould:Update ;
+    dct:title "Inspection report introduced"@en ;
+    time:inXSDDateTime "2026-07-06T12:00:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:OBE_UA_InspectionReport_v1 ;
+    ocp:hasActualTime "2026-07-01T12:00:00Z"^^xsd:dateTime ;
+    ould:hasUpdatableEntity ex:OBE_InspectionReport_2026_07_01_Entity ;
+    ould:isUpdateChainElementOf ex:OBE_UC_InspectionReport .
+

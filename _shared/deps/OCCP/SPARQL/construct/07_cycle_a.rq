@@ -1,0 +1,62 @@
+# Closes gaps using documented derivation rules.
+# Cycle bounds are the phase's own review instants (ocp:startsCycle / ocp:endsCycle plus a time). No time is created.
+# Cycle number derivation rule: an existing ocp:hasCycleNumber on this cycle is kept. CONSTRUCT only adds a number
+# when the cycle has none. The added number is the highest ocp:hasCycleNumber among the children (the maximum).
+# A child is an entity reached by ould:hasChild from the component that has this cycle as ould:hasChronologyEntry,
+# or by ould:hasParent from that child back to the component. The child itself has an ocp:Cycle as ould:hasChronologyEntry.
+# Example: children whose highest numbers are 3, 1, 2 and 2 yield 3. There is no sum and no "+1" step.
+# If no child number exists, the number is 1. A maximum below 1 is treated as no child number, because a cycle number is at least 1.
+PREFIX occp: <https://w3id.org/cmod/occp#>
+PREFIX ocp: <https://w3id.org/cmod/ocp#>
+PREFIX ould: <https://w3id.org/cmod/ould#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+CONSTRUCT {
+    ?cycle ocp:hasActualBeginning ?startInstantActual .
+    ?cycle ocp:hasActualEnd ?endInstantActual .
+    ?cycle ocp:hasEstimatedBeginning ?startInstantEstimated .
+    ?cycle ocp:hasEstimatedEnd ?endInstantEstimated .
+    ?cycle ocp:hasCycleNumber ?cycleNumber .
+}
+WHERE {
+    ?cycle a occp:CycleA_PlanningReview .
+    ?component ould:hasChronologyEntry ?cycle .
+
+    OPTIONAL {
+        ?startInstantActual a occp:ReviewStart ;
+                           ocp:startsCycle ?cycle ;
+                           ocp:hasActualTime ?startTimeActual .
+    }
+    OPTIONAL {
+        ?endInstantActual a ?endType ;
+                         ocp:endsCycle ?cycle ;
+                         ocp:hasActualTime ?endTimeActual .
+        VALUES ?endType { occp:ReviewApproval occp:ReviewRejection }
+    }
+    OPTIONAL {
+        ?startInstantEstimated a occp:ReviewStart ;
+                              ocp:startsCycle ?cycle ;
+                              ocp:hasEstimatedTime ?startTimeEstimated .
+    }
+    OPTIONAL {
+        ?endInstantEstimated a ?endType ;
+                            ocp:endsCycle ?cycle ;
+                            ocp:hasEstimatedTime ?endTimeEstimated .
+        VALUES ?endType { occp:ReviewApproval occp:ReviewRejection }
+    }
+
+    # Documented derivation rule. Own number kept. Else the highest cycle number among the children. Else 1.
+    OPTIONAL {
+        { SELECT ?cycle (MAX(?childCycleNumber) AS ?maxRaw) WHERE {
+            ?cycle a occp:CycleA_PlanningReview .
+            ?component ould:hasChronologyEntry ?cycle .
+            { ?component ould:hasChild ?childComponent . }
+            UNION { ?childComponent ould:hasParent ?component . }
+            FILTER(?childComponent != ?component)
+            ?childComponent ould:hasChronologyEntry ?childCycle .
+            ?childCycle a ocp:Cycle ;
+                        ocp:hasCycleNumber ?childCycleNumber .
+          } GROUP BY ?cycle }
+    }
+    OPTIONAL { ?cycle ocp:hasCycleNumber ?ownCycleNumber . }
+    BIND(IF(BOUND(?ownCycleNumber), ?noValue, IF(BOUND(?maxRaw) && ?maxRaw > 0, xsd:integer(?maxRaw), 1)) AS ?cycleNumber)
+}

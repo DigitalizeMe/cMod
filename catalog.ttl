@@ -1,0 +1,147 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+
+# =============================================================================
+# cMod – Chronological Model Ontology Suite – DCAT Catalog
+# =============================================================================
+# This catalog describes the cMod ontology suite and its individual ontologies
+# using the W3C DCAT (Data Catalog Vocabulary) standard.
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# Publisher / Creator
+# -----------------------------------------------------------------------------
+
+<https://w3id.org/cmod/agent/albrecht-vaatz>
+    a foaf:Person ;
+    foaf:name "Albrecht Vaatz" ;
+    foaf:mbox <mailto:albrecht.vaatz@mailbox.tu-dresden.de> ;
+    foaf:homepage <https://orcid.org/0009-0008-9255-2107> .
+
+# -----------------------------------------------------------------------------
+# cMod Ontology Suite – Catalog
+# -----------------------------------------------------------------------------
+
+<https://w3id.org/cmod/catalog>
+    a dcat:Catalog ;
+    dct:title "cMod – Chronological Model Ontology Suite"@en ;
+    dct:title "cMod – Chronologisches Modell Ontologie-Suite"@de ;
+    dct:description "A modular ontology suite for representing chronological processes, construction phases, updates, and spatial scoping of built assets. Integrates OCP, OCCP, OULD, and AMO ontologies with W3C standards (OWL-Time, PROV-O)."@en ;
+    dct:description "Eine modulare Ontologie-Suite zur Repräsentation chronologischer Prozesse, Bauphasen, Updates und räumlicher Verortung von Bauwerken. Integriert die Ontologien OCP, OCCP, OULD und AMO mit W3C-Standards (OWL-Time, PROV-O)."@de ;
+    dct:publisher <https://w3id.org/cmod/agent/albrecht-vaatz> ;
+    dct:creator <https://w3id.org/cmod/agent/albrecht-vaatz> ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:modified "2026-10-01"^^xsd:date ;
+    foaf:homepage <https://w3id.org/cmod/> ;
+    dcat:dataset <https://w3id.org/cmod/ocp> ,
+                 <https://w3id.org/cmod/occp> ,
+                 <https://w3id.org/cmod/ould> ,
+                 <https://w3id.org/cmod/amo> .
+
+# -----------------------------------------------------------------------------
+# OCP – Ontology for Chronological Processes
+# -----------------------------------------------------------------------------
+
+<https://w3id.org/cmod/ocp>
+    a dcat:Dataset , owl:Ontology ;
+    dct:title "OCP – Ontology for Chronological Processes"@en ;
+    dct:title "OCP – Ontologie für chronologische Prozesse"@de ;
+    dct:description "A domain-independent extension of OWL-Time for modeling incomplete, iterative, and ongoing processes with phases, cycles, transitions, and lifecycles."@en ;
+    dct:creator <https://w3id.org/cmod/agent/albrecht-vaatz> ;
+    dct:modified "2026-10-01"^^xsd:date ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    owl:versionInfo "1.0" ;
+    vann:preferredNamespacePrefix "ocp" ;
+    vann:preferredNamespaceUri "https://w3id.org/cmod/ocp#" ;
+    dcat:distribution <https://w3id.org/cmod/ocp/distribution/ttl> ;
+    dct:requires <http://www.w3.org/2006/time#> .
+
+<https://w3id.org/cmod/ocp/distribution/ttl>
+    a dcat:Distribution ;
+    dct:title "OCP TBox (Turtle)"@en ;
+    dcat:mediaType "text/turtle" ;
+    dcat:downloadURL <https://w3id.org/cmod/ocp> .
+
+# -----------------------------------------------------------------------------
+# OCCP – Ontology for Chronological Construction Processes
+# -----------------------------------------------------------------------------
+
+<https://w3id.org/cmod/occp>
+    a dcat:Dataset , owl:Ontology ;
+    dct:title "OCCP – Ontology for Chronological Construction Processes"@en ;
+    dct:title "OCCP – Ontologie für chronologische Bauprozesse"@de ;
+    dct:description "A domain-specific extension of OCP for construction processes, defining phases (PhaseA-PhaseM), instants, and cycles for building lifecycles."@en ;
+    dct:creator <https://w3id.org/cmod/agent/albrecht-vaatz> ;
+    dct:modified "2026-10-01"^^xsd:date ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    owl:versionInfo "1.0" ;
+    vann:preferredNamespacePrefix "occp" ;
+    vann:preferredNamespaceUri "https://w3id.org/cmod/occp#" ;
+    dcat:distribution <https://w3id.org/cmod/occp/distribution/ttl> ;
+    dct:requires <http://www.w3.org/2006/time#> ,
+                 <https://w3id.org/cmod/ocp> .
+
+<https://w3id.org/cmod/occp/distribution/ttl>
+    a dcat:Distribution ;
+    dct:title "OCCP TBox (Turtle)"@en ;
+    dcat:mediaType "text/turtle" ;
+    dcat:downloadURL <https://w3id.org/cmod/occp> .
+
+# -----------------------------------------------------------------------------
+# OULD – Ontology for Updates and Linked Data
+# -----------------------------------------------------------------------------
+
+<https://w3id.org/cmod/ould>
+    a dcat:Dataset , owl:Ontology ;
+    dct:title "OULD – Ontology for Updates and Linked Data"@en ;
+    dct:title "OULD – Ontologie für Updates und Linked Data"@de ;
+    dct:description "A modular ontology for tracking updates, revisions, and linked data artifacts within the cMod framework, integrating with PROV-O for provenance and OWL-Time for temporal aspects."@en ;
+    dct:creator <https://w3id.org/cmod/agent/albrecht-vaatz> ;
+    dct:modified "2026-10-01"^^xsd:date ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    owl:versionInfo "1.0" ;
+    vann:preferredNamespacePrefix "ould" ;
+    vann:preferredNamespaceUri "https://w3id.org/cmod/ould#" ;
+    dcat:distribution <https://w3id.org/cmod/ould/distribution/ttl> ;
+    dct:requires <http://www.w3.org/2006/time#> ,
+                 <http://www.w3.org/ns/prov-o#> .
+
+<https://w3id.org/cmod/ould/distribution/ttl>
+    a dcat:Distribution ;
+    dct:title "OULD TBox (Turtle)"@en ;
+    dcat:mediaType "text/turtle" ;
+    dcat:downloadURL <https://w3id.org/cmod/ould> .
+
+# -----------------------------------------------------------------------------
+# AMO – Area Model Ontology
+# -----------------------------------------------------------------------------
+
+<https://w3id.org/cmod/amo>
+    a dcat:Dataset , owl:Ontology ;
+    dct:title "AMO – Area Model Ontology"@en ;
+    dct:title "AMO – Gebietsmodell-Ontologie"@de ;
+    dct:description "A modular ontology for spatial scoping of built assets within an area model, defining Areas, Anchors, and coordinate reference systems. Integrates with GeoSPARQL, PROV-O, and other cMod ontologies."@en ;
+    dct:creator <https://w3id.org/cmod/agent/albrecht-vaatz> ;
+    dct:modified "2026-10-27"^^xsd:date ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    owl:versionInfo "1.0" ;
+    vann:preferredNamespacePrefix "amo" ;
+    vann:preferredNamespaceUri "https://w3id.org/cmod/amo#" ;
+    dcat:distribution <https://w3id.org/cmod/amo/distribution/ttl> ;
+    dct:requires <http://www.w3.org/2006/time#> ,
+                 <http://www.w3.org/ns/prov-o#> ,
+                 <http://www.opengis.net/ont/geosparql> ,
+                 <https://w3id.org/cmod/ocp> ,
+                 <https://w3id.org/cmod/ould> .
+
+<https://w3id.org/cmod/amo/distribution/ttl>
+    a dcat:Distribution ;
+    dct:title "AMO TBox (Turtle)"@en ;
+    dcat:mediaType "text/turtle" ;
+    dcat:downloadURL <https://w3id.org/cmod/amo> .

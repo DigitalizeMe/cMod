@@ -1,0 +1,50 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix ex: <http://example.org/cma#> .
+@prefix occp: <https://w3id.org/cmod/occp#> .
+@prefix ocp: <https://w3id.org/cmod/ocp#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# ====================================================================================
+# CMA_S05_Review-Phase_Planning-Review-Cycle
+# Goal:
+#   - Extend the process with OCCP Phase B (review) and CycleA_PlanningReview.
+#   - Add ReviewStart, ReviewApproval, SubmissionToReview instants and wire phase/cycle
+#     ends consistently.
+# Context:
+#   - Read together with S01–S04: same process ID, additional phase containment.
+# ====================================================================================
+
+ex:OBE_SubmissionToReview_Inst a occp:SubmissionToReview ;
+    dct:title "Submission to Review" ;
+    ocp:belongsToPhase ex:OBE_PhA ;
+    ocp:belongsToProcess ex:OfficeBuildingExample_Pr ;
+    ocp:hasActualTime "2025-02-20T10:00:00Z"^^xsd:dateTime .
+
+ex:OBE_CycleA_PlanningReview a occp:CycleA_PlanningReview ;
+    dct:title "OBE Planning Review Cycle" ;
+    ocp:belongsToProcess ex:OfficeBuildingExample_Pr ;
+    ocp:hasActualBeginning ex:OBE_ReviewStart_Inst ;
+    ocp:hasActualEnd ex:OBE_ReviewApproval_Inst ;
+    ocp:hasCycleNumber 1 .
+
+ex:OBE_ReviewApproval_Inst a occp:ReviewApproval ;
+    dct:title "Review Approval" ;
+    ocp:belongsToPhase ex:OBE_PhB_Review ;
+    ocp:belongsToProcess ex:OfficeBuildingExample_Pr ;
+    ocp:hasActualTime "2025-03-01T16:00:00Z"^^xsd:dateTime .
+
+ex:OBE_ReviewStart_Inst a occp:ReviewStart ;
+    dct:title "Review Start" ;
+    ocp:belongsToPhase ex:OBE_PhB_Review ;
+    ocp:hasActualTime "2025-02-28T09:00:00Z"^^xsd:dateTime ;
+    ocp:startsCycle ex:OBE_CycleA_PlanningReview ;
+    ocp:startsPhase ex:OBE_PhB_Review .
+
+ex:OBE_PhB_Review a occp:PhaseB_Review ;
+    dct:title "OBE Review Phase" ;
+    ocp:belongsToProcess ex:OfficeBuildingExample_Pr ;
+    ocp:hasActualBeginning ex:OBE_ReviewStart_Inst ;
+    ocp:hasActualEnd ex:OBE_PlanningCompletion_Inst_Actual .
+
+ex:OfficeBuildingExample_Pr ocp:containsPhase ex:OBE_PhB_Review .
+

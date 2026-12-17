@@ -1,0 +1,87 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix ex: <http://example.org/cma#> .
+@prefix occp: <https://w3id.org/cmod/occp#> .
+@prefix ocp: <https://w3id.org/cmod/ocp#> .
+@prefix ould: <https://w3id.org/cmod/ould#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# ====================================================================================
+# CMA_S01_Process_Main-Lifecycle_Basic-UpdatableEntities
+# Goal:
+#   - Establish the Office Building Example (OBE) as ocp:Process with OCCP planning phase
+#     instants (BeginningOfPlanning, CompletionOfPlanning with estimated time).
+#   - Model the main artefact as ould:UpdatableEntity with ould:UpdateChain, first
+#     ould:Update (time:Instant) and ould:UpdateActivity.
+#   - Attach the building lifecycle (ocp:Lifecycle) and link planning start into CMA via
+#     ould:isChronologyEntryOf on the main entity.
+# Demonstrates:
+#   * ocp:Process, occp:PhaseA_Planning, ocp:Lifecycle
+#   * ould:UpdateChain / ould:Update / ould:UpdateActivity / prov:wasGeneratedBy
+#   * occp:BeginningOfPlanning, occp:CompletionOfPlanning (estimated)
+# Later series elements add IFC models, documents, and phase extensions on this base.
+# ====================================================================================
+
+ex:OBE_Building_LC a ocp:Lifecycle,
+        ocp:Process ;
+    dct:title "OBE Building Lifecycle" ;
+    ocp:containsPhase ex:OBE_LC_PhA ;
+    ocp:hasActualBeginning ex:OBE_PlanningStart_Inst ;
+    ocp:hasProcessID "CMA-2025-001-LC" ;
+    ocp:lifecycleOf ex:OBE_Entity .
+
+ex:OBE_LC_PhA a occp:PhaseA_Planning ;
+    dct:title "OBE Lifecycle Planning Phase" ;
+    ocp:belongsToProcess ex:OBE_Building_LC ;
+    ocp:hasActualBeginning ex:OBE_PlanningStart_Inst ;
+    ocp:hasEstimatedEnd ex:OBE_PlanningCompletion_Inst .
+
+ex:OBE_UA_BuildingInit a ould:UpdateActivity ;
+    dct:title "Building Initialization Activity" ;
+    prov:generated ex:OBE_UE_Building_v1 ;
+    ould:hasNewHash "h_office_building_example_v1" .
+
+ex:OBE_PhA a occp:PhaseA_Planning ;
+    dct:title "OBE Planning Phase" ;
+    ocp:belongsToProcess ex:OfficeBuildingExample_Pr ;
+    ocp:hasActualBeginning ex:OBE_PlanningStart_Inst ;
+    ocp:hasEstimatedEnd ex:OBE_PlanningCompletion_Inst .
+
+ex:OBE_PlanningCompletion_Inst a occp:CompletionOfPlanning ;
+    dct:title "Planning Completion" ;
+    ocp:belongsToProcess ex:OfficeBuildingExample_Pr ;
+    ocp:hasEstimatedTime "2025-03-31T17:00:00Z"^^xsd:dateTime .
+
+ex:OBE_UC_MainBuilding a ould:UpdateChain ;
+    dct:title "Main Building Update Chain" ;
+    ould:hasUpdateChainElement ex:OBE_UE_Building_v1 .
+
+ex:OBE_UE_Building_v1 a time:Instant,
+        ould:Update ;
+    dct:title "Building Initialization" ;
+    time:inXSDDateTime "2025-01-01T08:00:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:OBE_UA_BuildingInit ;
+    ocp:hasActualTime "2025-01-01T08:00:00Z"^^xsd:dateTime ;
+    ould:hasUpdatableEntity ex:OBE_Entity ;
+    ould:isUpdateChainElementOf ex:OBE_UC_MainBuilding .
+
+ex:OBE_Entity a ould:UpdatableEntity ;
+    dct:title "OBE Updatable Entity" ;
+    ould:hasChronologyEntry ex:OBE_PlanningStart_Inst ;
+    ould:hasHash "h_office_building_example_v1" ;
+    ould:hasIFCModelID "2NySnXMinGzA1hmsHbFJlU" ;
+    ould:hasUpdateChain ex:OBE_UC_MainBuilding .
+
+ex:OfficeBuildingExample_Pr a ocp:Process ;
+    dct:title "Office Building Example" ;
+    ocp:containsPhase ex:OBE_PhA ;
+    ocp:hasProcessID "CMA-2025-001" .
+
+ex:OBE_PlanningStart_Inst a occp:BeginningOfPlanning ;
+    dct:title "Planning Start" ;
+    ocp:belongsToProcess ex:OfficeBuildingExample_Pr ;
+    ocp:hasActualTime "2025-01-01T08:00:00Z"^^xsd:dateTime ;
+    ocp:startsPhase ex:OBE_PhA ;
+    ould:isChronologyEntryOf ex:OBE_Entity .
+

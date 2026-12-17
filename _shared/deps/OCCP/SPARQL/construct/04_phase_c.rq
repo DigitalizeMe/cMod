@@ -1,0 +1,65 @@
+# Closes gaps using documented derivation rules (Albrecht: comment only; query logic unchanged).
+# Attaches existing start and end instants of occp:PhaseC_Construction and does not create a time.
+# The beginning is an occp:ConstructionStart that ocp:startsPhase this phase and carries an actual or estimated time.
+# occp:ConstructionAcceptance marks the end of Phase C and lies before the process transition occp:CompletionOfConstruction.
+# occp:ConstructionCompletion lies within the phase before acceptance and is only a fallback when no acceptance of the same time kind ends the phase.
+# For a parent with children, the latest actual end among child phases of the same type is handled by 08_parent_phases (MAX of child ends), not here.
+PREFIX occp: <https://w3id.org/cmod/occp#>
+PREFIX ocp: <https://w3id.org/cmod/ocp#>
+PREFIX ould: <https://w3id.org/cmod/ould#>
+CONSTRUCT {
+    ?phase ocp:hasActualBeginning ?startInstantActual .
+    ?phase ocp:hasActualEnd ?endInstantActual .
+    ?phase ocp:hasEstimatedBeginning ?startInstantEstimated .
+    ?phase ocp:hasEstimatedEnd ?endInstantEstimated .
+}
+WHERE {
+    ?phase a occp:PhaseC_Construction .
+    ?component (ocp:belongsToPhase|ocp:startsPhase|ocp:endsPhase) ?phase .
+    OPTIONAL {
+        ?startInstantActual a ?startType ;
+                           ocp:startsPhase ?phase ;
+                           ocp:hasActualTime ?startTimeActual .
+        VALUES ?startType { occp:ConstructionStart }
+    }
+    OPTIONAL {
+        ?startInstantEstimated a ?startType ;
+                              ocp:startsPhase ?phase ;
+                              ocp:hasEstimatedTime ?startTimeEstimated .
+        VALUES ?startType { occp:ConstructionStart }
+    }
+    OPTIONAL {
+        ?endInstantActual a ?endType ;
+                         ocp:endsPhase ?phase ;
+                         ocp:hasActualTime ?endTimeActual .
+        VALUES ?endType { occp:ConstructionAcceptance occp:ConstructionCompletion }
+        # E4 (a): ConstructionCompletion only if the phase has no actual ConstructionAcceptance
+        FILTER (?endType = occp:ConstructionAcceptance || NOT EXISTS {
+            ?acc a occp:ConstructionAcceptance ; ocp:endsPhase ?phase ; ocp:hasActualTime ?tAcc . })
+    }
+    OPTIONAL {
+        ?endInstantEstimated a ?endType ;
+                            ocp:endsPhase ?phase ;
+                            ocp:hasEstimatedTime ?endTimeEstimated .
+        VALUES ?endType { occp:ConstructionAcceptance occp:ConstructionCompletion }
+        FILTER (?endType = occp:ConstructionAcceptance || NOT EXISTS {
+            ?acc a occp:ConstructionAcceptance ; ocp:endsPhase ?phase ; ocp:hasEstimatedTime ?tAcc . })
+    }
+    # Do not add a second actual or estimated beginning or end when the phase already has one.
+    FILTER NOT EXISTS {
+        ?phase ocp:hasActualBeginning ?otherStartActual .
+        FILTER (?otherStartActual != ?startInstantActual)
+    }
+    FILTER NOT EXISTS {
+        ?phase ocp:hasActualEnd ?otherEndActual .
+        FILTER (?otherEndActual != ?endInstantActual)
+    }
+    FILTER NOT EXISTS {
+        ?phase ocp:hasEstimatedBeginning ?otherStartEstimated .
+        FILTER (?otherStartEstimated != ?startInstantEstimated)
+    }
+    FILTER NOT EXISTS {
+        ?phase ocp:hasEstimatedEnd ?otherEndEstimated .
+        FILTER (?otherEndEstimated != ?endInstantEstimated)
+    }
+}

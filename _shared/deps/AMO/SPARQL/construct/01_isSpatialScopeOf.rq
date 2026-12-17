@@ -1,0 +1,19 @@
+# AMO CONSTRUCT: hasSpatialScope (inverse) -> isSpatialScopeOf
+# Closes the inverse gap with the documented derivation amo:isSpatialScopeOf owl:inverseOf amo:hasSpatialScope.
+# Adds amo:isSpatialScopeOf only when that triple is not already present. It invents no order and no time.
+# The inverse is for queries that read amo:isSpatialScopeOf.
+# The published competency questions read the forward property amo:hasSpatialScope.
+# Raw demonstrator graphs do not assert the inverse. The aCQ graphs contain it after this template.
+# Reference: AMO_TBOX isSpatialScopeOf owl:inverseOf hasSpatialScope
+
+PREFIX amo: <https://w3id.org/cmod/amo#>
+
+CONSTRUCT {
+  ?anchor amo:isSpatialScopeOf ?entity .
+}
+WHERE {
+  ?entity amo:hasSpatialScope ?anchor .
+  FILTER NOT EXISTS {
+    ?anchor amo:isSpatialScopeOf ?entity .
+  }
+}

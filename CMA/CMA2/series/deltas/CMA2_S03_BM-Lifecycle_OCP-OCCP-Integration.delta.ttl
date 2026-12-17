@@ -1,0 +1,74 @@
+@prefix amo: <https://w3id.org/cmod/amo#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix ex: <http://example.org/cma2#> .
+@prefix occp: <https://w3id.org/cmod/occp#> .
+@prefix ocp: <https://w3id.org/cmod/ocp#> .
+@prefix ould: <https://w3id.org/cmod/ould#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# ====================================================================================
+# CMA2_S03_BM-Lifecycle_OCP-OCCP-Integration
+# Goal:
+#   - Attach amo:hasAreaLifecycle on ProjectArea_A to an ocp:Lifecycle with OCCP Phase A (planning).
+#   - Model Building 1 ocp:Lifecycle + occp:PhaseA_Planning (BeginningOfPlanning / CompletionOfPlanning).
+#   - Bridge OCCP instants to the BM using ould:isChronologyEntryOf (planning start on Building1_UE).
+# Demonstrates:
+#   * amo:hasAreaLifecycle, ocp:lifecycleOf for Area and UpdatableEntity
+#   * occp:BeginningOfPlanning, occp:CompletionOfPlanning aligned with Building1_UE_v1
+#   * ould:isChronologyEntryOf from planning instant to Building 1 UE
+# CMA2_S04 is a parallel Office scenario (separate IRIs) with documents and permit in full OULD Window style.
+# ====================================================================================
+
+ex:PlanningCompletion_Inst a occp:CompletionOfPlanning ;
+    dct:title "Planning Completion (Estimated)"@en ;
+    ocp:belongsToProcess ex:Building1_Lifecycle ;
+    ocp:hasEstimatedTime "2025-03-31T17:00:00Z"^^xsd:dateTime .
+
+ex:ProjectArea_A amo:hasAreaLifecycle ex:ProjectArea_A_LC .
+
+ex:ProjectArea_A_PlanEnd a occp:CompletionOfPlanning ;
+    dct:title "Project Area A - Planning Completion (Estimated)"@en ;
+    ocp:belongsToProcess ex:ProjectArea_A_LC ;
+    ocp:hasEstimatedTime "2025-06-30T17:00:00Z"^^xsd:dateTime .
+
+ex:Building1_PhA_Planning a occp:PhaseA_Planning ;
+    dct:title "Building 1 Planning Phase"@en ;
+    ocp:belongsToProcess ex:Building1_Lifecycle ;
+    ocp:hasActualBeginning ex:PlanningStart_Inst ;
+    ocp:hasEstimatedEnd ex:PlanningCompletion_Inst .
+
+ex:PlanningStart_Inst a occp:BeginningOfPlanning ;
+    dct:title "Planning Start"@en ;
+    ocp:belongsToProcess ex:Building1_Lifecycle ;
+    ocp:hasActualTime "2025-01-15T10:00:00Z"^^xsd:dateTime ;
+    ocp:startsPhase ex:Building1_PhA_Planning ;
+    ould:isChronologyEntryOf ex:Building1_UE .
+
+ex:ProjectArea_A_PlanStart a occp:BeginningOfPlanning ;
+    dct:title "Project Area A - Planning Start"@en ;
+    ocp:belongsToPhase ex:ProjectArea_A_PhA_Planning ;
+    ocp:hasActualTime "2025-01-05T09:00:00Z"^^xsd:dateTime ;
+    ocp:startsPhase ex:ProjectArea_A_PhA_Planning .
+
+ex:Building1_Lifecycle a ocp:Lifecycle,
+        ocp:Process ;
+    dct:title "Building 1 Lifecycle"@en ;
+    ocp:containsPhase ex:Building1_PhA_Planning ;
+    ocp:hasActualBeginning ex:PlanningStart_Inst ;
+    ocp:hasProcessID "CMA2-2025-Building1-LC" ;
+    ocp:lifecycleOf ex:Building1_UE .
+
+ex:ProjectArea_A_LC a ocp:Lifecycle,
+        ocp:Process ;
+    dct:title "Project Area A Lifecycle"@en ;
+    ocp:containsPhase ex:ProjectArea_A_PhA_Planning ;
+    ocp:hasActualBeginning ex:ProjectArea_A_PlanStart ;
+    ocp:hasProcessID "CMA2-2025-ProjectArea-A-LC" ;
+    ocp:lifecycleOf ex:ProjectArea_A .
+
+ex:ProjectArea_A_PhA_Planning a occp:PhaseA_Planning ;
+    dct:title "Project Area A - Planning Phase"@en ;
+    ocp:belongsToProcess ex:ProjectArea_A_LC ;
+    ocp:hasActualBeginning ex:ProjectArea_A_PlanStart ;
+    ocp:hasEstimatedEnd ex:ProjectArea_A_PlanEnd .
+

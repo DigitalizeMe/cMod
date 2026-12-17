@@ -1,0 +1,35 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix ex: <http://example.org/cma#> .
+@prefix occp: <https://w3id.org/cmod/occp#> .
+@prefix ocp: <https://w3id.org/cmod/ocp#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# ====================================================================================
+# CMA_S06_Construction-Phase_Initial-Construction-Updates
+# Goal:
+#   - Add Phase C (construction) with ConstructionStart and an estimated completion
+#     instant for the phase interval.
+# Context:
+#   - Prepares S07 (acceptance / as-built) without yet changing IFC file snapshots.
+# ====================================================================================
+
+ex:OBE_ConstructionCompletion_Est_Inst a occp:ConstructionCompletion ;
+    dct:title "Construction Completion (Estimated)" ;
+    ocp:belongsToPhase ex:OBE_PhC_Construction ;
+    ocp:belongsToProcess ex:OfficeBuildingExample_Pr ;
+    ocp:hasEstimatedTime "2025-12-31T17:00:00Z"^^xsd:dateTime .
+
+ex:OBE_ConstructionStart_Inst a occp:ConstructionStart ;
+    dct:title "Construction Start" ;
+    ocp:belongsToPhase ex:OBE_PhC_Construction ;
+    ocp:hasActualTime "2025-06-01T08:00:00Z"^^xsd:dateTime ;
+    ocp:startsPhase ex:OBE_PhC_Construction .
+
+ex:OfficeBuildingExample_Pr ocp:containsPhase ex:OBE_PhC_Construction .
+
+ex:OBE_PhC_Construction a occp:PhaseC_Construction ;
+    dct:title "OBE Construction Phase" ;
+    ocp:belongsToProcess ex:OfficeBuildingExample_Pr ;
+    ocp:hasActualBeginning ex:OBE_ConstructionStart_Inst ;
+    ocp:hasEstimatedEnd ex:OBE_ConstructionCompletion_Est_Inst .
+

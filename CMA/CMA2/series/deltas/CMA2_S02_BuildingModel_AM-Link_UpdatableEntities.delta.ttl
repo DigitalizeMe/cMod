@@ -1,0 +1,65 @@
+@prefix amo: <https://w3id.org/cmod/amo#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix ex: <http://example.org/cma2#> .
+@prefix ocp: <https://w3id.org/cmod/ocp#> .
+@prefix ould: <https://w3id.org/cmod/ould#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# ====================================================================================
+# CMA2_S02_BuildingModel_AM-Link_UpdatableEntities
+# Goal:
+#   - Add Building 1 as main ould:UpdatableEntity (IFC model) with UpdateChain and first Update.
+#   - Link BM to AMO via amo:hasSpatialScope on the Building 1 anchor (same discipline as AMO site IFC).
+#   - Mirror OULD Window on Building 1 LinkedData (prov:generatedAtTime before/equal introducing Update).
+# Demonstrates:
+#   * ould:UpdatableEntity + UpdateChain + Update (time:Instant) + UpdateActivity + LinkedData
+#   * prov:Entity and ould:UpdatableEntity for the IFC file with amo:hasSpatialScope
+#   * Coexistence with Building 2 placeholder from S01 on the same Area
+# CMA2_S03 adds ocp:Lifecycle / OCCP planning phases for area and building plus chronology bridges.
+# ====================================================================================
+
+ex:Building1_IFC_File_v1 a prov:Entity,
+        ould:UpdatableEntity ;
+    dct:format "application/x-ifc" ;
+    dct:identifier "Building1_IFC_v1.ifc" ;
+    dct:title "Building 1 IFC v1"@en ;
+    prov:generatedAtTime "2025-01-15T10:00:00Z"^^xsd:dateTime ;
+    amo:hasSpatialScope ex:Anchor_Building1_A .
+
+ex:Building1_UA_Init a ould:UpdateActivity ;
+    dct:title "Building 1 Initialization Activity"@en ;
+    prov:generated ex:Building1_UE_v1 ;
+    ould:hasAffectedLinkedData ex:LD_Building1_IFC_v1 ;
+    ould:hasNewHash "h_building1_ifc_v1" ;
+    ould:hasNewOfflineData "IFC/Building1_IFC_v1.ifc" .
+
+ex:Building1_UE a ould:UpdatableEntity ;
+    dct:title "Building 1 Updatable Entity"@en ;
+    amo:hasSpatialScope ex:Anchor_Building1_A ;
+    ould:hasHash "h_building1_ifc_v1" ;
+    ould:hasIFCModelID "2zJ4oW7sZ0cE2fH5iL8pRy" ;
+    ould:hasLinkedData ex:LD_Building1_IFC_v1 ;
+    ould:hasUpdateChain ex:Building1_UC .
+
+ex:Building1_UC a ould:UpdateChain ;
+    dct:title "Building 1 Update Chain"@en ;
+    ould:hasUpdateChainElement ex:Building1_UE_v1 .
+
+ex:LD_Building1_IFC_v1 a ould:LinkedData ;
+    dct:format "application/x-ifc" ;
+    dct:title "Building 1 IFC v1 (LinkedData)"@en ;
+    prov:generatedAtTime "2025-01-15T09:30:00Z"^^xsd:dateTime ;
+    ould:hasChronologyEntry ex:Building1_UE_v1 ;
+    ould:hasOfflineData "IFC/Building1_IFC_v1.ifc" .
+
+ex:Building1_UE_v1 a time:Instant,
+        ould:Update ;
+    dct:title "Building 1 - Initial Model"@en ;
+    time:inXSDDateTime "2025-01-15T10:00:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:Building1_UA_Init ;
+    ocp:hasActualTime "2025-01-15T10:00:00Z"^^xsd:dateTime ;
+    ould:hasUpdatableEntity ex:Building1_UE ;
+    ould:isUpdateChainElementOf ex:Building1_UC .
+

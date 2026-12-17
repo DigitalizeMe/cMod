@@ -1,0 +1,75 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix ex: <http://example.org/cma#> .
+@prefix occp: <https://w3id.org/cmod/occp#> .
+@prefix ocp: <https://w3id.org/cmod/ocp#> .
+@prefix ould: <https://w3id.org/cmod/ould#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# ====================================================================================
+# CMA_S09_Damage-Phase
+# Goal:
+#   - Add Phase K (damage) with detection/observation instants and a damage report document
+#     (LinkedData + chain + Activity).
+# Context:
+#   - Illustrates incident documentation alongside OCP phase structure.
+# ====================================================================================
+
+ex:OBE_DamageObservation_Inst a occp:DamageObservation ;
+    dct:title "Damage Observation" ;
+    ocp:belongsToPhase ex:OBE_PhK_Damage ;
+    ocp:belongsToProcess ex:OfficeBuildingExample_Pr ;
+    ocp:hasActualTime "2026-03-15T15:30:00Z"^^xsd:dateTime .
+
+ex:OBE_DamageDetection_Inst a occp:DamageDetection ;
+    dct:title "Damage Detection" ;
+    ocp:belongsToPhase ex:OBE_PhK_Damage ;
+    ocp:belongsToProcess ex:OfficeBuildingExample_Pr ;
+    ocp:hasActualTime "2026-03-15T14:00:00Z"^^xsd:dateTime ;
+    ocp:startsPhase ex:OBE_PhK_Damage .
+
+ex:OBE_DamageEnd_Est_Inst a time:Instant ;
+    dct:title "Damage End (Estimated)" ;
+    ocp:hasEstimatedTime "2026-03-31T17:00:00Z"^^xsd:dateTime .
+
+ex:OBE_UA_DamageReport_v1 a ould:UpdateActivity ;
+    dct:title "Damage report creation"@en ;
+    prov:generated ex:OBE_UE_DamageReport_v1 ;
+    ould:hasAffectedLinkedData ex:OBE_DamageReport_2026_03_15_Entity ;
+    ould:hasNewHash "h_obe_damagereport_v1" ;
+    ould:hasNewOfflineData "C:\\Documents\\Damage\\OBE_DamageReport_2026_03_15.pdf" ;
+    ould:hasNewOnlineData "https://example-docs.org/damage/OBE_DamageReport_2026_03_15.pdf"^^xsd:anyURI .
+
+ex:OBE_DamageReport_2026_03_15_Entity a ould:LinkedData,
+        ould:UpdatableEntity ;
+    dct:format "application/pdf" ;
+    dct:title "OBE Damage Report 2026-03-15" ;
+    prov:generatedAtTime "2026-03-15T15:45:00Z"^^xsd:dateTime ;
+    ould:hasChronologyEntry ex:OBE_UE_DamageReport_v1 ;
+    ould:hasHash "h_obe_damagereport_v1" ;
+    ould:hasOfflineData "C:\\Documents\\Damage\\OBE_DamageReport_2026_03_15.pdf" ;
+    ould:hasOnlineData "https://example-docs.org/damage/OBE_DamageReport_2026_03_15.pdf"^^xsd:anyURI ;
+    ould:hasUpdateChain ex:OBE_UC_DamageReport .
+
+ex:OBE_UC_DamageReport a ould:UpdateChain ;
+    dct:title "Damage report update chain"@en ;
+    ould:hasUpdateChainElement ex:OBE_UE_DamageReport_v1 .
+
+ex:OBE_UE_DamageReport_v1 a time:Instant,
+        ould:Update ;
+    dct:title "Damage report introduced"@en ;
+    time:inXSDDateTime "2026-03-18T16:00:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:OBE_UA_DamageReport_v1 ;
+    ocp:hasActualTime "2026-03-15T16:00:00Z"^^xsd:dateTime ;
+    ould:hasUpdatableEntity ex:OBE_DamageReport_2026_03_15_Entity ;
+    ould:isUpdateChainElementOf ex:OBE_UC_DamageReport .
+
+ex:OfficeBuildingExample_Pr ocp:containsPhase ex:OBE_PhK_Damage .
+
+ex:OBE_PhK_Damage a occp:PhaseK_Damage ;
+    dct:title "OBE Damage Phase" ;
+    ocp:belongsToProcess ex:OfficeBuildingExample_Pr ;
+    ocp:hasActualBeginning ex:OBE_DamageDetection_Inst ;
+    ocp:hasEstimatedEnd ex:OBE_DamageEnd_Est_Inst .
+

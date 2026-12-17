@@ -1,0 +1,86 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix ex: <http://example.org/cma#> .
+@prefix ocp: <https://w3id.org/cmod/ocp#> .
+@prefix ould: <https://w3id.org/cmod/ould#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# ====================================================================================
+# CMA_S03_Document-Chronology_Permit_Initial-Design
+# Goal:
+#   - Add planning documents as ould:LinkedData + ould:UpdatableEntity with document
+#     ould:UpdateChain, Updates, and Activities (online/offline URIs, hash).
+#   - Bridge documents to planning chronology via ould:isChronologyEntryOf from the
+#     planning start (in addition to Updates introducing each file snapshot).
+# Context:
+#   - Builds on S01–S02; no change to IFC triples except shared process reference.
+# ====================================================================================
+
+ex:OBE_PlanningStart_Inst ould:isChronologyEntryOf ex:OBE_BuildingPermitApp_2025_01_15_Entity,
+        ex:OBE_InitialDesign_2025_01_20_Entity .
+
+ex:OBE_UA_BuildingPermitCreation a ould:UpdateActivity ;
+    dct:title "Building Permit Creation Activity" ;
+    prov:generated ex:OBE_UE_BuildingPermit_v1 ;
+    ould:hasAffectedLinkedData ex:OBE_BuildingPermitApp_2025_01_15_Entity ;
+    ould:hasNewHash "h_obe_building_permit_app_v1" ;
+    ould:hasNewOfflineData "C:\\Documents\\Planning\\OBE_Building_Permit_Application_2025_01_15.pdf" ;
+    ould:hasNewOnlineData "https://example-docs.org/planning/OBE_Building_Permit_Application_2025_01_15.pdf"^^xsd:anyURI .
+
+ex:OBE_UA_InitialDesignCreation a ould:UpdateActivity ;
+    dct:title "Initial Design Creation Activity" ;
+    prov:generated ex:OBE_UE_InitialDesign_v1 ;
+    ould:hasAffectedLinkedData ex:OBE_InitialDesign_2025_01_20_Entity ;
+    ould:hasNewHash "h_obe_initial_design_v1" ;
+    ould:hasNewOfflineData "C:\\Documents\\Planning\\OBE_Initial_Design_2025_01_20.pdf" ;
+    ould:hasNewOnlineData "https://example-docs.org/planning/OBE_Initial_Design_2025_01_20.pdf"^^xsd:anyURI .
+
+ex:OBE_UC_BuildingPermit a ould:UpdateChain ;
+    dct:title "Building Permit Update Chain" ;
+    ould:hasUpdateChainElement ex:OBE_UE_BuildingPermit_v1 .
+
+ex:OBE_UC_InitialDesign a ould:UpdateChain ;
+    dct:title "Initial Design Update Chain" ;
+    ould:hasUpdateChainElement ex:OBE_UE_InitialDesign_v1 .
+
+ex:OBE_BuildingPermitApp_2025_01_15_Entity a ould:LinkedData,
+        ould:UpdatableEntity ;
+    dct:format "application/pdf" ;
+    dct:title "OBE Building Permit Application" ;
+    prov:generatedAtTime "2025-01-15T09:45:00Z"^^xsd:dateTime ;
+    ould:hasChronologyEntry ex:OBE_UE_BuildingPermit_v1 ;
+    ould:hasHash "h_obe_building_permit_app_v1" ;
+    ould:hasOfflineData "C:\\Documents\\Planning\\OBE_Building_Permit_Application_2025_01_15.pdf" ;
+    ould:hasOnlineData "https://example-docs.org/planning/OBE_Building_Permit_Application_2025_01_15.pdf"^^xsd:anyURI ;
+    ould:hasUpdateChain ex:OBE_UC_BuildingPermit .
+
+ex:OBE_InitialDesign_2025_01_20_Entity a ould:LinkedData,
+        ould:UpdatableEntity ;
+    dct:format "application/pdf" ;
+    dct:title "OBE Initial Design Concept" ;
+    prov:generatedAtTime "2025-01-20T14:15:00Z"^^xsd:dateTime ;
+    ould:hasChronologyEntry ex:OBE_UE_InitialDesign_v1 ;
+    ould:hasHash "h_obe_initial_design_v1" ;
+    ould:hasOfflineData "C:\\Documents\\Planning\\OBE_Initial_Design_2025_01_20.pdf" ;
+    ould:hasOnlineData "https://example-docs.org/planning/OBE_Initial_Design_2025_01_20.pdf"^^xsd:anyURI ;
+    ould:hasUpdateChain ex:OBE_UC_InitialDesign .
+
+ex:OBE_UE_BuildingPermit_v1 a time:Instant,
+        ould:Update ;
+    dct:title "Building Permit Creation" ;
+    time:inXSDDateTime "2025-01-15T10:00:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:OBE_UA_BuildingPermitCreation ;
+    ocp:hasActualTime "2025-01-14T17:00:00Z"^^xsd:dateTime ;
+    ould:hasUpdatableEntity ex:OBE_BuildingPermitApp_2025_01_15_Entity ;
+    ould:isUpdateChainElementOf ex:OBE_UC_BuildingPermit .
+
+ex:OBE_UE_InitialDesign_v1 a time:Instant,
+        ould:Update ;
+    dct:title "Initial Design Creation" ;
+    time:inXSDDateTime "2025-01-20T14:30:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:OBE_UA_InitialDesignCreation ;
+    ocp:hasActualTime "2025-01-19T12:30:00Z"^^xsd:dateTime ;
+    ould:hasUpdatableEntity ex:OBE_InitialDesign_2025_01_20_Entity ;
+    ould:isUpdateChainElementOf ex:OBE_UC_InitialDesign .
+

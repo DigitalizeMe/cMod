@@ -1,0 +1,58 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix ex: <http://example.org/cma#> .
+@prefix occp: <https://w3id.org/cmod/occp#> .
+@prefix ocp: <https://w3id.org/cmod/ocp#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# ====================================================================================
+# CMA_S08_Warranty_Design-Life-Start
+# Goal:
+#   - Declare warranty (E), design-life (F), and inspection (G) phases on the process with
+#     start instants and estimated phase ends where needed.
+# Context:
+#   - Phase G is detailed further in S11; here it is introduced at process level.
+# ====================================================================================
+
+ex:OBE_DesignLifeEnd_Est_Inst a time:Instant ;
+    dct:title "Design Life End (Estimated)" ;
+    ocp:hasEstimatedTime "2075-12-01T10:00:00Z"^^xsd:dateTime .
+
+ex:OBE_DesignLifeStart_Inst a occp:DesignLifeStart ;
+    dct:title "Design Life Start" ;
+    ocp:belongsToPhase ex:OBE_PhF_DesignLife ;
+    ocp:belongsToProcess ex:OfficeBuildingExample_Pr ;
+    ocp:hasActualTime "2025-12-01T10:00:00Z"^^xsd:dateTime ;
+    ocp:startsPhase ex:OBE_PhF_DesignLife .
+
+ex:OBE_PhG_Inspection a occp:PhaseG_Inspection ;
+    dct:title "OBE Inspection Phase" ;
+    ocp:belongsToProcess ex:OfficeBuildingExample_Pr .
+
+ex:OBE_WarrantyEnd_Est_Inst a time:Instant ;
+    dct:title "Warranty End (Estimated)" ;
+    ocp:hasEstimatedTime "2030-12-02T09:00:00Z"^^xsd:dateTime .
+
+ex:OBE_WarrantyStart_Inst a occp:WarrantyStart ;
+    dct:title "Warranty Start" ;
+    ocp:belongsToPhase ex:OBE_PhE_Warranty ;
+    ocp:belongsToProcess ex:OfficeBuildingExample_Pr ;
+    ocp:hasActualTime "2025-12-02T09:00:00Z"^^xsd:dateTime ;
+    ocp:startsPhase ex:OBE_PhE_Warranty .
+
+ex:OBE_PhE_Warranty a occp:PhaseE_Warranty ;
+    dct:title "OBE Warranty Phase" ;
+    ocp:belongsToProcess ex:OfficeBuildingExample_Pr ;
+    ocp:hasActualBeginning ex:OBE_WarrantyStart_Inst ;
+    ocp:hasEstimatedEnd ex:OBE_WarrantyEnd_Est_Inst .
+
+ex:OBE_PhF_DesignLife a occp:PhaseF_DesignLife ;
+    dct:title "OBE Design Life Phase" ;
+    ocp:belongsToProcess ex:OfficeBuildingExample_Pr ;
+    ocp:hasActualBeginning ex:OBE_DesignLifeStart_Inst ;
+    ocp:hasEstimatedEnd ex:OBE_DesignLifeEnd_Est_Inst .
+
+ex:OfficeBuildingExample_Pr ocp:containsPhase ex:OBE_PhE_Warranty,
+        ex:OBE_PhF_DesignLife,
+        ex:OBE_PhG_Inspection .
+

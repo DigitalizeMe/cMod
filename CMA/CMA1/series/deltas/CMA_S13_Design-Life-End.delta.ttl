@@ -1,0 +1,24 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix ex: <http://example.org/cma#> .
+@prefix occp: <https://w3id.org/cmod/occp#> .
+@prefix ocp: <https://w3id.org/cmod/ocp#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# ====================================================================================
+# CMA_S13_Design-Life-End
+# Goal:
+#   - Replace the design-life phase estimated end with an actual DesignLifeEnd instant and
+#     attach it as ocp:hasActualEnd / endsPhase on phase F.
+# Context:
+#   - Minimal delta on top of the S08/S12 state.
+# ====================================================================================
+
+ex:OBE_DesignLifeEnd_Inst a occp:DesignLifeEnd ;
+    dct:title "Design Life End" ;
+    ocp:belongsToPhase ex:OBE_PhF_DesignLife ;
+    ocp:belongsToProcess ex:OfficeBuildingExample_Pr ;
+    ocp:endsPhase ex:OBE_PhF_DesignLife ;
+    ocp:hasActualTime "2075-12-01T10:00:00Z"^^xsd:dateTime .
+
+ex:OBE_PhF_DesignLife ocp:hasActualEnd ex:OBE_DesignLifeEnd_Inst .
+

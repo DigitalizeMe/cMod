@@ -1,0 +1,145 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix ex: <http://example.org/cma#> .
+@prefix occp: <https://w3id.org/cmod/occp#> .
+@prefix ocp: <https://w3id.org/cmod/ocp#> .
+@prefix ould: <https://w3id.org/cmod/ould#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# ====================================================================================
+# CMA_S07_Usage-Phase_As-Built-Documentation
+# Goal:
+#   - Add Phase D (usage), construction acceptance / completion instants, and as-built
+#     revisions for architecture and structure IFC (new LinkedData + Activities with
+#     previous/new hash and offline paths).
+#   - Add an as-built PDF report as LinkedData + UpdatableEntity with its own chain.
+# Context:
+#   - Closes construction in OCP time; CMA records file-level snapshots for handover.
+# ====================================================================================
+
+ex:OBE_ConstructionCompletion_Inst a occp:CompletionOfConstruction ;
+    dct:title "Construction Completion" ;
+    ocp:belongsToProcess ex:OfficeBuildingExample_Pr ;
+    ocp:hasActualTime "2025-11-30T16:00:00Z"^^xsd:dateTime .
+
+ex:OBE_Arch_IFC_Entity ould:hasHash "h_obe_arch_ifc_asbuilt" ;
+    ould:hasLinkedData ex:LD_OBE_Arch_IFC_AsBuilt .
+
+ex:OBE_ConstructionAcceptance_Inst a occp:ConstructionAcceptance ;
+    dct:title "Construction Acceptance" ;
+    ocp:belongsToPhase ex:OBE_PhC_Construction ;
+    ocp:belongsToProcess ex:OfficeBuildingExample_Pr ;
+    ocp:endsPhase ex:OBE_PhC_Construction ;
+    ocp:hasActualTime "2025-11-30T10:00:00Z"^^xsd:dateTime .
+
+ex:OBE_Struct_IFC_Entity ould:hasHash "h_obe_struct_ifc_asbuilt" ;
+    ould:hasLinkedData ex:LD_OBE_Struct_IFC_AsBuilt .
+
+ex:OBE_UA_Arch_AsBuilt a ould:UpdateActivity ;
+    dct:title "Arch IFC As-Built Activity" ;
+    prov:generated ex:OBE_UE_Arch_AsBuilt ;
+    ould:hasAffectedLinkedData ex:LD_OBE_Arch_IFC_AsBuilt ;
+    ould:hasNewHash "h_obe_arch_ifc_asbuilt" ;
+    ould:hasNewOfflineData "C:\\IFC\\2025-11-30\\OBE_Arch_IfC4_AsBuilt.ifc" ;
+    ould:hasPreviousHash "h_obe_arch_ifc_v1" .
+
+ex:OBE_UA_AsBuiltReport_v1 a ould:UpdateActivity ;
+    dct:title "As-Built report creation"@en ;
+    prov:generated ex:OBE_UE_AsBuiltReport_v1 ;
+    ould:hasAffectedLinkedData ex:OBE_AsBuilt_Report_2025_11_30_Entity ;
+    ould:hasNewHash "h_obe_asbuilt_report_v1" ;
+    ould:hasNewOfflineData "C:\\Documents\\Construction\\OBE_AsBuilt_Report_2025_11_30.pdf" ;
+    ould:hasNewOnlineData "https://example-docs.org/construction/OBE_AsBuilt_Report_2025_11_30.pdf"^^xsd:anyURI .
+
+ex:OBE_UA_Struct_AsBuilt a ould:UpdateActivity ;
+    dct:title "Struct IFC As-Built Activity" ;
+    prov:generated ex:OBE_UE_Struct_AsBuilt ;
+    ould:hasAffectedLinkedData ex:LD_OBE_Struct_IFC_AsBuilt ;
+    ould:hasNewHash "h_obe_struct_ifc_asbuilt" ;
+    ould:hasNewOfflineData "C:\\IFC\\2025-11-30\\OBE_Struct_IfC4_AsBuilt.ifc" ;
+    ould:hasPreviousHash "h_obe_struct_ifc_v1" .
+
+ex:OBE_UC_Struct ould:hasUpdateChainElement ex:OBE_UE_Struct_AsBuilt .
+
+ex:OBE_UC_Arch ould:hasUpdateChainElement ex:OBE_UE_Arch_AsBuilt .
+
+ex:OBE_UsageEnd_Est_Inst a time:Instant ;
+    dct:title "Usage End (Estimated)" ;
+    ocp:hasEstimatedTime "2030-12-31T17:00:00Z"^^xsd:dateTime .
+
+ex:OBE_UsageStart_Inst a occp:UsageStart ;
+    dct:title "Usage Start" ;
+    ocp:belongsToPhase ex:OBE_PhD_Usage ;
+    ocp:belongsToProcess ex:OfficeBuildingExample_Pr ;
+    ocp:hasActualTime "2025-12-01T10:00:00Z"^^xsd:dateTime ;
+    ocp:startsPhase ex:OBE_PhD_Usage .
+
+ex:LD_OBE_Arch_IFC_AsBuilt a ould:LinkedData ;
+    dct:format "application/x-ifc" ;
+    dct:title "OBE Architecture IFC As-Built (LinkedData)"@en ;
+    prov:generatedAtTime "2025-11-30T11:45:00Z"^^xsd:dateTime ;
+    ould:hasChronologyEntry ex:OBE_UE_Arch_AsBuilt ;
+    ould:hasOfflineData "C:\\IFC\\2025-11-30\\OBE_Arch_IfC4_AsBuilt.ifc" .
+
+ex:LD_OBE_Struct_IFC_AsBuilt a ould:LinkedData ;
+    dct:format "application/x-ifc" ;
+    dct:title "OBE Structure IFC As-Built (LinkedData)"@en ;
+    prov:generatedAtTime "2025-11-30T11:45:00Z"^^xsd:dateTime ;
+    ould:hasChronologyEntry ex:OBE_UE_Struct_AsBuilt ;
+    ould:hasOfflineData "C:\\IFC\\2025-11-30\\OBE_Struct_IfC4_AsBuilt.ifc" .
+
+ex:OBE_AsBuilt_Report_2025_11_30_Entity a ould:LinkedData,
+        ould:UpdatableEntity ;
+    dct:format "application/pdf" ;
+    dct:title "OBE As-Built Report 2025-11-30" ;
+    prov:generatedAtTime "2025-11-30T17:30:00Z"^^xsd:dateTime ;
+    ould:hasChronologyEntry ex:OBE_UE_AsBuiltReport_v1 ;
+    ould:hasHash "h_obe_asbuilt_report_v1" ;
+    ould:hasOfflineData "C:\\Documents\\Construction\\OBE_AsBuilt_Report_2025_11_30.pdf" ;
+    ould:hasOnlineData "https://example-docs.org/construction/OBE_AsBuilt_Report_2025_11_30.pdf"^^xsd:anyURI ;
+    ould:hasUpdateChain ex:OBE_UC_AsBuiltReport .
+
+ex:OBE_PhC_Construction ocp:hasActualEnd ex:OBE_ConstructionAcceptance_Inst .
+
+ex:OBE_UC_AsBuiltReport a ould:UpdateChain ;
+    dct:title "As-Built report update chain"@en ;
+    ould:hasUpdateChainElement ex:OBE_UE_AsBuiltReport_v1 .
+
+ex:OBE_UE_Arch_AsBuilt a time:Instant,
+        ould:Update ;
+    dct:title "Arch IFC As-Built" ;
+    time:inXSDDateTime "2025-11-30T12:00:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:OBE_UA_Arch_AsBuilt ;
+    ocp:hasActualTime "2025-11-28T15:00:00Z"^^xsd:dateTime ;
+    ould:hasPredecessor ex:OBE_UE_Arch_v1 ;
+    ould:hasUpdatableEntity ex:OBE_Arch_IFC_Entity ;
+    ould:isUpdateChainElementOf ex:OBE_UC_Arch .
+
+ex:OBE_PhD_Usage a occp:PhaseD_Usage ;
+    dct:title "OBE Usage Phase" ;
+    ocp:belongsToProcess ex:OfficeBuildingExample_Pr ;
+    ocp:hasActualBeginning ex:OBE_UsageStart_Inst ;
+    ocp:hasEstimatedEnd ex:OBE_UsageEnd_Est_Inst .
+
+ex:OBE_UE_AsBuiltReport_v1 a time:Instant,
+        ould:Update ;
+    dct:title "As-Built report introduced"@en ;
+    time:inXSDDateTime "2025-12-03T09:00:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:OBE_UA_AsBuiltReport_v1 ;
+    ocp:hasActualTime "2025-11-30T18:00:00Z"^^xsd:dateTime ;
+    ould:hasUpdatableEntity ex:OBE_AsBuilt_Report_2025_11_30_Entity ;
+    ould:isUpdateChainElementOf ex:OBE_UC_AsBuiltReport .
+
+ex:OBE_UE_Struct_AsBuilt a time:Instant,
+        ould:Update ;
+    dct:title "Struct IFC As-Built" ;
+    time:inXSDDateTime "2025-11-30T12:00:00Z"^^xsd:dateTime ;
+    prov:wasGeneratedBy ex:OBE_UA_Struct_AsBuilt ;
+    ocp:hasActualTime "2025-11-30T12:00:00Z"^^xsd:dateTime ;
+    ould:hasPredecessor ex:OBE_UE_Struct_v1 ;
+    ould:hasUpdatableEntity ex:OBE_Struct_IFC_Entity ;
+    ould:isUpdateChainElementOf ex:OBE_UC_Struct .
+
+ex:OfficeBuildingExample_Pr ocp:containsPhase ex:OBE_PhD_Usage .
+

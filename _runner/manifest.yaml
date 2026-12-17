@@ -1,0 +1,115 @@
+# Manifest fuer validate.py (Suite-Root mit OCP, OCCP, OULD, AMO, cMod)
+# Alle Pfade relativ zur Baumwurzel (--tree, Default: Ordner mit den Paketen OCP, OCCP, OULD, AMO, cMod).
+version: 1
+
+ontologies:
+  OCP:
+    ns: "https://w3id.org/cmod/ocp#"
+    tbox: OCP/TBOX/OCP_TBOX.ttl
+    shapes: OCP/SHACL/OCP_SHACL-Shapes.ttl
+    imports: []
+  OCCP:
+    ns: "https://w3id.org/cmod/occp#"
+    tbox: OCCP/TBOX/OCCP_TBOX.ttl
+    shapes: OCCP/SHACL/OCCP_SHACL-Shapes.ttl
+    imports: [OCP]
+  OULD:
+    ns: "https://w3id.org/cmod/ould#"
+    tbox: OULD/TBOX/OULD_TBOX.ttl
+    shapes: OULD/SHACL/OULD_SHACL-Shapes.ttl
+    imports: []
+  AMO:
+    ns: "https://w3id.org/cmod/amo#"
+    tbox: AMO/TBOX/AMO_TBOX.ttl
+    shapes: AMO/SHACL/AMO_SHACL-Shapes.ttl
+    imports: [OCP, OULD]
+
+
+# Externe owl:imports der cMod-TBoxen als lokale Kopien (Stand 2026-10-17, Quellen siehe _runner/imports/README.md).
+# Werden standardmaessig mitgeladen (abschaltbar mit --no-external-imports).
+external_imports:
+  "http://www.w3.org/2006/time#": _runner/imports/time.ttl
+  "http://www.w3.org/ns/prov-o#": _runner/imports/prov-o.ttl
+  "http://purl.org/dc/terms/": _runner/imports/dcterms.ttl
+  "http://www.opengis.net/ont/geosparql": _runner/imports/geosparql.ttl
+
+# Pipelines (Reihenfolgen aus _shared/pipeline_order.py des gepruefen Baums):
+#   none | ocp | occp_min | ould | amo | full_cma | rq_named_graph:<pfad>
+validation_suites:
+  - id: OCP
+    folder: OCP/ABOX
+    include: [series/*.ttl, failcases/*.ttl, construct_verification/*.ttl]
+    pipeline: ocp
+    expectations: OCP/ABOX/expected_validation.csv
+    series: ABOX/series/SERIES.csv
+  - id: OCCP
+    folder: OCCP/ABOX
+    include: [series/*.ttl, examples/*.ttl, failcases/*.ttl, CONSTRUCT_verification/*.ttl]
+    pipeline: occp_min
+    expectations: OCCP/ABOX/expected_validation.csv
+    series: ABOX/series/SERIES.csv
+  - id: OULD
+    folder: OULD/ABOX
+    include: [series/*.ttl, failcases/*.ttl, construct_verification/*.ttl]
+    pipeline: ould
+    expectations: OULD/ABOX/expected_validation.csv
+    series: ABOX/series/SERIES.csv
+  - id: AMO
+    folder: AMO/ABOX/series
+    include: ["*.ttl"]
+    pipeline: amo
+    expectations: AMO/ABOX/series/expected_validation.csv
+  - id: CMA1
+    folder: cMod/CMA/CMA1/series
+    include: ["*.ttl"]
+    pipeline: full_cma
+    expectations: cMod/CMA/CMA1/series/expected_validation.csv
+    series: series/SERIES.csv
+  - id: CMA2
+    folder: cMod/CMA/CMA2/series
+    include: ["*.ttl"]
+    pipeline: full_cma
+    expectations: cMod/CMA/CMA2/series/expected_validation.csv
+    series: series/SERIES.csv
+construct_verification:
+  - {id: OCP_construct, dir: OCP/ABOX/construct_verification, rq_dir: OCP/SPARQL/construct}
+  - {id: OCCP_construct, dir: OCCP/ABOX/CONSTRUCT_verification, rq_dir: OCCP/SPARQL/construct}
+  - {id: OULD_construct, dir: OULD/ABOX/construct_verification, rq_dir: OULD/SPARQL/construct}
+
+query_suites:
+  - id: OCP_queries
+    per_abox: [OCP/ABOX/series/OCP_S*.ttl]
+    pair_by_prefix: "^OCP_S\\d+"
+    graph: {tboxes: [OCP], pipeline: ocp}
+    queries: [OCP/SPARQL/series/*.rq]
+    expected: {type: rowlist_json, dir: OCP/ABOX/expected_results, name: "{stem}.json"}
+  - id: OCCP_queries
+    graph: {tboxes: [OCP, OCCP], files: [OCCP/ABOX/series/OCCP_S25_Nested_Subprocess_in_Construction.ttl], pipeline: occp_min}
+    queries: [OCCP/SPARQL/series/*.rq]
+    expected: {type: rowlist_json, dir: OCCP/ABOX/expected_results, name: "{stem}.json"}
+  - id: OCCP_change_queries   # Runde 4, P11 Option C: Abfrage-Pruefdaten fuer change und aktuelles Ende (OCCP S10 bis S12)
+    per_abox: [OCCP/ABOX/query_tests/P11_*.ttl]
+    graph: {tboxes: [OCP, OCCP, OULD], pipeline: none}
+    queries: [OCCP/SPARQL/series/OCCP_S10_PhaseD_Usage_Start_Change_End.rq, OCCP/SPARQL/series/OCCP_S11_PhaseE_Warranty.rq,
+              OCCP/SPARQL/series/OCCP_S12_PhaseF_DesignLife.rq]
+    expected: {type: rowlist_json, dir: OCCP/ABOX/query_tests/expected_results, name: "{abox}__{stem}.json"}
+  - id: OULD_queries
+    graph: {tboxes: [OULD, OCP, OCCP], files: [OULD/ABOX/series/OULD_OCCP_S12_Inverses_DataLocation.ttl], pipeline: ould}
+    queries: [OULD/SPARQL/series/*.rq]
+    expected: {type: rowlist_json, dir: OULD/ABOX/expected_results, name: "{stem}.json"}
+  - id: AMO_queries
+    per_abox: [AMO/ABOX/series/AMO_abox_*.ttl]
+    graph: {pipeline: none}
+    queries: [AMO/SPARQL/series/*.rq]
+    expected: {type: vars_rows_json, dir: AMO/ABOX/series/expected_results, name: "{abox}__{stem}.select.json"}
+
+termcheck_suites:
+  - id: Alignments
+    files: [OCCP/Alignments/*/*.ttl]
+
+# Abgleich: jede .rq im CONSTRUCT-Ordner steht in der Reihenfolge aus _shared/pipeline_order.py und umgekehrt
+pipeline_order_suites:
+  - {id: OCP_order, dir: OCP/SPARQL/construct, stems: [OCP_CMA_STEMS]}
+  - {id: OCCP_order, dir: OCCP/SPARQL/construct, stems: [OCCP_POST_GRAPH_RQ_STEMS]}
+  - {id: OULD_order, dir: OULD/SPARQL/construct, stems: [OULD_CMA_STEMS]}
+  - {id: AMO_order, dir: AMO/SPARQL/construct, stems: [AMO_CONSTRUCT_STEMS]}

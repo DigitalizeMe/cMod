@@ -1,0 +1,25 @@
+@prefix ex:   <http://example.org/cma#> .
+@prefix ould: <https://w3id.org/cmod/ould#> .
+@prefix ocp:  <https://w3id.org/cmod/ocp#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# INTENTIONAL FAILCASE (S1): building time is one day after the update time.
+# One chain member, no predecessor, no linked data, no anchor.
+
+ex:CMA_Fail_BT_Entity a ould:UpdatableEntity ;
+    ould:hasUpdateChain ex:CMA_Fail_BT_Chain .
+
+ex:CMA_Fail_BT_Chain a ould:UpdateChain ;
+    ould:hasUpdateChainElement ex:CMA_Fail_BT_Update .
+
+ex:CMA_Fail_BT_Update a ould:Update ;
+    ould:hasUpdatableEntity ex:CMA_Fail_BT_Entity ;
+    ould:isUpdateChainElementOf ex:CMA_Fail_BT_Chain ;
+    prov:wasGeneratedBy ex:CMA_Fail_BT_Activity ;
+    time:inXSDDateTime "2026-06-02T09:00:00Z"^^xsd:dateTime ;
+    ocp:hasActualTime "2026-06-03T09:00:00Z"^^xsd:dateTime .
+
+ex:CMA_Fail_BT_Activity a ould:UpdateActivity ;
+    prov:generated ex:CMA_Fail_BT_Update .
